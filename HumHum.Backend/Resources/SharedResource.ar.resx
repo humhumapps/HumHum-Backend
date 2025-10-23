@@ -1,0 +1,3541 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="absence" xml:space="preserve">
+    <value>غياب</value>
+  </data>
+  <data name="acceptanceTime" xml:space="preserve">
+    <value>وقت قبول الطلب</value>
+  </data>
+  <data name="acceptedByCaptain" xml:space="preserve">
+    <value>تم قبول الطلب</value>
+  </data>
+  <data name="acceptedByCaptainOrderStatus" xml:space="preserve">
+    <value>تم قبول الطلب من المندوب و لم يتم إكمال تحضير الطلب و إصدار الفاتورة بعد</value>
+  </data>
+  <data name="accountAndSettings" xml:space="preserve">
+    <value>الحساب و الإعدادات</value>
+  </data>
+  <data name="accountsDeletion" xml:space="preserve">
+    <value>حذف الحسابات</value>
+  </data>
+  <data name="accountStatus" xml:space="preserve">
+    <value>حالة الحساب</value>
+  </data>
+  <data name="accountType" xml:space="preserve">
+    <value>نوع الحساب</value>
+  </data>
+  <data name="activateAddon" xml:space="preserve">
+    <value>تنشيط هذه الإضافة تلقائيًا</value>
+  </data>
+  <data name="activateAddonChoice" xml:space="preserve">
+    <value>تنشيط هذا الاختيار تلقائيًا</value>
+  </data>
+  <data name="activateAutomaticCaptainsAccountsClosing" xml:space="preserve">
+    <value>تفعيل يوم الإغلاق التلقائي للمناديب الذين رصيد محفظتهم بالسالب</value>
+  </data>
+  <data name="activateComingSoonMode" xml:space="preserve">
+    <value>تفعيل وضع قادمين قريباً</value>
+  </data>
+  <data name="activateFreeCaptainsDay" xml:space="preserve">
+    <value>تفعيل اليوم المجاني للمناديب (و هو اليوم الذي لا يتم فيه أخذ العمولة من المناديب)</value>
+  </data>
+  <data name="active" xml:space="preserve">
+    <value>مفعل</value>
+  </data>
+  <data name="add" xml:space="preserve">
+    <value>إضافة</value>
+  </data>
+  <data name="addAccess" xml:space="preserve">
+    <value>الإضافة</value>
+  </data>
+  <data name="addAccountDeletionReason" xml:space="preserve">
+    <value>إضافة سبب حذف حساب</value>
+  </data>
+  <data name="addAdmin" xml:space="preserve">
+    <value>إضافة مشرف</value>
+  </data>
+  <data name="addAdvertisement" xml:space="preserve">
+    <value>إضافة إعلان</value>
+  </data>
+  <data name="addApiKey" xml:space="preserve">
+    <value>إضافة مفتاح نظام</value>
+  </data>
+  <data name="addBranch" xml:space="preserve">
+    <value>إضافة فرع</value>
+  </data>
+  <data name="addCancellationReason" xml:space="preserve">
+    <value>إضافة سبب للإلغاء</value>
+  </data>
+  <data name="addCategory" xml:space="preserve">
+    <value>إضافة تصنيف</value>
+  </data>
+  <data name="addCity" xml:space="preserve">
+    <value>إضافة مدينة</value>
+  </data>
+  <data name="addCoupon" xml:space="preserve">
+    <value>إضافة كوبون</value>
+  </data>
+  <data name="addDocumentCategory" xml:space="preserve">
+    <value>إضافة تصنيف مستندات</value>
+  </data>
+  <data name="addDue" xml:space="preserve">
+    <value>إضافة خصم</value>
+  </data>
+  <data name="addEmployee" xml:space="preserve">
+    <value>إضافة موظف</value>
+  </data>
+  <data name="addIncomeTax" xml:space="preserve">
+    <value>إضافة إيراد ضريبي</value>
+  </data>
+  <data name="addOffer" xml:space="preserve">
+    <value>إضافة عرض</value>
+  </data>
+  <data name="addonIsPaid" xml:space="preserve">
+    <value>الإضافة مدفوعة</value>
+  </data>
+  <data name="addonIsRequired" xml:space="preserve">
+    <value>الإضافة إجبارية</value>
+  </data>
+  <data name="addPayment" xml:space="preserve">
+    <value>إضافة دفع</value>
+  </data>
+  <data name="addPoint" xml:space="preserve">
+    <value>إضافة نقطة</value>
+  </data>
+  <data name="addProduct" xml:space="preserve">
+    <value>إضافة منتج</value>
+  </data>
+  <data name="addProductAddon" xml:space="preserve">
+    <value>إضافة إضافة منتج</value>
+  </data>
+  <data name="addProductAddonChoice" xml:space="preserve">
+    <value>إضافة خيار لإضافة المنتج</value>
+  </data>
+  <data name="addProductCategory" xml:space="preserve">
+    <value>إضافة تصنيف منتج</value>
+  </data>
+  <data name="address" xml:space="preserve">
+    <value>العنوان</value>
+  </data>
+  <data name="addresses" xml:space="preserve">
+    <value>العناوين</value>
+  </data>
+  <data name="addressPickerTimeLimit" xml:space="preserve">
+    <value>بالدقائق الوقت الذي بعد انقضائه من آخر استعمال للتطبيق سيتم إظهار نافذة اختيار العنوان في تطبيق العميل</value>
+  </data>
+  <data name="addStore" xml:space="preserve">
+    <value>إضافة متجر</value>
+  </data>
+  <data name="addStoreCategory" xml:space="preserve">
+    <value>إضافة تصنيف متجر</value>
+  </data>
+  <data name="addSubcategory" xml:space="preserve">
+    <value>إضافة تصنيف فرعي</value>
+  </data>
+  <data name="addSupportTicket" xml:space="preserve">
+    <value>إضافة تذكرة دعم فني</value>
+  </data>
+  <data name="addTaxIncome" xml:space="preserve">
+    <value>إضافة إيراد ضريبي</value>
+  </data>
+  <data name="addWorkSchedule" xml:space="preserve">
+    <value>إضافة وقت عمل</value>
+  </data>
+  <data name="admin" xml:space="preserve">
+    <value>المشرف</value>
+  </data>
+  <data name="admins" xml:space="preserve">
+    <value>المشرفين</value>
+  </data>
+  <data name="advertisement" xml:space="preserve">
+    <value>الإعلان</value>
+  </data>
+  <data name="advertisements" xml:space="preserve">
+    <value>الإعلانات</value>
+  </data>
+  <data name="advertisementType" xml:space="preserve">
+    <value>نوع الإعلان</value>
+  </data>
+  <data name="airDistance" xml:space="preserve">
+    <value>مسافة هوائية</value>
+  </data>
+  <data name="all" xml:space="preserve">
+    <value>الكل</value>
+  </data>
+  <data name="allCaptains" xml:space="preserve">
+    <value>جميع المناديب</value>
+  </data>
+  <data name="allOrders" xml:space="preserve">
+    <value>كل الطلبات</value>
+  </data>
+  <data name="allowMultipleDiscounts" xml:space="preserve">
+    <value>السماح بعدة خصومات (كوبون - عرض - رصيد من المحفظة) على الطلب الواحد</value>
+  </data>
+  <data name="allowSendingOrdersToTga" xml:space="preserve">
+    <value>السماح بإرسال بيانات الطلبات إلى هيئة النقل</value>
+  </data>
+  <data name="allStores" xml:space="preserve">
+    <value>جميع المتاجر</value>
+  </data>
+  <data name="allTransactions" xml:space="preserve">
+    <value>كل المعاملات المالية</value>
+  </data>
+  <data name="amount" xml:space="preserve">
+    <value>القيمة</value>
+  </data>
+  <data name="amountDeductedFromCaptain" xml:space="preserve">
+    <value>المبلغ الذي تم خصمه من محفظة المندوب</value>
+  </data>
+  <data name="amountDeductedFromCaptainForStcPay" xml:space="preserve">
+    <value>المبلغ الذي تم خصمه من محفظة المندوب و تم إرساله عبر STC Pay</value>
+  </data>
+  <data name="amountSentToCaptain" xml:space="preserve">
+    <value>المبلغ الذي تم إضافته لمحفظة المندوب</value>
+  </data>
+  <data name="and" xml:space="preserve">
+    <value>و</value>
+  </data>
+  <data name="android" xml:space="preserve">
+    <value>Android</value>
+  </data>
+  <data name="androidCaptainAppDate" xml:space="preserve">
+    <value>تاريخ تطبيق ال Android للمندوب</value>
+  </data>
+  <data name="androidCaptainAppVersion" xml:space="preserve">
+    <value>رقم نسخة تطبيق المندوب لل Android (أدخل 0 لتعطيل الاختيار)</value>
+  </data>
+  <data name="androidClientAppDate" xml:space="preserve">
+    <value>تاريخ تطبيق ال Android للعميل</value>
+  </data>
+  <data name="androidClientAppVersion" xml:space="preserve">
+    <value>رقم نسخة تطبيق العميل لل Android (أدخل 0 لتعطيل الاختيار)</value>
+  </data>
+  <data name="androidEmployeeAppDate" xml:space="preserve">
+    <value>تاريخ تطبيق ال Android للشركاء</value>
+  </data>
+  <data name="androidEmployeeAppVersion" xml:space="preserve">
+    <value>رقم نسخة تطبيق الشركاء لل Android (أدخل 0 لتعطيل الاختيار)</value>
+  </data>
+  <data name="apiKeyRole" xml:space="preserve">
+    <value>نوع المفتاح</value>
+  </data>
+  <data name="apiKeys" xml:space="preserve">
+    <value>مفاتيح النظام</value>
+  </data>
+  <data name="appCheckout" xml:space="preserve">
+    <value>إتمام الدفع</value>
+  </data>
+  <data name="appCheckoutPage" xml:space="preserve">
+    <value>صفحة إتمام الدفع HumHum | هم هم</value>
+  </data>
+  <data name="applePay" xml:space="preserve">
+    <value>Apple Pay</value>
+  </data>
+  <data name="appName" xml:space="preserve">
+    <value>HumHum | هم هم</value>
+  </data>
+  <data name="april" xml:space="preserve">
+    <value>أبريل</value>
+  </data>
+  <data name="arabic" xml:space="preserve">
+    <value>العربية</value>
+  </data>
+  <data name="arabicDescription" xml:space="preserve">
+    <value>الوصف باللغة العربية</value>
+  </data>
+  <data name="arabicHtmlContent" xml:space="preserve">
+    <value>محتوى html العربي</value>
+  </data>
+  <data name="arabicMessage" xml:space="preserve">
+    <value>الرسالة بالعربي</value>
+  </data>
+  <data name="arabicName" xml:space="preserve">
+    <value>الاسم العربي</value>
+  </data>
+  <data name="arabicPrivacyPolicy" xml:space="preserve">
+    <value>سياسة الخصوصية باللغة العربية</value>
+  </data>
+  <data name="arabicTermsAndConditions" xml:space="preserve">
+    <value>شروط الاستخدام باللغة العربية</value>
+  </data>
+  <data name="arabicTitle" xml:space="preserve">
+    <value>العنوان العربي</value>
+  </data>
+  <data name="attendanceRecord" xml:space="preserve">
+    <value>سجل الحضور و الغياب</value>
+  </data>
+  <data name="august" xml:space="preserve">
+    <value>أغسطس</value>
+  </data>
+  <data name="automaticCaptainsApproval" xml:space="preserve">
+    <value>الموافقة على المناديب تلقائياً</value>
+  </data>
+  <data name="automaticCaptainsPayouts" xml:space="preserve">
+    <value>إرسال مستحقات المناديب تلقائيًا باستخدام مدفوعات STC Pay</value>
+  </data>
+  <data name="available" xml:space="preserve">
+    <value>متاح</value>
+  </data>
+  <data name="availableService" xml:space="preserve">
+    <value>الخدمة متاحة</value>
+  </data>
+  <data name="backToLogin" xml:space="preserve">
+    <value>العودة إلى تسجيل الدخول</value>
+  </data>
+  <data name="beginningDate" xml:space="preserve">
+    <value>تاريخ البداية</value>
+  </data>
+  <data name="birthdate" xml:space="preserve">
+    <value>تاريخ الميلاد</value>
+  </data>
+  <data name="blocked" xml:space="preserve">
+    <value>محظور</value>
+  </data>
+  <data name="branchDetails" xml:space="preserve">
+    <value>تفاصيل الفرع</value>
+  </data>
+  <data name="branches" xml:space="preserve">
+    <value>الفروع</value>
+  </data>
+  <data name="busy" xml:space="preserve">
+    <value>مشغول</value>
+  </data>
+  <data name="calories" xml:space="preserve">
+    <value>السعرات الحرارية</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="canceledByCaptain" xml:space="preserve">
+    <value>ألغي من قبل المندوب</value>
+  </data>
+  <data name="canceledByCaptainOrderStatus" xml:space="preserve">
+    <value>تم إلغاء الطلب من قبل المندوب</value>
+  </data>
+  <data name="canceledByClient" xml:space="preserve">
+    <value>ألغي من قبل العميل</value>
+  </data>
+  <data name="canceledByClientOrderStatus" xml:space="preserve">
+    <value>تم إلغاء الطلب من قبل العميل</value>
+  </data>
+  <data name="cancellationReason" xml:space="preserve">
+    <value>سبب الإلغاء</value>
+  </data>
+  <data name="cancellationRequest" xml:space="preserve">
+    <value>تم إلغاء الطلب بطلب من</value>
+  </data>
+  <data name="cancellationTime" xml:space="preserve">
+    <value>وقت الإلغاء</value>
+  </data>
+  <data name="cancelledOrders" xml:space="preserve">
+    <value>طلبات ملغية</value>
+  </data>
+  <data name="cancelling" xml:space="preserve">
+    <value>جار الإلغاء</value>
+  </data>
+  <data name="cancelOrder" xml:space="preserve">
+    <value>إلغاء الطلب</value>
+  </data>
+  <data name="cancelOrderConfirmation" xml:space="preserve">
+    <value>هل أنت متأكد من أنك تريد إلغاء هذا الطلب؟</value>
+  </data>
+  <data name="candidatesCaptains" xml:space="preserve">
+    <value>المناديب الذين تم إرسال الطلب إليهم</value>
+  </data>
+  <data name="captain" xml:space="preserve">
+    <value>المندوب</value>
+  </data>
+  <data name="captainCheckoutMessage" xml:space="preserve">
+    <value>مرحبا بك عزيزي المندوب. شكرا لاختيارك HumHum | هم هم. في هذه الصفحة يمكنك إكمال عملية الدفع.</value>
+  </data>
+  <data name="captainDailyComission" xml:space="preserve">
+    <value>العمولة اليومية على المندوب</value>
+  </data>
+  <data name="captainDeliveryPrice" xml:space="preserve">
+    <value>سعر توصيل المندوب</value>
+  </data>
+  <data name="captainDetails" xml:space="preserve">
+    <value>تفاصيل المندوب</value>
+  </data>
+  <data name="captainDidRateClient" xml:space="preserve">
+    <value>المندوب قيم العميل</value>
+  </data>
+  <data name="captainDispatchInfo" xml:space="preserve">
+    <value>المحاولة رقم {0} عند</value>
+  </data>
+  <data name="captainDroppedOff" xml:space="preserve">
+    <value>تم توصيل الطلب</value>
+  </data>
+  <data name="captainDroppedOffOrderStatus" xml:space="preserve">
+    <value>تم تسليم الطلب من قبل المندوب</value>
+  </data>
+  <data name="captainDues" xml:space="preserve">
+    <value>مستحقات المندوب</value>
+  </data>
+  <data name="captainFees" xml:space="preserve">
+    <value>الرسوم على المندوب</value>
+  </data>
+  <data name="captainFeesLimit" xml:space="preserve">
+    <value>حد رسوم المندوب والذي بعد وصول رصيد المحفظة السلبي إليه لن يتمكن من قبول الطلبات</value>
+  </data>
+  <data name="captainHasDues" xml:space="preserve">
+    <value>لديه مستحقات</value>
+  </data>
+  <data name="captainHasNoDues" xml:space="preserve">
+    <value>لا توجد مستحقات</value>
+  </data>
+  <data name="captainLastLocationUpdateLimit" xml:space="preserve">
+    <value>بالدقائق الحد الأقصى لوقت التحديث الأخير لموقع المندوب و في حال تجاوزه سيتم استبعاده من توزيع الطلبات ومن الظهور في صفحة العمليات</value>
+  </data>
+  <data name="captainLicenseType" xml:space="preserve">
+    <value>نوع رخصة المندوب</value>
+  </data>
+  <data name="captainLocationUpdateInterval" xml:space="preserve">
+    <value>بالثواني، معدل تحديث موقع المناديب</value>
+  </data>
+  <data name="captainPaymentId" xml:space="preserve">
+    <value>معرف عملية الدفع</value>
+  </data>
+  <data name="captainPerOrderComission" xml:space="preserve">
+    <value>العمولة لكل طلب على المندوب</value>
+  </data>
+  <data name="captainPickedUp" xml:space="preserve">
+    <value>تم استلام الطلب</value>
+  </data>
+  <data name="captainPickedUpOrderStatus" xml:space="preserve">
+    <value>تم استلام الطلب من قبل المندوب ، و جار توصيله ولم يتم تسليمه بعد</value>
+  </data>
+  <data name="captainRatingForClient" xml:space="preserve">
+    <value>التقييم الذي قام المندوب باختياره للعميل</value>
+  </data>
+  <data name="captainRatings" xml:space="preserve">
+    <value>تقييمات المندوب</value>
+  </data>
+  <data name="captainRegistration" xml:space="preserve">
+    <value>تسجيل المناديب</value>
+  </data>
+  <data name="captains" xml:space="preserve">
+    <value>المناديب</value>
+  </data>
+  <data name="captainsAccountingReport" xml:space="preserve">
+    <value>تقرير حسابات للمناديب</value>
+  </data>
+  <data name="captainsCancellationReasons" xml:space="preserve">
+    <value>أسباب الإلغاء للمناديب</value>
+  </data>
+  <data name="captainsDirectPayouts" xml:space="preserve">
+    <value>المدفوعات المباشرة للمناديب</value>
+  </data>
+  <data name="captainsDispatchingDistance" xml:space="preserve">
+    <value>بالأمتار مسافة البحث بين مكان الاستلام و المناديب</value>
+  </data>
+  <data name="captainsDues" xml:space="preserve">
+    <value>خصومات المناديب</value>
+  </data>
+  <data name="captainsPayments" xml:space="preserve">
+    <value>مدفوعات المناديب</value>
+  </data>
+  <data name="captainsRatingForClients" xml:space="preserve">
+    <value>التقييمات التي اختارها المناديب للعملاء</value>
+  </data>
+  <data name="captainsRatings" xml:space="preserve">
+    <value>تقييمات المناديب</value>
+  </data>
+  <data name="captainsResponseTimeout" xml:space="preserve">
+    <value>بالثواني الوقت المتاح للمندوب لقبول أو رفض الطلب</value>
+  </data>
+  <data name="captainsSearchDistanceIncrease" xml:space="preserve">
+    <value>بالأمتار الزيادة في مسافة البحث بعد كل محاولة بحث عن المناديب</value>
+  </data>
+  <data name="captainsTechnicalSupport" xml:space="preserve">
+    <value>الدعم الفني للمناديب</value>
+  </data>
+  <data name="captainsTransactions" xml:space="preserve">
+    <value>المعاملات المالية للمناديب</value>
+  </data>
+  <data name="captainSupportTicketWasOpened" xml:space="preserve">
+    <value>تم فتح تذكرة دعم فني جديدة من قبل مندوب</value>
+  </data>
+  <data name="captainTechnicalSupportWelcomeSubtitle" xml:space="preserve">
+    <value>حياك الله بالدعم الخاص بالمناديب، تفضل كيف نقدر نساعدك؟</value>
+  </data>
+  <data name="captainTechnicalSupportWelcomeTitle" xml:space="preserve">
+    <value>يامرحبا بالمندوب {0}</value>
+  </data>
+  <data name="captainWalletBeforeFinishingOrder" xml:space="preserve">
+    <value>محفظة المندوب قبل إنهاء الطلب</value>
+  </data>
+  <data name="cartProducts" xml:space="preserve">
+    <value>منتجات السلة</value>
+  </data>
+  <data name="cash" xml:space="preserve">
+    <value>نقداً</value>
+  </data>
+  <data name="cashback" xml:space="preserve">
+    <value>كوبون استرداد</value>
+  </data>
+  <data name="cashbackCoupon" xml:space="preserve">
+    <value>كوبون إعادة دفع</value>
+  </data>
+  <data name="cashOnlyStore" xml:space="preserve">
+    <value>يقبل المتجر الدفع نقداً فقط</value>
+  </data>
+  <data name="cashPayment" xml:space="preserve">
+    <value>دفع نقداً</value>
+  </data>
+  <data name="categories" xml:space="preserve">
+    <value>التصنيفات</value>
+  </data>
+  <data name="category" xml:space="preserve">
+    <value>التصنيف</value>
+  </data>
+  <data name="changePassword" xml:space="preserve">
+    <value>تغيير كلمة المرور</value>
+  </data>
+  <data name="chat" xml:space="preserve">
+    <value>المحادثة</value>
+  </data>
+  <data name="chatInvoiceMessage" xml:space="preserve">
+    <value>قيمة الفاتورة: {0}
+رقم الطلب المتسلسل: {1}</value>
+  </data>
+  <data name="chatWelcomeMessage" xml:space="preserve">
+    <value>مرحباً معك {0} من هم هم | HumHum. يسعدني أن أخدمك اليوم</value>
+  </data>
+  <data name="choiceIsPaid" xml:space="preserve">
+    <value>الخيار مدفوع</value>
+  </data>
+  <data name="choiceIsPaid	Choice is paid" xml:space="preserve">
+    <value>الخيار مدفوع</value>
+  </data>
+  <data name="chooseFile" xml:space="preserve">
+    <value>اختر الملف</value>
+  </data>
+  <data name="chooseImage" xml:space="preserve">
+    <value>اختر صورة</value>
+  </data>
+  <data name="cities" xml:space="preserve">
+    <value>المدن</value>
+  </data>
+  <data name="citizen" xml:space="preserve">
+    <value>مواطن</value>
+  </data>
+  <data name="city" xml:space="preserve">
+    <value>المدينة</value>
+  </data>
+  <data name="client" xml:space="preserve">
+    <value>العميل</value>
+  </data>
+  <data name="clientCheckoutMessage" xml:space="preserve">
+    <value>مرحبا بك عزيزي العميل. شكرا لاختيارك HumHum | هم هم. في هذه الصفحة يمكنك إكمال عملية الشراء.</value>
+  </data>
+  <data name="clientDailyLimit" xml:space="preserve">
+    <value>حد العميل اليومي لتطبيق هذا العرض</value>
+  </data>
+  <data name="clientDetails" xml:space="preserve">
+    <value>تفاصيل العميل</value>
+  </data>
+  <data name="clientDidRate" xml:space="preserve">
+    <value>العميل قيم المندوب و المتجر</value>
+  </data>
+  <data name="clientOngoingOrdersLimit" xml:space="preserve">
+    <value>الحد الأقصى لعدد الطلبات الجارية للعميل</value>
+  </data>
+  <data name="clientPayments" xml:space="preserve">
+    <value>مدفوعات العميل</value>
+  </data>
+  <data name="clientPaymentStatus" xml:space="preserve">
+    <value>مدفوعات العميل</value>
+  </data>
+  <data name="clientRatingForCaptain" xml:space="preserve">
+    <value>التقييم الذي قام العميل باختياره للمندوب</value>
+  </data>
+  <data name="clientRatings" xml:space="preserve">
+    <value>تقييمات العميل</value>
+  </data>
+  <data name="clientRequestedCancellation" xml:space="preserve">
+    <value>تواصل العميل مع المندوب و طلب إلغاء الطلب</value>
+  </data>
+  <data name="clients" xml:space="preserve">
+    <value>العملاء</value>
+  </data>
+  <data name="clientsCancellationReasons" xml:space="preserve">
+    <value>أسباب الإلغاء للعملاء</value>
+  </data>
+  <data name="clientsRatingForCaptains" xml:space="preserve">
+    <value>التقييمات التي اختارها العملاء للمناديب</value>
+  </data>
+  <data name="clientsRatingForStores" xml:space="preserve">
+    <value>التقييمات التي اختارها العملاء للمتاجر</value>
+  </data>
+  <data name="clientsRatings" xml:space="preserve">
+    <value>تقييمات العملاء</value>
+  </data>
+  <data name="clientsTechnicalSupport" xml:space="preserve">
+    <value>الدعم الفني للعملاء</value>
+  </data>
+  <data name="clientsTransactions" xml:space="preserve">
+    <value>المعاملات المالية للعملاء</value>
+  </data>
+  <data name="clientSupportTicketWasOpened" xml:space="preserve">
+    <value>تم فتح تذكرة دعم فني جديدة من قبل عميل</value>
+  </data>
+  <data name="clientTechnicalSupportWelcomeSubtitle" xml:space="preserve">
+    <value>دقايق و بيكون الموظف بخدمتك</value>
+  </data>
+  <data name="clientTechnicalSupportWelcomeTitle" xml:space="preserve">
+    <value>يامرحبا فيك عميلنا الغالي {0} حياك الله بخدمة الدعم الفني</value>
+  </data>
+  <data name="clientUsedCashbackCoupon" xml:space="preserve">
+    <value>قام العميل باستخدام كوبون إعادة دفع إلى المحفظة</value>
+  </data>
+  <data name="clientUsedCoupon" xml:space="preserve">
+    <value>قام العميل باستخدام كوبون خصم</value>
+  </data>
+  <data name="clientUsedWalletCredit" xml:space="preserve">
+    <value>قام العميل باستخدم رصيد من المحفظة</value>
+  </data>
+  <data name="closePhoto" xml:space="preserve">
+    <value>إغلاق (ESC)</value>
+  </data>
+  <data name="closeTicket" xml:space="preserve">
+    <value>إغلاق التذكرة</value>
+  </data>
+  <data name="comingSoonArabicMessage" xml:space="preserve">
+    <value>رسالة وضع قادمين قريباً باللغة العربية</value>
+  </data>
+  <data name="comingSoonArabicTitle" xml:space="preserve">
+    <value>عنوان وضع قادمين قريباً باللغة العربية</value>
+  </data>
+  <data name="comingSoonEnglishMessage" xml:space="preserve">
+    <value>رسالة وضع قادمين قريباً باللغة الإنجليزية</value>
+  </data>
+  <data name="comingSoonEnglishTitle" xml:space="preserve">
+    <value>عنوان وضع قادمين قريباً باللغة الإنجليزية</value>
+  </data>
+  <data name="comingSoonImage" xml:space="preserve">
+    <value>صورة لوضع قادمين قريباً</value>
+  </data>
+  <data name="comingSoonModeDate" xml:space="preserve">
+    <value>تاريخ الإطلاق</value>
+  </data>
+  <data name="comment" xml:space="preserve">
+    <value>التعليق</value>
+  </data>
+  <data name="companiesCaptains" xml:space="preserve">
+    <value>مناديب الشركات المشغلة</value>
+  </data>
+  <data name="completedOrders" xml:space="preserve">
+    <value>طلبات مكتملة</value>
+  </data>
+  <data name="confirm" xml:space="preserve">
+    <value>تأكيد</value>
+  </data>
+  <data name="confirmationTime" xml:space="preserve">
+    <value>وقت تأكيد الطلب</value>
+  </data>
+  <data name="confirmDelete" xml:space="preserve">
+    <value>تأكيد الحذف</value>
+  </data>
+  <data name="confirmDeleteAccountDeletionReason" xml:space="preserve">
+    <value>هل أنت متأكد من أنك تريد حذف سبب حذف الحساب؟</value>
+  </data>
+  <data name="confirmDeleteAdmin" xml:space="preserve">
+    <value>هل أنت متأكد من أنك تريد حذف هذا المشرف؟</value>
+  </data>
+  <data name="confirmDeleteAdvertisement" xml:space="preserve">
+    <value>هل أنت متأكد من أنك تريد حذف هذا الإعلان؟</value>
+  </data>
+  <data name="confirmDeleteApiKey" xml:space="preserve">
+    <value>هل أنت متأكد أنك تريد حذف هذا المفتاح؟</value>
+  </data>
+  <data name="confirmDeleteBranch" xml:space="preserve">
+    <value>هل أنت متأكد من أنك تريد حذف هذا الفرع؟</value>
+  </data>
+  <data name="confirmDeleteCancellationReason" xml:space="preserve">
+    <value>هل أنت متأكد من أنك تريد حذف سبب الإلغاء؟</value>
+  </data>
+  <data name="confirmDeleteCaptain" xml:space="preserve">
+    <value>هل أنت متأكد من أنك تريد حذف هذا المندوب؟</value>
+  </data>
+  <data name="confirmDeleteCategory" xml:space="preserve">
+    <value>هل أنت متأكد من أنك تريد حذف هذا التصنيف؟</value>
+  </data>
+  <data name="confirmDeleteCity" xml:space="preserve">
+    <value>هل أنت متأكد من أنك تريد حذف هذه المدينة؟</value>
+  </data>
+  <data name="confirmDeleteClient" xml:space="preserve">
+    <value>هل أنت متأكد من أنك تريد حذف هذا العميل؟</value>
+  </data>
+  <data name="confirmDeleteCoupon" xml:space="preserve">
+    <value>هل أنت متأكد من أنك تريد حذف هذا الكوبون</value>
+  </data>
+  <data name="confirmDeleteDocumentCategory" xml:space="preserve">
+    <value>هل أنت متأكد من أنك تريد حذف هذا التصنيف؟ جميع مستندات المناديب تحت هذا التصنيف سيتم حذفها أيضاً</value>
+  </data>
+  <data name="confirmDeleteEmployee" xml:space="preserve">
+    <value>هل أنت متأكد من أنك تريد حذف هذا الموظف؟</value>
+  </data>
+  <data name="confirmDeleteOffer" xml:space="preserve">
+    <value>هل أنت متأكد من أنك تريد حذف هذا العرض؟</value>
+  </data>
+  <data name="confirmDeleteProduct" xml:space="preserve">
+    <value>هل أنت متأكد من أنك تريد حذف هذا المنتج؟ جميع إضافات المنتج سيتم حذفها</value>
+  </data>
+  <data name="confirmDeleteProductAddon" xml:space="preserve">
+    <value>هل أنت متأكد من أنك تريد حذف إضافة هذا المنتج؟</value>
+  </data>
+  <data name="confirmDeleteProductAddonChoice" xml:space="preserve">
+    <value>هل أنت متأكد من أنك تريد حذف الخيار التابع لإضافة هذا المنتج؟</value>
+  </data>
+  <data name="confirmDeleteProductCategory" xml:space="preserve">
+    <value>هل أنت متأكد من أنك تريد حذف هذا التصنيف؟ جميع المنتجات و إضافات المنتجات المرتبطة بهذا التصنيف سيتم حذفها</value>
+  </data>
+  <data name="confirmDeleteStore" xml:space="preserve">
+    <value>هل أنت متأكد من أنك تريد حذف هذا المتجر؟ جميع الفروع التابعة لهذا المتجر سيتم حذفها أيضاً</value>
+  </data>
+  <data name="confirmDeleteStoreCategory" xml:space="preserve">
+    <value>هل أنت متأكد من أنك تريد حذف هذا التصنيف؟ جميع المتاجر و الفروع التابعة لهذا التصنيف سيتم حذفها أيضاً</value>
+  </data>
+  <data name="confirmDeleteSubcategory" xml:space="preserve">
+    <value>هل أنت متأكد من أنك تريد حذف هذا التصنيف الفرعي؟ </value>
+  </data>
+  <data name="confirmDeleteWorkSchedule" xml:space="preserve">
+    <value>هل أنت متأكد من أنك تريد حذف وقت العمل هذا؟</value>
+  </data>
+  <data name="confirmedOrderStatus" xml:space="preserve">
+    <value>لم يتم قبول الطلب من أي مندوب بعد</value>
+  </data>
+  <data name="confirmPassword" xml:space="preserve">
+    <value>تأكيد كلمة المرور</value>
+  </data>
+  <data name="contracted" xml:space="preserve">
+    <value>المتاجر اللتي تم التعاقد معها</value>
+  </data>
+  <data name="contractedWith" xml:space="preserve">
+    <value>تم التعاقد</value>
+  </data>
+  <data name="copiedApiKeyMessage" xml:space="preserve">
+    <value>تم نسخ المفتاح إلى الحافظة</value>
+  </data>
+  <data name="copyToClipboard" xml:space="preserve">
+    <value>نسخ إلى الحافظة</value>
+  </data>
+  <data name="coupon" xml:space="preserve">
+    <value>الكوبون</value>
+  </data>
+  <data name="coupons" xml:space="preserve">
+    <value>الكوبونات</value>
+  </data>
+  <data name="couponWalletPaymentPayBack" xml:space="preserve">
+    <value>سداد قيمة كوبون خصم أو رصيد من المحفظة</value>
+  </data>
+  <data name="creationDate" xml:space="preserve">
+    <value>تاريخ الإنشاء</value>
+  </data>
+  <data name="creditCard" xml:space="preserve">
+    <value>البطاقة الإئتمانية</value>
+  </data>
+  <data name="currencySymbol" xml:space="preserve">
+    <value>ر.س</value>
+  </data>
+  <data name="currrencySymbol" xml:space="preserve">
+    <value>ر.س</value>
+  </data>
+  <data name="dailySalariesSendingTime" xml:space="preserve">
+    <value>وقت إرسال الرواتب يومياً</value>
+  </data>
+  <data name="dashboard" xml:space="preserve">
+    <value>لوحة التحكم</value>
+  </data>
+  <data name="date" xml:space="preserve">
+    <value>التاريخ</value>
+  </data>
+  <data name="dateCreated" xml:space="preserve">
+    <value>تاريخ الإنشاء</value>
+  </data>
+  <data name="december" xml:space="preserve">
+    <value>ديسمبر</value>
+  </data>
+  <data name="deduct" xml:space="preserve">
+    <value>خصم</value>
+  </data>
+  <data name="delete" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="deleteAccess" xml:space="preserve">
+    <value>الحذف</value>
+  </data>
+  <data name="deleteApiKey" xml:space="preserve">
+    <value>حذف مفتاح النظام</value>
+  </data>
+  <data name="deleteCaptainFromTga" xml:space="preserve">
+    <value>حذف بيانات المندوب من هيئة النقل</value>
+  </data>
+  <data name="deleteCategory" xml:space="preserve">
+    <value>حذف تصنيف</value>
+  </data>
+  <data name="deliveryDistance" xml:space="preserve">
+    <value>مسافة التوصيل</value>
+  </data>
+  <data name="deliveryInitialDistance" xml:space="preserve">
+    <value>المسافة التي يتم بعدها حساب سعر التوصيل إضافة إلى السعر الإبتدائي (بالأمتار)</value>
+  </data>
+  <data name="deliveryInitialPrice" xml:space="preserve">
+    <value>سعر التوصيل الإبتدائي</value>
+  </data>
+  <data name="deliveryPrice" xml:space="preserve">
+    <value>سعر التوصيل</value>
+  </data>
+  <data name="deliveryPriceDiscount" xml:space="preserve">
+    <value>سعر التوصيل</value>
+  </data>
+  <data name="deliveryPricePerKilometer" xml:space="preserve">
+    <value>سعر التوصيل لكل كيلومتر إضافي</value>
+  </data>
+  <data name="description" xml:space="preserve">
+    <value>الوصف</value>
+  </data>
+  <data name="details" xml:space="preserve">
+    <value>التفاصيل</value>
+  </data>
+  <data name="deviceType" xml:space="preserve">
+    <value>نوع الجهاز</value>
+  </data>
+  <data name="dictCancelUpload" xml:space="preserve">
+    <value>إلغاء الرفع</value>
+  </data>
+  <data name="dictCancelUploadConfirmation" xml:space="preserve">
+    <value>هل أنت متأكد أنك تريد إلغاء هذا الرفع؟</value>
+  </data>
+  <data name="dictDefaultMessage" xml:space="preserve">
+    <value>قم بإسقاط الملفات هنا للرفع</value>
+  </data>
+  <data name="dictFallbackMessage" xml:space="preserve">
+    <value>لا يدعم متصفحك رفع الملفات عن طريق السحب والإفلات.</value>
+  </data>
+  <data name="dictFallbackText" xml:space="preserve">
+    <value>يرجى استخدام النموذج الاحتياطي أدناه لرفع ملفاتك.</value>
+  </data>
+  <data name="dictFileTooBig" xml:space="preserve">
+    <value>الملف كبير جدًا ({{filesize}}MiB). أقصى حجم للملف: {{maxFilesize}}MiB ميغا بايت.</value>
+  </data>
+  <data name="dictInvalidFileType" xml:space="preserve">
+    <value>لا يمكنك رفع ملفات من هذا النوع.</value>
+  </data>
+  <data name="dictMaxFilesExceeded" xml:space="preserve">
+    <value>لا يمكنك رفع المزيد من الملفات.</value>
+  </data>
+  <data name="dictRemoveFile" xml:space="preserve">
+    <value>إزالة الملف</value>
+  </data>
+  <data name="dictResponseError" xml:space="preserve">
+    <value>استجاب الخادم برمز {{statusCode}}.</value>
+  </data>
+  <data name="dictUploadCanceled" xml:space="preserve">
+    <value>تم إلغاء الرفع.</value>
+  </data>
+  <data name="didNotPay" xml:space="preserve">
+    <value>لم يتم الدفع</value>
+  </data>
+  <data name="diplomatic" xml:space="preserve">
+    <value>دبلوماسي</value>
+  </data>
+  <data name="directPayouts" xml:space="preserve">
+    <value>المدفوعات المباشرة</value>
+  </data>
+  <data name="discount" xml:space="preserve">
+    <value>الخصم</value>
+  </data>
+  <data name="discountAmount" xml:space="preserve">
+    <value>قيمة الخصم</value>
+  </data>
+  <data name="discountType" xml:space="preserve">
+    <value>نوع الخصم</value>
+  </data>
+  <data name="dispatchingInterval" xml:space="preserve">
+    <value>بالدقائق الوقت بين كل محاولة بحث عن المناديب القريبين</value>
+  </data>
+  <data name="dispatchingRetries" xml:space="preserve">
+    <value>عدد مرات البحث عن المناديب القريبين</value>
+  </data>
+  <data name="distributionMap" xml:space="preserve">
+    <value>خريطة التوزيع</value>
+  </data>
+  <data name="documentsCategories" xml:space="preserve">
+    <value>تصنيفات المستندات</value>
+  </data>
+  <data name="documentsImages" xml:space="preserve">
+    <value>صور المستندات</value>
+  </data>
+  <data name="doNotNeedOrder" xml:space="preserve">
+    <value>لم أعد أرغب في هذا الطلب</value>
+  </data>
+  <data name="doNotWishOrderDelivery" xml:space="preserve">
+    <value>لا أرغب في توصيل الطلب</value>
+  </data>
+  <data name="downloadReport" xml:space="preserve">
+    <value>تحميل التقرير</value>
+  </data>
+  <data name="driverIsLate" xml:space="preserve">
+    <value>تأخر المندوب</value>
+  </data>
+  <data name="dropOffLocation" xml:space="preserve">
+    <value>مكان التسليم</value>
+  </data>
+  <data name="dropOffTime" xml:space="preserve">
+    <value>وقت تسليم الطلب</value>
+  </data>
+  <data name="duesSendingCancelled" xml:space="preserve">
+    <value>تم إلغاء العملية</value>
+  </data>
+  <data name="duesSendingFailed" xml:space="preserve">
+    <value>تعذر إرسال المستحقات</value>
+  </data>
+  <data name="duesSentSuccessfully" xml:space="preserve">
+    <value>تم إرسالها</value>
+  </data>
+  <data name="edit" xml:space="preserve">
+    <value>تعديل</value>
+  </data>
+  <data name="editAccountDeletionReason" xml:space="preserve">
+    <value>تحرير سبب حذف حساب</value>
+  </data>
+  <data name="editAdmin" xml:space="preserve">
+    <value>تحرير مشرف</value>
+  </data>
+  <data name="editAdvertisement" xml:space="preserve">
+    <value>تحرير إعلان</value>
+  </data>
+  <data name="editBranch" xml:space="preserve">
+    <value>تحرير فرع</value>
+  </data>
+  <data name="editCancellationReason" xml:space="preserve">
+    <value>تحرير سبب الإلغاء</value>
+  </data>
+  <data name="editCaptain" xml:space="preserve">
+    <value>تحرير المندوب</value>
+  </data>
+  <data name="editCategory" xml:space="preserve">
+    <value>تحرير تصنيف</value>
+  </data>
+  <data name="editCity" xml:space="preserve">
+    <value>تحرير مدينة</value>
+  </data>
+  <data name="editClient" xml:space="preserve">
+    <value>تحرير العميل</value>
+  </data>
+  <data name="editCoupon" xml:space="preserve">
+    <value>تحرير كوبون</value>
+  </data>
+  <data name="editDocumentCategory" xml:space="preserve">
+    <value>تحرير تصنيف مستندات</value>
+  </data>
+  <data name="editEmployee" xml:space="preserve">
+    <value>تحرير موظف</value>
+  </data>
+  <data name="editOffer" xml:space="preserve">
+    <value>تحرير العرض</value>
+  </data>
+  <data name="editProduct" xml:space="preserve">
+    <value>تحرير المنتج</value>
+  </data>
+  <data name="editProductAddon" xml:space="preserve">
+    <value>تحرير إضافة منتج</value>
+  </data>
+  <data name="editProductAddonChoice" xml:space="preserve">
+    <value>تحرير خيار لإضافة المنتج</value>
+  </data>
+  <data name="editProductCategory" xml:space="preserve">
+    <value>تحرير تصنيف منتج</value>
+  </data>
+  <data name="editSettings" xml:space="preserve">
+    <value>تحرير الإعدادات</value>
+  </data>
+  <data name="editStore" xml:space="preserve">
+    <value>تحرير متجر</value>
+  </data>
+  <data name="editStoreCategory" xml:space="preserve">
+    <value>تحرير تصنيف متجر</value>
+  </data>
+  <data name="editSubcategory" xml:space="preserve">
+    <value>تحرير تصنيف فرعي</value>
+  </data>
+  <data name="editWorkSchedule" xml:space="preserve">
+    <value>تحرير وقت عمل</value>
+  </data>
+  <data name="electronicPayment" xml:space="preserve">
+    <value>دفع إلكتروني</value>
+  </data>
+  <data name="electronicPaymentPayBack" xml:space="preserve">
+    <value>سداد دفع إلكتروني</value>
+  </data>
+  <data name="email" xml:space="preserve">
+    <value>البريد الإلكتروني</value>
+  </data>
+  <data name="emailIgnoreMessage" xml:space="preserve">
+    <value>إذا كنت لم تتقدم بهذا الطلب، يرجى تجاهل هذا البريد الإلكتروني.</value>
+  </data>
+  <data name="emailReport" xml:space="preserve">
+    <value>إرسال التقرير عبر البريد الإلكتروني</value>
+  </data>
+  <data name="emails" xml:space="preserve">
+    <value>عناوين البريد الإلكتروني</value>
+  </data>
+  <data name="emailsAddresses" xml:space="preserve">
+    <value>عناوين البريد الإلكتروني</value>
+  </data>
+  <data name="emailSentMessage" xml:space="preserve">
+    <value>أرسلنا رسالة بريد إلكتروني مع إرشادات إعادة تعيين كلمة المرور إلى بريدك الإلكتروني</value>
+  </data>
+  <data name="employee" xml:space="preserve">
+    <value>الموظف</value>
+  </data>
+  <data name="employees" xml:space="preserve">
+    <value>الموظفين</value>
+  </data>
+  <data name="endDate" xml:space="preserve">
+    <value>تاريخ النهاية</value>
+  </data>
+  <data name="english" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="englishDescription" xml:space="preserve">
+    <value>الوصف باللغة الإنجليزية</value>
+  </data>
+  <data name="englishHtmlContent" xml:space="preserve">
+    <value>محتوى html الإنجليزي</value>
+  </data>
+  <data name="englishMessage" xml:space="preserve">
+    <value>الرسالة بالإنجليزي</value>
+  </data>
+  <data name="englishName" xml:space="preserve">
+    <value>الاسم الإنجليزي</value>
+  </data>
+  <data name="englishPrivacyPolicy" xml:space="preserve">
+    <value>سياسة الخصوصية باللغة الإنجليزية</value>
+  </data>
+  <data name="englishTermsAndConditions" xml:space="preserve">
+    <value>شروط الاستخدام باللغة الإنجليزية</value>
+  </data>
+  <data name="englishTitle" xml:space="preserve">
+    <value>العنوان الإنجليزي</value>
+  </data>
+  <data name="enterLocation" xml:space="preserve">
+    <value>اكتب العنوان</value>
+  </data>
+  <data name="enterYourPassword" xml:space="preserve">
+    <value>أدخل كلمة المرور للتحقق:</value>
+  </data>
+  <data name="errorAccountDeleteOngoingOrders" xml:space="preserve">
+    <value>لديك طلبات قيد التنفيذ. الرجاء إنهاء أو إلغاء جميع الطلبات قيد التنفيذ أولاً من خلال التواصل مع الدعم الفني</value>
+  </data>
+  <data name="errorAccountDeletionNotAvailable" xml:space="preserve">
+    <value>عذراً, ميزة حذف الحسابات غير متاحة الآن الرجاء التواصل مع الدعم الفني</value>
+  </data>
+  <data name="errorAccountDeletionReasonNotFound" xml:space="preserve">
+    <value>لم يتم العثور على سبب حذف الحساب</value>
+  </data>
+  <data name="errorAccountHasDues" xml:space="preserve">
+    <value>عليك مستحقات الرجاء سدادها أو التواصل مع الدعم الفني أولاً</value>
+  </data>
+  <data name="errorAccountHasWalletCredit" xml:space="preserve">
+    <value>لديك رصيد في محفظتك الرجاء التواصل مع الدعم الفني أولاً</value>
+  </data>
+  <data name="errorAccountNotFound" xml:space="preserve">
+    <value>لم يتم العثور على الحساب</value>
+  </data>
+  <data name="errorAddressLocationRequired" xml:space="preserve">
+    <value>موقع العنوان إجباري</value>
+  </data>
+  <data name="errorAddressRequired" xml:space="preserve">
+    <value>حقل العنوان إجباري</value>
+  </data>
+  <data name="errorAddressTypeRequired" xml:space="preserve">
+    <value>الرجاء اختيار اسم العنوان</value>
+  </data>
+  <data name="errorAdminNotFound" xml:space="preserve">
+    <value>لم يتم العثور على حساب مدير مطابق للبيانات المدخلة</value>
+  </data>
+  <data name="errorAdvertisementImage" xml:space="preserve">
+    <value>حقل صورة الإعلان مطلوب</value>
+  </data>
+  <data name="errorAdvertisementNotFound" xml:space="preserve">
+    <value>لم يتم العثور على الإعلان</value>
+  </data>
+  <data name="errorAdvertisementLink" xml:space="preserve">
+    <value>الرجاء إدخال رابط صحيح للإعلان</value>
+  </data>
+  <data name="errorAdvertisementStore" xml:space="preserve">
+    <value>الرجاء اختيار متجر الإعلان</value>
+  </data>
+  <data name="errorAlreadyPaidForOrder" xml:space="preserve">
+    <value>تم الدفع بالفعل لهذا الطلب</value>
+  </data>
+  <data name="errorAlreadyProcessedPayment" xml:space="preserve">
+    <value>تمت معالجة عملية الدفع بالفعل</value>
+  </data>
+  <data name="errorAlreadyUsedCouponInOrder" xml:space="preserve">
+    <value>يوجد كوبون قد تم استخدامه لهذا الطلب</value>
+  </data>
+  <data name="errorAlreadyUsedWalletInOrder" xml:space="preserve">
+    <value>تم استخدام رصيد المحفظة لهذا الطلب بالفعل</value>
+  </data>
+  <data name="errorAndroidCaptainApp" xml:space="preserve">
+    <value>تاريخ تطبيق ال Android للمناديب لا يمكن أن يكون فارغا إذا كان إصدار التطبيق ليس 0</value>
+  </data>
+  <data name="errorAndroidClientApp" xml:space="preserve">
+    <value>تاريخ تطبيق ال Android للعميل لا يمكن أن يكون فارغا إذا كان إصدار التطبيق ليس 0</value>
+  </data>
+  <data name="errorApiKeyNotFound" xml:space="preserve">
+    <value>لم يتم العثور على مفتاح النظام</value>
+  </data>
+  <data name="errorApiKeyRole" xml:space="preserve">
+    <value>صلاحية مفتاح النظام غير صحيحة</value>
+  </data>
+  <data name="errorArabicChoices" xml:space="preserve">
+    <value>الرجاء إضافة خيار واحد أو أكثر باللغة العربية</value>
+  </data>
+  <data name="errorArabicChoicesExceedEnglishChoices" xml:space="preserve">
+    <value>عدد الخيارات اللتي باللغة العربية أكثر من الخيارات اللتي باللغة الإنجليزية. الرجاء التأكد من تساوي عدد الخيارات اللتي باللغة العربية و اللتي باللغة الإنجليزية</value>
+  </data>
+  <data name="errorBlockedAccount" xml:space="preserve">
+    <value>هذا الحساب قد تم حظره</value>
+  </data>
+  <data name="errorBranchNotFound" xml:space="preserve">
+    <value>لم يتم العثور على الفرع</value>
+  </data>
+  <data name="errorCancellationMessageRequired" xml:space="preserve">
+    <value>الرجاء توضيح سبب الإلغاء</value>
+  </data>
+  <data name="errorCancellationReasonNotFound" xml:space="preserve">
+    <value>لم يتم العثور على سبب الإلغاء</value>
+  </data>
+  <data name="errorCapitalLetterInPassword" xml:space="preserve">
+    <value>يجب أن يحتوي على حرف كبير واحد على الأقل</value>
+  </data>
+  <data name="errorCaptainDocuments" xml:space="preserve">
+    <value>الرجاء إرفاق جميع المستندات المطلوبة</value>
+  </data>
+  <data name="errorCaptainNotFound" xml:space="preserve">
+    <value>لم يتم العثور على المندوب</value>
+  </data>
+  <data name="errorCaptainPaymentNotFound" xml:space="preserve">
+    <value>لم يتم العثور على أمر الدفع الخاص بالمندوب لهذا الطلب</value>
+  </data>
+  <data name="errorCaptainReachedFeesLimit" xml:space="preserve">
+    <value>عذرا ، لا يمكنك قبول الطلبات. يرجى دفع الرسوم التي تبلغ {0:f2} ر.س لقبول الطلبات</value>
+  </data>
+  <data name="errorCaptainsAccountsClosingDay" xml:space="preserve">
+    <value>الرجاء اختيار اليوم و الوقت الذي يتم فيه إغلاق حسابات المناديب الذين رصيد محفظتهم بالسالب أو قم بتعطيل هذا الخيار</value>
+  </data>
+  <data name="errorCartCoupon" xml:space="preserve">
+    <value>عذرا هذا الكوبون لا ينطبق على طلبك الحالي</value>
+  </data>
+  <data name="errorCartIsEmpty" xml:space="preserve">
+    <value>الرجاء إضافة منتجات إلى السلة</value>
+  </data>
+  <data name="errorCartProductNotFound" xml:space="preserve">
+    <value>لم يتم العثور على هذا المنتج في سلة التسوق</value>
+  </data>
+  <data name="errorCategoryNotFound" xml:space="preserve">
+    <value>لم يتم العثور على التصنيف</value>
+  </data>
+  <data name="errorChatMessage" xml:space="preserve">
+    <value>الرجاء كتابة رسالة</value>
+  </data>
+  <data name="errorChatNotFound" xml:space="preserve">
+    <value>لم يتم العثور على المحادثة</value>
+  </data>
+  <data name="errorChoicesPrices" xml:space="preserve">
+    <value>الرجاء إضافة الأسعار إلى كافة الاختيارات أو حذف كافة الأسعار لعمل كل الاختيارات بدون سعر</value>
+  </data>
+  <data name="errorCityNotFound" xml:space="preserve">
+    <value>لم يتم العثور على المدينة</value>
+  </data>
+  <data name="errorCityRequired" xml:space="preserve">
+    <value>حقل المدينة إجبارية</value>
+  </data>
+  <data name="errorClientNotFound" xml:space="preserve">
+    <value>لم يتم العثور على العميل</value>
+  </data>
+  <data name="errorClientUsedCoupon" xml:space="preserve">
+    <value>لقد استخدمت بالفعل هذا الكوبون</value>
+  </data>
+  <data name="errorClosedTicket" xml:space="preserve">
+    <value>هذه التذكرة قد تم إغلاقها</value>
+  </data>
+  <data name="errorCommissionAmount" xml:space="preserve">
+    <value>الرجاء تحديد مقدار العمولة</value>
+  </data>
+  <data name="errorCommissionType" xml:space="preserve">
+    <value>الرجاء تحديد نوع العمولة</value>
+  </data>
+  <data name="errorContactSupportToCancelOrder" xml:space="preserve">
+    <value>الرجاء التواصل مع الدعم الفني لإلغاء الطلب</value>
+  </data>
+  <data name="errorCouponBeginningDate" xml:space="preserve">
+    <value>عذراً, لا يمكن استخدام الكوبون قبل تاريخ {0}</value>
+  </data>
+  <data name="errorCouponIsRequired" xml:space="preserve">
+    <value>حقل الكوبون إجباري</value>
+  </data>
+  <data name="errorCouponNotFound" xml:space="preserve">
+    <value>لم يتم العثور على الكوبون</value>
+  </data>
+  <data name="errorCouponPurchaseAmount" xml:space="preserve">
+    <value>عذرا يجب أن يكون مجموع مشترياتك أكثر من {0:0.00} {1} حتى يتم تنفيذ الكوبون</value>
+  </data>
+  <data name="errorDateRange" xml:space="preserve">
+    <value>تاريخ البداية لا يمكن أن يكون بعد أو مساوياً لتاريخ النهاية</value>
+  </data>
+  <data name="errorDeletionReasonIsRequired" xml:space="preserve">
+    <value>الرجاء اختيار سبب حذف الحساب</value>
+  </data>
+  <data name="errorDidNotPayOrder" xml:space="preserve">
+    <value>الرجاء الدفع لإكمال الطلب</value>
+  </data>
+  <data name="errorDropOffLocationIsRequired" xml:space="preserve">
+    <value>الرجاء تحديد موقع الاستلام</value>
+  </data>
+  <data name="errorDuplicateAccountDeletionArabicName" xml:space="preserve">
+    <value>يوجد سبب حذف حساب مسجل بنفس الاسم العربي</value>
+  </data>
+  <data name="errorDuplicateAccountDeletionEnglishName" xml:space="preserve">
+    <value>يوجد سبب حذف حساب مسجل بنفس الاسم الإنجليزي</value>
+  </data>
+  <data name="errorDuplicateAdminEmail" xml:space="preserve">
+    <value>يوجد مشرف مسجل بنفس البريد الإلكتروني</value>
+  </data>
+  <data name="errorDuplicateAdminMobileNumber" xml:space="preserve">
+    <value>عذراً هذا الرقم مستخدم</value>
+  </data>
+  <data name="errorDuplicateAdminUsername" xml:space="preserve">
+    <value>يوجد مشرف مسجل بنفس اسم المستخدم</value>
+  </data>
+  <data name="errorDuplicateCaptainEmail" xml:space="preserve">
+    <value>يوجد حساب مندوب مسجل بنفس البريد الإلكتروني</value>
+  </data>
+  <data name="errorDuplicateCaptainIdNumber" xml:space="preserve">
+    <value>عذراً رقم الهوية / الإقامة مستخدم مسبقاً</value>
+  </data>
+  <data name="errorDuplicateCaptainMobileNumber" xml:space="preserve">
+    <value>عذراً هذا الرقم مستخدم</value>
+  </data>
+  <data name="errorDuplicateCategoryArabicName" xml:space="preserve">
+    <value>يوجد تصنيف مسجل بنفس الاسم العربي</value>
+  </data>
+  <data name="errorDuplicateCategoryEnglishName" xml:space="preserve">
+    <value>يوجد تصنيف مسجل بنفس الاسم الإنجليزي</value>
+  </data>
+  <data name="errorDuplicateCityArabicName" xml:space="preserve">
+    <value>توجد مدينة مسجلة بنفس الاسم العربي</value>
+  </data>
+  <data name="errorDuplicateCityEnglishName" xml:space="preserve">
+    <value>توجد مدينة مسجلة بنفس الاسم الإنجليزي</value>
+  </data>
+  <data name="errorDuplicateClientEmail" xml:space="preserve">
+    <value>يوجد عميل مسجل بنفس البريد الإلكتروني</value>
+  </data>
+  <data name="errorDuplicateClientMobileNumber" xml:space="preserve">
+    <value>عذراً هذا الرقم مستخدم</value>
+  </data>
+  <data name="errorDuplicateCouponSerialNumber" xml:space="preserve">
+    <value>يوجد كوبون مسجل بنفس الرقم التسلسلي</value>
+  </data>
+  <data name="errorDuplicateEmail" xml:space="preserve">
+    <value>يوجد بريد إلكتروني مكرر</value>
+  </data>
+  <data name="errorDuplicateEmployeeEmail" xml:space="preserve">
+    <value>يوجد موظف مسجل بنفس البريد الإلكتروني</value>
+  </data>
+  <data name="errorDuplicateEmployeeMobileNumber" xml:space="preserve">
+    <value>عذراً هذا الرقم مستخدم</value>
+  </data>
+  <data name="errorDuplicateEmployeeUsername" xml:space="preserve">
+    <value>يوجد موظف مسجل بنفس اسم المستخدم</value>
+  </data>
+  <data name="errorDuplicateReasonArabicName" xml:space="preserve">
+    <value>يوجد سبب مسجل نفس الاسم العربي</value>
+  </data>
+  <data name="errorDuplicateReasonEnglishName" xml:space="preserve">
+    <value>يوجد سبب مسجل نفس الاسم الإنجليزي</value>
+  </data>
+  <data name="errorDuplicateStoreArabicName" xml:space="preserve">
+    <value>يوجد متجر مسجل بنفس الاسم العربي</value>
+  </data>
+  <data name="errorDuplicateStoreEnglishName" xml:space="preserve">
+    <value>يوجد متجر مسجل بنفس الاسم الإنجليزي</value>
+  </data>
+  <data name="errorDuplicateWorkScheduleArabicName" xml:space="preserve">
+    <value>يوجد وقت عمل مسجل بنفس الاسم العربي</value>
+  </data>
+  <data name="errorDuplicateWorkScheduleEnglishName" xml:space="preserve">
+    <value>يوجد وقت عمل مسجل بنفس الاسم الإنجليزي</value>
+  </data>
+  <data name="errorEitherSelectRegisterOrDeleteForTGA" xml:space="preserve">
+    <value>الرجاء إما تحديد إرسال بيانات المندوب أو حذف بيانات المندوب من الهيئة العامة للنقل. تحديد كلا الخيارين غير مسموح به</value>
+  </data>
+  <data name="errorEmailRequired" xml:space="preserve">
+    <value>حقل البريد الإلكتروني إجباري</value>
+  </data>
+  <data name="errorEmployeeBranchNotFound" xml:space="preserve">
+    <value>لم يتم العثور على أي فرع تم إدراج هذا الحساب عليه. الرجاء التواصل مع الدعم الفني</value>
+  </data>
+  <data name="errorEmployeeNotFound" xml:space="preserve">
+    <value>لم يتم العثور على الموظف</value>
+  </data>
+  <data name="errorEnglishChoices" xml:space="preserve">
+    <value>الرجاء إضافة خيار واحد أو أكثر باللغة الإنجليزية</value>
+  </data>
+  <data name="errorEnglishChoicesExceedArabicChoices" xml:space="preserve">
+    <value>عدد الخيارات اللتي باللغة الإنجليزية أكثر من الخيارات اللتي باللغة العربية. الرجاء التأكد من تساوي عدد الخيارات اللتي باللغة العربية و اللتي باللغة الإنجليزية</value>
+  </data>
+  <data name="errorEqualOfferTimeRange" xml:space="preserve">
+    <value>وقت بداية العرض يجب أن لا يكون مطابقا لوقت نهاية العرض</value>
+  </data>
+  <data name="errorExceededClientOrderLimit" xml:space="preserve">
+    <value>لديك طلبات قيد التنفيذ حالياً. الرجاء اتمامها قبل تنفيذ طلب جديد</value>
+  </data>
+  <data name="errorExpiredCoupon" xml:space="preserve">
+    <value>انتهت صلاحية هذا الكوبون</value>
+  </data>
+  <data name="errorFirstShift" xml:space="preserve">
+    <value>بداية و نهاية المناوبة الأولى لا يمكن أن يكونا متساويين</value>
+  </data>
+  <data name="errorFirstShiftEnd" xml:space="preserve">
+    <value>الرجاء اختيار نهاية المناوبة الأولى</value>
+  </data>
+  <data name="errorFirstShiftStart" xml:space="preserve">
+    <value>الرجاء اختيار بداية المناوبة الأولى</value>
+  </data>
+  <data name="errorFreeCaptainsDay" xml:space="preserve">
+    <value>الرجاء اختيار اليوم المجاني للمناديب أو قم تعطيل هذا الخيار</value>
+  </data>
+  <data name="errorFreezedAccount" xml:space="preserve">
+    <value>عذرا ، لا يمكنك قبول الطلب. يرجى دفع الرسوم لقبول الطلبات</value>
+  </data>
+  <data name="errorFromTGA" xml:space="preserve">
+    <value>حدث خطأ من هيئة النقل, بيانات الخطأ: \n {0}</value>
+  </data>
+  <data name="errorFullName" xml:space="preserve">
+    <value>حقل الاسم يجب أن يتكون من ثلاثة كلمات على الأقل</value>
+  </data>
+  <data name="errorGeneral" xml:space="preserve">
+    <value>حدث خطأ. الرجاء معاودة المحاولة في وقت لاحق</value>
+  </data>
+  <data name="errorGoogleReCaptcha" xml:space="preserve">
+    <value>تعذر التحقق من رمز ال Google ReCaptcha الرجاء المحاولة لاحقاً</value>
+  </data>
+  <data name="errorImageRequired" xml:space="preserve">
+    <value>حقل الصورة إجباري</value>
+  </data>
+  <data name="errorImportConversionException" xml:space="preserve">
+    <value>البيانات غير صحيحة في الصف {0} و العمود رقم {1}</value>
+  </data>
+  <data name="errorImportProductImage" xml:space="preserve">
+    <value>تعذر استيراد صورة المنتج {0}</value>
+  </data>
+  <data name="errorImportProducts" xml:space="preserve">
+    <value>تعذر استيراد ملف المنتجات. البيانات غير صحيحة في الصف {0} و رسالة الخطأ هي {1}</value>
+  </data>
+  <data name="errorImportProductsAddons" xml:space="preserve">
+    <value>تعذر استيراد ملف إضافات المنتجات. البيانات غير صحيحة في الصف {0} و رسالة الخطأ هي {1}</value>
+  </data>
+  <data name="errorImportProductsAddonsChoices" xml:space="preserve">
+    <value>تعذر استيراد ملف خيارات إضافات المنتجات. البيانات غير صحيحة في الصف {0} و رسالة الخطأ هي {1}</value>
+  </data>
+  <data name="errorImportProductsCategories" xml:space="preserve">
+    <value>تعذر استيراد ملف تصنيفات المنتجات. البيانات غير صحيحة في الصف {0} و رسالة الخطأ هي {1} </value>
+  </data>
+  <data name="errorInactiveCoupon" xml:space="preserve">
+    <value>عذراً, هذا الكوبون غير متاح الآن</value>
+  </data>
+  <data name="errorIncorrectAdminPassword" xml:space="preserve">
+    <value>كلمة مرور المشرف غير صحيحة</value>
+  </data>
+  <data name="errorIncorrectAppCredentials" xml:space="preserve">
+    <value>رقم الجوال أو كلمة المرور غير صحيحة</value>
+  </data>
+  <data name="errorIncorrectCoupon" xml:space="preserve">
+    <value>الكوبون غير صحيح</value>
+  </data>
+  <data name="errorIncorrectCredentials" xml:space="preserve">
+    <value>اسم المستخدم أو كلمة المرور غير صحيحة</value>
+  </data>
+  <data name="errorIncorrectEmail" xml:space="preserve">
+    <value>البريد الإلكتروني غير صحيح، يرجى التأكد من أن هذا هو البريد الإلكتروني الصحيح لحساب المستخدم الخاص بك</value>
+  </data>
+  <data name="errorIncorrectPassword" xml:space="preserve">
+    <value>كلمة المرور غير صحيحة</value>
+  </data>
+  <data name="errorIncorrectVerificationCode" xml:space="preserve">
+    <value>رمز التحقق غير صحيح</value>
+  </data>
+  <data name="errorInsufficientFunds" xml:space="preserve">
+    <value>عذراً، رصيدك غير كافي</value>
+  </data>
+  <data name="errorInsufficientWalletCredit" xml:space="preserve">
+    <value>عذرا ، ليس لديك رصيد كاف في المحفظة. رصيد محفظتك هو {0}</value>
+  </data>
+  <data name="errorInvalidAddress" xml:space="preserve">
+    <value>لم يتم العثور على العنوان المراد تحديثه</value>
+  </data>
+  <data name="errorInvalidCancellationReason" xml:space="preserve">
+    <value>سبب الإلغاء غير صحيح. الرجاء اختيار سبب من القائمة</value>
+  </data>
+  <data name="errorInvalidCaptainId" xml:space="preserve">
+    <value>أحد المناديب الذين تم اختيارهم غير موجود</value>
+  </data>
+  <data name="errorInvalidChoicesPrices" xml:space="preserve">
+    <value>أسعار الاختيارات غير صالحة</value>
+  </data>
+  <data name="errorInvalidCity" xml:space="preserve">
+    <value>قيمة حقل المدينة غير صحيحة</value>
+  </data>
+  <data name="errorInvalidClientId" xml:space="preserve">
+    <value>أحد العملاء الذين تم اختيارهم غير موجود</value>
+  </data>
+  <data name="errorInvalidDatabaseId" xml:space="preserve">
+    <value>معرف قاعدة البيانات غير صالح</value>
+  </data>
+  <data name="errorInvalidDates" xml:space="preserve">
+    <value>تاريخ البداية لا يمكن أن يكون بعد تاريخ النهاية</value>
+  </data>
+  <data name="errorInvalidDeletionReason" xml:space="preserve">
+    <value>سبب حذف الحساب غير صحيح</value>
+  </data>
+  <data name="errorInvalidEmail" xml:space="preserve">
+    <value>الرجاء إدخال بريد إلكتروني صحيح</value>
+  </data>
+  <data name="errorInvalidEmails" xml:space="preserve">
+    <value>أحد عناوين البريد الإلكتروني المدخلة غير صحيح</value>
+  </data>
+  <data name="errorInvalidIdNumber" xml:space="preserve">
+    <value>رقم الهوية يجب أن يتكون من 10 رموز</value>
+  </data>
+  <data name="errorInvalidInput" xml:space="preserve">
+    <value>البيانات المدخلة غير صحيحة</value>
+  </data>
+  <data name="errorInvalidMobileNumber" xml:space="preserve">
+    <value>صيغة رقم الجوال غير سليمة</value>
+  </data>
+  <data name="errorInvalidPaymentMethod" xml:space="preserve">
+    <value>وسيلة الدفع غير صالحة</value>
+  </data>
+  <data name="errorInvalidPercentageValue" xml:space="preserve">
+    <value>لا يمكن أن تكون قيمة النسبة المئوية أكثر من 100</value>
+  </data>
+  <data name="errorInvalidReportType" xml:space="preserve">
+    <value>نوع التقرير غير صحيح</value>
+  </data>
+  <data name="errorInvalidSequenceNumber" xml:space="preserve">
+    <value>الرقم التسلسلي غير صحيح. يجب أن يتكون الرقم التسلسلي من أربعة إلى تسعة أرقام فقط</value>
+  </data>
+  <data name="errorInvalidStoreId" xml:space="preserve">
+    <value>أحد المتاجر التي تم اختيارها غير موجود</value>
+  </data>
+  <data name="errorInvalidSupportTicketCategory" xml:space="preserve">
+    <value>عنوان تذكرة الدعم الفني غير صحيح</value>
+  </data>
+  <data name="errorInvalidSupportTicketSubcategory" xml:space="preserve">
+    <value>العنوان الفرعي لتذكرة الدعم الفني غير صحيح</value>
+  </data>
+  <data name="errorInvalidUsageLimit" xml:space="preserve">
+    <value>لا يمكن أن يكون حد الاستخدام أقل من عدد المرات المتبقية</value>
+  </data>
+  <data name="errorInvalidValue" xml:space="preserve">
+    <value>خطأ القيمة غير صالحة</value>
+  </data>
+  <data name="errorInvalidVehicleNumberLength" xml:space="preserve">
+    <value>عدد رموز لوحة المركبة غير صحيح</value>
+  </data>
+  <data name="errorInvalidVehicleNumberLetters" xml:space="preserve">
+    <value>أحرف لوحة المركبة غير صحيحة. يجب أن تتكون أحرف المركبة من ثلاثة أحرف من الأحرف العربية التالية (ا ب ح د ر س ص ط ع ق ك ل م ن ه و ى)</value>
+  </data>
+  <data name="errorInvalidVehicleNumberNumbers" xml:space="preserve">
+    <value>رقم لوحة المركبة غير صحيح. يجب أن يتكون رقم اللوحة من أربعة أرقام</value>
+  </data>
+  <data name="errorInvoicePhoto" xml:space="preserve">
+    <value>الرجاء تصوير الفاتورة</value>
+  </data>
+  <data name="erroriOSCaptainApp" xml:space="preserve">
+    <value>تاريخ تطبيق ال iOS للمناديب لا يمكن أن يكون فارغا إذا كان إصدار التطبيق ليس 0</value>
+  </data>
+  <data name="erroriOSClientApp" xml:space="preserve">
+    <value>تاريخ تطبيق ال iOS للعميل لا يمكن أن يكون فارغا إذا كان إصدار التطبيق ليس 0</value>
+  </data>
+  <data name="errorLetterInPassword" xml:space="preserve">
+    <value>يجب أن يحتوي على حرف واحد على الأقل</value>
+  </data>
+  <data name="errorMadaOnCreditCard" xml:space="preserve">
+    <value>لم نتمكن من معالجة طلبك. تم استخدام بطاقة مدى مع طريقة الدفع العادية بالبطاقة الائتمانية. الرجاء اختيار تغيير طريقة الدفع إلى مدى</value>
+  </data>
+  <data name="errorMaxPassword" xml:space="preserve">
+    <value>{0} حرف على الأكثر</value>
+  </data>
+  <data name="errorMinimumOrderAmount" xml:space="preserve">
+    <value>الحد الأدنى للطلب {0} {1}</value>
+  </data>
+  <data name="errorMinimumWords" xml:space="preserve">
+    <value>مطلوب {0} كلمة على الأقل</value>
+  </data>
+  <data name="errorMinPassword" xml:space="preserve">
+    <value>{0} حرف على الأقل</value>
+  </data>
+  <data name="errorMinUsername" xml:space="preserve">
+    <value>اسم المستخدم يجب أن يكون على الأقل 3 أحرف</value>
+  </data>
+  <data name="errorMobileNumber" xml:space="preserve">
+    <value>حقل رقم الجوال إجباري</value>
+  </data>
+  <data name="errorMultiChoiceAddonActiveByDefault" xml:space="preserve">
+    <value>هذا الخيار ينتمي إلى إضافة تحتوي على خيار آخر مفعل. الرجاء إلغاء تفعيل بقية الخيارات أولاً</value>
+  </data>
+  <data name="errorNameRequired" xml:space="preserve">
+    <value>حقل الاسم إجباري</value>
+  </data>
+  <data name="errorNewClientsCoupon" xml:space="preserve">
+    <value>هذا الكوبون للعملاء الجدد فقط</value>
+  </data>
+  <data name="errorNoNearbyBranchWasFound" xml:space="preserve">
+    <value>لم يتم العثور على فرع قريب</value>
+  </data>
+  <data name="errorNoPermissions" xml:space="preserve">
+    <value>الرجاء اختيار صلاحية واحدة على الأقل</value>
+  </data>
+  <data name="errorNotAuthroizedOrdersEmployee" xml:space="preserve">
+    <value>هذا الحساب غير مصرح له بإدارة الطلبات. الرجاء التواصل مع الدعم الفني</value>
+  </data>
+  <data name="errorNotAuthroizedTransactionsEmployee" xml:space="preserve">
+    <value>هذا الحساب غير مصرح له بالإطلاع على المحفظة. الرجاء التواصل مع الدعم الفني</value>
+  </data>
+  <data name="errorNotMultiChoiceAddon" xml:space="preserve">
+    <value>هذه الإضافة ليست إضافة متعددة الخيارات</value>
+  </data>
+  <data name="errorNumericAddonLimits" xml:space="preserve">
+    <value>لا يمكن للحد الأدنى للإضافة العددية أن يكون أكبر من الحد الأقصى</value>
+  </data>
+  <data name="errorNumericAddonMaximum" xml:space="preserve">
+    <value>أقصى عدد للإضافة العددية يجب أن يكون واحد على الأقل</value>
+  </data>
+  <data name="errorNumericAddonMinimum" xml:space="preserve">
+    <value>أدنى عدد للإضافة العددية يجب أن يكون صفر على الأقل</value>
+  </data>
+  <data name="errorNumericMinimum" xml:space="preserve">
+    <value>لا يمكن أن تكون القيمة أقل من {0}</value>
+  </data>
+  <data name="errorOfferNotFound" xml:space="preserve">
+    <value>لم يتم العثور على العرض</value>
+  </data>
+  <data name="errorOfferTimeRange" xml:space="preserve">
+    <value>الرجاء تحديد كل من وقت البدء ووقت الانتهاء أو إلغاء تحديد كليهما</value>
+  </data>
+  <data name="errorOfferWasAppliedOnOrder" xml:space="preserve">
+    <value>عذراً, تم تطبيق عرض و إضافة خصم إلى طلبك مسبقاً </value>
+  </data>
+  <data name="errorOneAdmin" xml:space="preserve">
+    <value>لا يمكنك حذف جميع المشرفين، يجب أن يكون هنالك مشرف واحد على الأقل لإدارة النظام</value>
+  </data>
+  <data name="errorOngoingOrder" xml:space="preserve">
+    <value>لديك طلب قيد التنفيذ, الرجاء إكماله أولاً</value>
+  </data>
+  <data name="errorOpenSupportTicket" xml:space="preserve">
+    <value>لديك تذكرة دعم فني مفتوحة. الرجاء التواصل مع الدعم الفني لإغلاق التذكرة قبل فتح تذكرة جديدة </value>
+  </data>
+  <data name="errorOrderCancellationNotAvailable" xml:space="preserve">
+    <value>عذراً, إلغاء الطلبات غير متاح حالياً. الرجاء المحاولة لاحقاً</value>
+  </data>
+  <data name="errorOrderHasNoCaptain" xml:space="preserve">
+    <value>هذا الطلب ليس لديه مندوب</value>
+  </data>
+  <data name="errorOrderNotFound" xml:space="preserve">
+    <value>عذراً لم يتم العثور على الطلب</value>
+  </data>
+  <data name="errorOrderPaymentMethodRequired" xml:space="preserve">
+    <value>الرجاء اختيار وسيلة الدفع</value>
+  </data>
+  <data name="errorOrderTimeField" xml:space="preserve">
+    <value>الرجاء اختيار حقل الوقت الخاص بالطلب</value>
+  </data>
+  <data name="errorOtherAddressTypeTitleRequired" xml:space="preserve">
+    <value>الرجاء كتابة اسم العنوان</value>
+  </data>
+  <data name="errorOtherCaptainOrder" xml:space="preserve">
+    <value>تم استلام هذا الطلب من قبل مندوب آخر</value>
+  </data>
+  <data name="errorOtherClientOrder" xml:space="preserve">
+    <value>هذا الطلب ينتمي إلى عميل آخر</value>
+  </data>
+  <data name="errorOtherEmployeeOrder" xml:space="preserve">
+    <value>هذا الطلب ينتمي إلى موظف آخر</value>
+  </data>
+  <data name="errorOutsideServiceZone" xml:space="preserve">
+    <value>عذرا ، موقعك حالياً خارج نطاق خدمتنا</value>
+  </data>
+  <data name="errorPasswordConfirmation" xml:space="preserve">
+    <value>كلمتا المرور غير متطابقتين</value>
+  </data>
+  <data name="errorPaymentAmountRequired" xml:space="preserve">
+    <value>لم نتمكن من معالجة طلبك. حقل المبلغ إجباري</value>
+  </data>
+  <data name="errorPaymentAuthenticationFailed" xml:space="preserve">
+    <value>لم نتمكن من معالجة طلبك. فشلت عملية التحقق</value>
+  </data>
+  <data name="errorPaymentClosedAccount" xml:space="preserve">
+    <value>لم نتمكن من معالجة طلبك. الساب مغلق</value>
+  </data>
+  <data name="errorPaymentDisabledDebitCard" xml:space="preserve">
+    <value>لم نتمكن من إتمام عملية الدفع. لم يتم تفعيل الخصم المباشر لحسابك أو البنك المحدد</value>
+  </data>
+  <data name="errorPaymentExpiryDate" xml:space="preserve">
+    <value>لم نتمكن من معالجة طلبك. تاريخ انتهاء صلاحية البطاقة غير صحيح</value>
+  </data>
+  <data name="errorPaymentFailedAuthorization" xml:space="preserve">
+    <value>لم نتمكن من معالجة طلبك. فشل عملية التحقق</value>
+  </data>
+  <data name="errorPaymentGeneral" xml:space="preserve">
+    <value>لم نتمكن من معالجة طلبك. الرجاء المحاولة في وقت لاحق</value>
+  </data>
+  <data name="errorPaymentGeneralWithCode" xml:space="preserve">
+    <value>لم نتمكن من معالجة طلبك. رمز الخطأ {0}</value>
+  </data>
+  <data name="errorPaymentInsufficientCredit" xml:space="preserve">
+    <value>رصيد الحساب غير كافٍ لإتمام عملية الدفع</value>
+  </data>
+  <data name="errorPaymentInvalidAccount" xml:space="preserve">
+    <value>لم نتمكن من معالجة طلبك. الحساب غير صحيح</value>
+  </data>
+  <data name="errorPaymentInvalidAccountData" xml:space="preserve">
+    <value>لم نتمكن من معالجة طلبك. بيانات الحساب غير صحيحة</value>
+  </data>
+  <data name="errorPaymentInvalidAmount" xml:space="preserve">
+    <value>لم نتمكن من معالجة طلبك. المبلغ غير صحيح</value>
+  </data>
+  <data name="errorPaymentInvalidBankCount" xml:space="preserve">
+    <value>لم نتمكن من إتمام عملية الدفع. بيانات الحساب المصرفي غير صحيحة</value>
+  </data>
+  <data name="errorPaymentInvalidCity" xml:space="preserve">
+    <value>لم نتمكن من معالجة طلبك. بيانات المدينة غير صحيحة</value>
+  </data>
+  <data name="errorPaymentInvalidCurrency" xml:space="preserve">
+    <value>لم نتمكن من معالجة طلبك. عملة الدفع غير مدعومة</value>
+  </data>
+  <data name="errorPaymentInvalidCvv" xml:space="preserve">
+    <value>لم نتمكن من معالجة طلبك. الرمز السري الخاص بالبطاقة غير صحيح</value>
+  </data>
+  <data name="errorPaymentInvalidId" xml:space="preserve">
+    <value>لم نتمكن من معالجة طلبك. رقم التعريف الشخصي غير صالح</value>
+  </data>
+  <data name="errorPaymentInvalidStreet" xml:space="preserve">
+    <value>لم نتمكن من إتمام عملية الدفع. اسم الشارع غير صحيح</value>
+  </data>
+  <data name="errorPaymentInvalidTaxNumber" xml:space="preserve">
+    <value>لم نتمكن من معالجة طلبك. الرقم الضريبي غير صحيح</value>
+  </data>
+  <data name="errorPaymentInvalidZip" xml:space="preserve">
+    <value>لم نتمكن من معالجة طلبك. الرمز البريدي غير صحيح</value>
+  </data>
+  <data name="errorPaymentLimitExceeded" xml:space="preserve">
+    <value>تم تجاوز حد الدفع. الرجاء المحاولة في وقت لاحق</value>
+  </data>
+  <data name="errorPaymentLongCompanyName" xml:space="preserve">
+    <value>اسم الشركة طويل جدًا</value>
+  </data>
+  <data name="errorPaymentLongFamilyName" xml:space="preserve">
+    <value>اسم العائلة طويل جدًا</value>
+  </data>
+  <data name="errorPaymentLongName" xml:space="preserve">
+    <value>الاسم طويل جداً</value>
+  </data>
+  <data name="errorPaymentMaxRetries" xml:space="preserve">
+    <value>تم تجاوز الحد الأقصى لعدد المحاولات. الرجاء المحاولة في وقت لاحق</value>
+  </data>
+  <data name="errorPaymentPendingTransaction" xml:space="preserve">
+    <value>تتم حاليًا معالجة معاملة أخرى لنفس الجلسة. الرجاء المحاولة في وقت لاحق</value>
+  </data>
+  <data name="errorPaymentPinExceededTries" xml:space="preserve">
+    <value>تم تجاوز الحد الأقصى المسموح به لعدد محاولات إدخال رقم التعريف الشخصي. الرجاء المحاولة في وقت لاحق</value>
+  </data>
+  <data name="errorPaymentRejectedCard" xml:space="preserve">
+    <value>لم نتمكن من معالجة طلبك. تم رفض بطاقة الائتمان</value>
+  </data>
+  <data name="errorPaymentRejectedGeneral" xml:space="preserve">
+    <value>لم نتمكن من معالجة طلب. تم رفض الدفع</value>
+  </data>
+  <data name="errorPaymentRejectedInvalidCard" xml:space="preserve">
+    <value>لم نتمكن من معالجة طلبك. البطاقة الائتمانية غير صالحة</value>
+  </data>
+  <data name="errorPaymentSessionExpired" xml:space="preserve">
+    <value>لم نتمكن من إتمام عملية الدفع. انتهت الجلسة</value>
+  </data>
+  <data name="errorPaymentTransactionCancelled" xml:space="preserve">
+    <value>لم نتمكن من إتمام عملية الدفع. تم إلغاء المعاملة</value>
+  </data>
+  <data name="errorPaymentWithdrawalLimit" xml:space="preserve">
+    <value>تم تجاوز الحد الأقصى المسموح به للسحب. الرجاء المحاولة في وقت لاحق</value>
+  </data>
+  <data name="errorPendingAccount" xml:space="preserve">
+    <value>هذا الحساب في انتظار الموافقة</value>
+  </data>
+  <data name="errorPermissionsRequired" xml:space="preserve">
+    <value>الرجاء إرسال قيم جميع الصلاحيات</value>
+  </data>
+  <data name="errorPositiveWalletCredit" xml:space="preserve">
+    <value>ليس لديك رسوم مسجلة في حسابك ليتم سدادها</value>
+  </data>
+  <data name="errorProductAddonChoiceNotFound" xml:space="preserve">
+    <value>لم يتم العثور على هذا الخيار الخاص بإضافة المنتج </value>
+  </data>
+  <data name="errorProductAddonChoices" xml:space="preserve">
+    <value>الرجاء إضافة خيار واحد أو أكثر إلى إضافة المنتج</value>
+  </data>
+  <data name="errorProductAddonNotFound" xml:space="preserve">
+    <value>لم يتم العثور على إضافة المنتج</value>
+  </data>
+  <data name="errorProductDescription" xml:space="preserve">
+    <value>الرجاء كتابة الوصف باللغتين العربية و الإنجليزية أو ترك الحقلين فارغين</value>
+  </data>
+  <data name="errorProductImage" xml:space="preserve">
+    <value>حقل صورة المنتج مطلوب</value>
+  </data>
+  <data name="errorProductNotFound" xml:space="preserve">
+    <value>لم يتم العثور على المنتج</value>
+  </data>
+  <data name="errorProductsIsRequired" xml:space="preserve">
+    <value>حقل المشتريات إجباري</value>
+  </data>
+  <data name="errorProfilePhoto" xml:space="preserve">
+    <value>يرجى تحديد صورة الملف الشخصي</value>
+  </data>
+  <data name="errorReachedFeesLimit" xml:space="preserve">
+    <value>عذرا ، لا يمكنك قبول الطلب. يرجى دفع الرسوم التي تبلغ {0:f2} ر.س لقبول الطلبات</value>
+  </data>
+  <data name="errorRequiredEmail" xml:space="preserve">
+    <value>حقل البريد الإلكتروني إجباري</value>
+  </data>
+  <data name="errorRequiredField" xml:space="preserve">
+    <value>هذا الحقل مطلوب</value>
+  </data>
+  <data name="errorRequiredFiles" xml:space="preserve">
+    <value>الرجاء إرفاق جميع الملفات المطلوبة</value>
+  </data>
+  <data name="errorRequiredGender" xml:space="preserve">
+    <value>حقل النوع إجباري</value>
+  </data>
+  <data name="errorRequiredIdNumber" xml:space="preserve">
+    <value>رقم الهوية إجباري</value>
+  </data>
+  <data name="errorRequiredMobileNumber" xml:space="preserve">
+    <value>حقل رقم الجوال إجباري</value>
+  </data>
+  <data name="errorRequiredPassword" xml:space="preserve">
+    <value>حقل كلمة المرور إجباري</value>
+  </data>
+  <data name="errorRequiredPasswordConfirmation" xml:space="preserve">
+    <value>حقل تأكيد كلمة المرور إجباري</value>
+  </data>
+  <data name="errorRequiredProfilePhoto" xml:space="preserve">
+    <value>حقل صورة الملف الشخصي إجباري</value>
+  </data>
+  <data name="errorRequiredVehicleNumber" xml:space="preserve">
+    <value>حقل رقم المركبة إجباري</value>
+  </data>
+  <data name="errorRequiredVerificationCode" xml:space="preserve">
+    <value>حقل رمز التحقق إجباري</value>
+  </data>
+  <data name="errorResetLink" xml:space="preserve">
+    <value>رابط إعادة تعيين كلمة المرور غير صحيح، يرجى المحاولة مرة أخرى</value>
+  </data>
+  <data name="errorSecondShift" xml:space="preserve">
+    <value>بداية و نهاية المناوبة الثانية لا يمكن أن يكونا متساويين</value>
+  </data>
+  <data name="errorSecondShiftEnd" xml:space="preserve">
+    <value>الرجاء اختيار نهاية المناوبة الثانية</value>
+  </data>
+  <data name="errorSecondShiftStart" xml:space="preserve">
+    <value>الرجاء اختيار بداية المناوبة الثانية</value>
+  </data>
+  <data name="errorSelectCaptain" xml:space="preserve">
+    <value>الرجاء اختيار المندوب</value>
+  </data>
+  <data name="errorSelectCaptains" xml:space="preserve">
+    <value>الرجاء تحديد واحد أو أكثر من المناديب</value>
+  </data>
+  <data name="errorSelectClients" xml:space="preserve">
+    <value>الرجاء تحديد واحد أو أكثر من العملاء</value>
+  </data>
+  <data name="errorSelectEndDate" xml:space="preserve">
+    <value>الرجاء اختيار تاريخ النهاية</value>
+  </data>
+  <data name="errorSelectReportDeliveryMethod" xml:space="preserve">
+    <value>الرجاء تحديد خيار تحميل التقرير أو خيار إرسال التقرير بالبريد الإلكتروني أو كليهما</value>
+  </data>
+  <data name="errorSelectStartDate" xml:space="preserve">
+    <value>الرجاء اختيار تاريخ البداية</value>
+  </data>
+  <data name="errorSelectStore" xml:space="preserve">
+    <value>الرجاء اختيار المتجر</value>
+  </data>
+  <data name="errorSendReportByEmail" xml:space="preserve">
+    <value>تعذر إرسال التقرير إلى البريد الإلكتروني</value>
+  </data>
+  <data name="errorServiceZoneMinimumPoints" xml:space="preserve">
+    <value>الرجاء إضافة ثلاث نقاط على الأقل لتحديد منطقة الخدمة</value>
+  </data>
+  <data name="errorServiceZoneRequired" xml:space="preserve">
+    <value>الرجاء تحديد منطقة الخدمة</value>
+  </data>
+  <data name="errorServiceZonesIntersection" xml:space="preserve">
+    <value>تتقاطع منطقة الخدمة التي حددتها مع منطقة خدمة مدينة {0} - {1}</value>
+  </data>
+  <data name="errorServiceZoneStores" xml:space="preserve">
+    <value>الرجاء تحديد المتاجر في منطقة الخدمة</value>
+  </data>
+  <data name="errorSmsLimit" xml:space="preserve">
+    <value>لقد تجاوزت الحد المسموح به للتحقق عن طريق رسائل ال SMS</value>
+  </data>
+  <data name="errorSpecialCharInPassword" xml:space="preserve">
+    <value>يجب أن يحتوي على رمز خاص واحد (!@#$%^&amp;*()-_&lt;&gt;?) على الأقل</value>
+  </data>
+  <data name="errorStoreCategoryImage" xml:space="preserve">
+    <value>حقل صورة تصنيف المتجر مطلوب</value>
+  </data>
+  <data name="errorStoreCategoryNotFound" xml:space="preserve">
+    <value />
+  </data>
+  <data name="errorStoreImage" xml:space="preserve">
+    <value>حقل صورة المتجر مطلوب</value>
+  </data>
+  <data name="errorStoreNotFound" xml:space="preserve">
+    <value>لم يتم العثور على المتجر</value>
+  </data>
+  <data name="errorStoreProductsNotFound" xml:space="preserve">
+    <value>لم يتم العثور على منتجات هذا المتجر</value>
+  </data>
+  <data name="errorStoresCategories" xml:space="preserve">
+    <value>الرجاء اختيار تصنيف متجر واحد على الأقل</value>
+  </data>
+  <data name="errorStringLength" xml:space="preserve">
+    <value>يجب أن يتكون من {0} رمز</value>
+  </data>
+  <data name="errorStringRange" xml:space="preserve">
+    <value>بين {0} و {1} رمز</value>
+  </data>
+  <data name="errorSubcategoryNotFound" xml:space="preserve">
+    <value>لم يتم العثور على العنوان الفرعي</value>
+  </data>
+  <data name="errorSupportTicketSubtitleRequired" xml:space="preserve">
+    <value>الرجاء اختيار العنوان الفرعي لتذكرة الدعم الفني</value>
+  </data>
+  <data name="errorSupportTicketTitleRequired" xml:space="preserve">
+    <value>الرجاء اختيار عنوان تذكرة الدعم الفني</value>
+  </data>
+  <data name="errorTechnicalSupportNotAvailable" xml:space="preserve">
+    <value>عذراً, الدعم الفني غير متاح حالياً. الرجاء المحاولة لاحقاً</value>
+  </data>
+  <data name="errorTransactionType" xml:space="preserve">
+    <value>الرجاء كتابة نوع العملية</value>
+  </data>
+  <data name="errorUnauthoraizedProfileEdit" xml:space="preserve">
+    <value>لا تملك الصلاحية لتعديل الملف الشخصي لمستخدم الآخر</value>
+  </data>
+  <data name="errorUnAuthorizedAccess" xml:space="preserve">
+    <value>ليس لديك صلاحية للوصول إلى هذه الصفحة</value>
+  </data>
+  <data name="errorUnAuthorizedOperation" xml:space="preserve">
+    <value>ليس لديك صلاحية للقيام بهذه العملية</value>
+  </data>
+  <data name="errorUnsupportedLanguage" xml:space="preserve">
+    <value>اللغة اللتي تم اختيارها غير مدعومة</value>
+  </data>
+  <data name="errorUntargetedStoreByCoupon" xml:space="preserve">
+    <value>المتجر الذي طلبت منه غير مشمول في هذا الكوبون</value>
+  </data>
+  <data name="errorUpdateInvoiceClientPaidForOrder" xml:space="preserve">
+    <value>عذرا لقد قام العميل بالدفع مسبقا لهذا الطلب. لا يمكنك تحديث الفاتورة</value>
+  </data>
+  <data name="errorUploadAdminPhoto" xml:space="preserve">
+    <value>تعذر رفع صورة الملف الشخصي الخاص بالمشرف. الرجاء المحاولة لاحقاً</value>
+  </data>
+  <data name="errorUploadAdvertisementImage" xml:space="preserve">
+    <value>تعذر رفع صورة الإعلان. الرجاء المحاولة لاحقاً</value>
+  </data>
+  <data name="errorUploadCaptainDocuments" xml:space="preserve">
+    <value>تعذر رفع المستندات. الرجاء المحاولة لاحقا</value>
+  </data>
+  <data name="errorUploadComingSoonImage" xml:space="preserve">
+    <value>تعذر رفع الصورة لوضع قادمين قريباً</value>
+  </data>
+  <data name="errorUploadEmployeePhoto" xml:space="preserve">
+    <value>تعذر رفع صورة الملف الشخصي الخاص بالموظف. الرجاء المحاولة لاحقاً</value>
+  </data>
+  <data name="errorUploadImage" xml:space="preserve">
+    <value>تعذر رفع صورة. الرجاء المحاولة لاحقاً</value>
+  </data>
+  <data name="errorUploadInvoice" xml:space="preserve">
+    <value>تعذر رفع صورة الفاتورة. الرجاء المحاولة لاحقاً</value>
+  </data>
+  <data name="errorUploadMenuImages" xml:space="preserve">
+    <value>تعذر رفع صور المنيو. الرجاء المحاولة لاحقاً</value>
+  </data>
+  <data name="errorUploadProductImage" xml:space="preserve">
+    <value>تعذر رفع صورة المنتج. الرجاء المحاولة لاحقاً</value>
+  </data>
+  <data name="errorUploadProfilePhoto" xml:space="preserve">
+    <value>تعذر رفع صورة الملف الشخصي. الرجاء المحاولة لاحقاً</value>
+  </data>
+  <data name="errorUploadStoreCategoryImage" xml:space="preserve">
+    <value>تعذر رفع صورة تصنيف المتجر. الرجاء المحاولة لاحقاً</value>
+  </data>
+  <data name="errorUploadStoreImage" xml:space="preserve">
+    <value>تعذر رفع صورة المتجر. الرجاء المحاولة لاحقاً</value>
+  </data>
+  <data name="errorUsedCoupon" xml:space="preserve">
+    <value>بلغ استخدام الكوبون الحد المسموح به</value>
+  </data>
+  <data name="errorWalletAmountIsRequired" xml:space="preserve">
+    <value>مبلغ المحفظة إجباري</value>
+  </data>
+  <data name="errorWalletCreditExceededDeliveryPrice" xml:space="preserve">
+    <value>المبلغ الذي قمت بإدخاله أكبر من سعر التوصيل</value>
+  </data>
+  <data name="errorWorkScheduleNotFound" xml:space="preserve">
+    <value>لم يتم العثور على وقت العمل</value>
+  </data>
+  <data name="expense" xml:space="preserve">
+    <value>مصروف</value>
+  </data>
+  <data name="expirationDate" xml:space="preserve">
+    <value>تاريخ الإنتهاء</value>
+  </data>
+  <data name="export" xml:space="preserve">
+    <value>تصدير</value>
+  </data>
+  <data name="exportReport" xml:space="preserve">
+    <value>تصدير تقرير</value>
+  </data>
+  <data name="farAwayDistance" xml:space="preserve">
+    <value>المسافة بعيدة</value>
+  </data>
+  <data name="fastShipping" xml:space="preserve">
+    <value>شحن سريع</value>
+  </data>
+  <data name="fastShippingService" xml:space="preserve">
+    <value>خدمة الشحن السريع</value>
+  </data>
+  <data name="february" xml:space="preserve">
+    <value>فبراير</value>
+  </data>
+  <data name="female" xml:space="preserve">
+    <value>أنثى</value>
+  </data>
+  <data name="firstShiftEnd" xml:space="preserve">
+    <value>نهاية المناوبة الأولى</value>
+  </data>
+  <data name="firstShiftStart" xml:space="preserve">
+    <value>بداية المناوبة الأولى</value>
+  </data>
+  <data name="fixedPrice" xml:space="preserve">
+    <value>سعر ثابت</value>
+  </data>
+  <data name="fixedValue" xml:space="preserve">
+    <value>قيمة ثابتة</value>
+  </data>
+  <data name="forgotPassword" xml:space="preserve">
+    <value>هل نسيت كلمة المرور</value>
+  </data>
+  <data name="forgotPasswordMessage" xml:space="preserve">
+    <value>أدخل عنوان البريد الإلكتروني حسابك. سوف نرسل لك رسالة بالبريد الالكتروني مع المعلومات لإعادة ضبط كلمة المرور الخاصة بك.</value>
+  </data>
+  <data name="forgotPasswordQuestion" xml:space="preserve">
+    <value>هل نسيت كلمة المرور؟</value>
+  </data>
+  <data name="forgotYourPassword" xml:space="preserve">
+    <value>هل نسيت كلمة المرور</value>
+  </data>
+  <data name="friday" xml:space="preserve">
+    <value>الجمعة</value>
+  </data>
+  <data name="from" xml:space="preserve">
+    <value>من</value>
+  </data>
+  <data name="fromSupport" xml:space="preserve">
+    <value>من الدعم</value>
+  </data>
+  <data name="fullName" xml:space="preserve">
+    <value>الاسم الكامل</value>
+  </data>
+  <data name="gender" xml:space="preserve">
+    <value>النوع</value>
+  </data>
+  <data name="generalSettings" xml:space="preserve">
+    <value>إعدادات عامة</value>
+  </data>
+  <data name="groundDistance" xml:space="preserve">
+    <value>مسافة أرضية</value>
+  </data>
+  <data name="hasSalary" xml:space="preserve">
+    <value>المندوب لديه مرتب</value>
+  </data>
+  <data name="heatmap" xml:space="preserve">
+    <value>خريطة حرارية</value>
+  </data>
+  <data name="heavyEquipment" xml:space="preserve">
+    <value>أشغال عامة</value>
+  </data>
+  <data name="heavyTransport" xml:space="preserve">
+    <value>نقل ثقيل</value>
+  </data>
+  <data name="highDeliveryPrice" xml:space="preserve">
+    <value>سعر التوصيل عال</value>
+  </data>
+  <data name="home" xml:space="preserve">
+    <value>الرئيسية</value>
+  </data>
+  <data name="homeAddress" xml:space="preserve">
+    <value>المنزل</value>
+  </data>
+  <data name="humhumOperations" xml:space="preserve">
+    <value>عمليات هم هم</value>
+  </data>
+  <data name="humhumOrdersOperations" xml:space="preserve">
+    <value>عمليات الطلبات | هم هم</value>
+  </data>
+  <data name="idNumber" xml:space="preserve">
+    <value>رقم الهوية</value>
+  </data>
+  <data name="image" xml:space="preserve">
+    <value>الصورة</value>
+  </data>
+  <data name="import" xml:space="preserve">
+    <value>استيراد</value>
+  </data>
+  <data name="importProducts" xml:space="preserve">
+    <value>استيراد المنتجات</value>
+  </data>
+  <data name="inactive" xml:space="preserve">
+    <value>غير مفعل</value>
+  </data>
+  <data name="income" xml:space="preserve">
+    <value>إيراد</value>
+  </data>
+  <data name="iOS" xml:space="preserve">
+    <value>iOS</value>
+  </data>
+  <data name="iOSCaptainAppDate" xml:space="preserve">
+    <value>تاريخ تطبيق ال iOS للمندوب</value>
+  </data>
+  <data name="iOSCaptainAppVersion" xml:space="preserve">
+    <value>رقم نسخة تطبيق المندوب لل iOS (أدخل 0 لتعطيل الاختيار)</value>
+  </data>
+  <data name="iOSClientAppDate" xml:space="preserve">
+    <value>تاريخ تطبيق ال iOS للعميل</value>
+  </data>
+  <data name="iOSClientAppVersion" xml:space="preserve">
+    <value>رقم نسخة تطبيق العميل لل iOS (أدخل 0 لتعطيل الاختيار)</value>
+  </data>
+  <data name="iOSEmployeeAppDate" xml:space="preserve">
+    <value>تاريخ تطبيق ال iOS للشركاء</value>
+  </data>
+  <data name="iOSEmployeeAppVersion" xml:space="preserve">
+    <value>رقم نسخة تطبيق الشركاء لل iOS (أدخل 0 لتعطيل الاختيار)</value>
+  </data>
+  <data name="isBranchAvailable" xml:space="preserve">
+    <value>هل الفرع متاح؟</value>
+  </data>
+  <data name="isCashback" xml:space="preserve">
+    <value>كوبون استرداد نقدي لمحفظة العميل</value>
+  </data>
+  <data name="isContractedStore" xml:space="preserve">
+    <value>تم التعاقد</value>
+  </data>
+  <data name="isForNewClients" xml:space="preserve">
+    <value>للعملاء الجدد</value>
+  </data>
+  <data name="isProductAvailable" xml:space="preserve">
+    <value>هل المنتج متاح</value>
+  </data>
+  <data name="isProductCategoryAvailable" xml:space="preserve">
+    <value>هل تصنيف الوجبة متاح</value>
+  </data>
+  <data name="itemSliceAndTotalFormat" xml:space="preserve">
+    <value>{0} إلى {1} من {2} عنصر</value>
+  </data>
+  <data name="january" xml:space="preserve">
+    <value>يناير</value>
+  </data>
+  <data name="july" xml:space="preserve">
+    <value>يوليو</value>
+  </data>
+  <data name="june" xml:space="preserve">
+    <value>يونيو</value>
+  </data>
+  <data name="kilometers" xml:space="preserve">
+    <value>كم</value>
+  </data>
+  <data name="largeBus" xml:space="preserve">
+    <value>حافلة كبيرة</value>
+  </data>
+  <data name="lastLocationUpdateAtSend" xml:space="preserve">
+    <value>آخر تحديث للموقع عند إرسال الطلب</value>
+  </data>
+  <data name="lastMonth" xml:space="preserve">
+    <value>آخر شهر</value>
+  </data>
+  <data name="lastOrder" xml:space="preserve">
+    <value>آخر طلب</value>
+  </data>
+  <data name="lastOrders" xml:space="preserve">
+    <value>آخر الطلبات</value>
+  </data>
+  <data name="lastUpdate" xml:space="preserve">
+    <value>آخر تحديث</value>
+  </data>
+  <data name="lastWeek" xml:space="preserve">
+    <value>آخر أسبوع</value>
+  </data>
+  <data name="lastYear" xml:space="preserve">
+    <value>آخر سنة</value>
+  </data>
+  <data name="latitude" xml:space="preserve">
+    <value>خط العرض</value>
+  </data>
+  <data name="lettersOnly" xml:space="preserve">
+    <value>أحرف فقط</value>
+  </data>
+  <data name="lightTransport" xml:space="preserve">
+    <value>نقل خفيف</value>
+  </data>
+  <data name="link" xml:space="preserve">
+    <value>الرابط</value>
+  </data>
+  <data name="location" xml:space="preserve">
+    <value>الموقع</value>
+  </data>
+  <data name="locationWhenOrderWasSent" xml:space="preserve">
+    <value>الموقع عند إرسال الطلب</value>
+  </data>
+  <data name="login" xml:space="preserve">
+    <value>تسجيل الدخول</value>
+  </data>
+  <data name="logOut" xml:space="preserve">
+    <value>تسجيل الخروج</value>
+  </data>
+  <data name="longitude" xml:space="preserve">
+    <value>خط الطول</value>
+  </data>
+  <data name="lowDeliveryPrice" xml:space="preserve">
+    <value>سعر التوصيل منخفض</value>
+  </data>
+  <data name="mada" xml:space="preserve">
+    <value>مدى</value>
+  </data>
+  <data name="mainStores" xml:space="preserve">
+    <value>المتاجر الرئيسية</value>
+  </data>
+  <data name="male" xml:space="preserve">
+    <value>ذكر</value>
+  </data>
+  <data name="map" xml:space="preserve">
+    <value>الخريطة</value>
+  </data>
+  <data name="march" xml:space="preserve">
+    <value>مارس</value>
+  </data>
+  <data name="mastercard" xml:space="preserve">
+    <value>بطاقة Mastercard</value>
+  </data>
+  <data name="may" xml:space="preserve">
+    <value>مايو</value>
+  </data>
+  <data name="menuImages" xml:space="preserve">
+    <value>صور قائمة الطعام</value>
+  </data>
+  <data name="message" xml:space="preserve">
+    <value>الرسالة</value>
+  </data>
+  <data name="minimumOrderAmount" xml:space="preserve">
+    <value>الحد الأدنى للطلب</value>
+  </data>
+  <data name="mobileNumber" xml:space="preserve">
+    <value>رقم الجوال</value>
+  </data>
+  <data name="monday" xml:space="preserve">
+    <value>الإثنين</value>
+  </data>
+  <data name="motorcycle" xml:space="preserve">
+    <value>دراجة نارية</value>
+  </data>
+  <data name="multipleChoice" xml:space="preserve">
+    <value>خيارات متتعدة</value>
+  </data>
+  <data name="multipleChoiceArabicTitleNote" xml:space="preserve">
+    <value>الخيارات باللغة العربية مفصولة بفاصلة (,)</value>
+  </data>
+  <data name="multipleChoiceEnglishTitleNote" xml:space="preserve">
+    <value>الخيارات باللغة الإنجليزية مفصولة بفاصلة (,)</value>
+  </data>
+  <data name="name" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
+  <data name="nearbyDropOffDistance" xml:space="preserve">
+    <value>بالأمتار المسافة التي إذا كانت بين مكان تسليم الطلب و مكان تسليم طلب آخر يتم إرسال الطلب إلى المندوب في حالة لم يتم إيجاد مناديب آخرين لاستلام الطلب </value>
+  </data>
+  <data name="nearbyPickUpDistance" xml:space="preserve">
+    <value>بالأمتار المسافة التي إذا كانت بين مكان استلام الطلب و مكان استلام طلب آخر يتم إرسال الطلب إلى المندوب في حالة لم يتم إيجاد مناديب آخرين لاستلام الطلب </value>
+  </data>
+  <data name="netAmount" xml:space="preserve">
+    <value>صافي المبلغ</value>
+  </data>
+  <data name="new" xml:space="preserve">
+    <value>جديد</value>
+  </data>
+  <data name="newCaptainMessage" xml:space="preserve">
+    <value>لديك رسالة جديدة من المندوب</value>
+  </data>
+  <data name="newClientMessage" xml:space="preserve">
+    <value>لديك رسالة جديدة من العميل</value>
+  </data>
+  <data name="newClients" xml:space="preserve">
+    <value>للعملاء الجدد</value>
+  </data>
+  <data name="newEmployeeMessage" xml:space="preserve">
+    <value>لديك رسالة جديدة من موظف</value>
+  </data>
+  <data name="newestToOldest" xml:space="preserve">
+    <value>الأحدث إلى الإقدم</value>
+  </data>
+  <data name="newNotification" xml:space="preserve">
+    <value>تنبيه جديد</value>
+  </data>
+  <data name="next" xml:space="preserve">
+    <value>التالي (السهم الأيسر)</value>
+  </data>
+  <data name="no" xml:space="preserve">
+    <value>لا</value>
+  </data>
+  <data name="noCaptainsFound" xml:space="preserve">
+    <value>لم يتم قبول الطلب من أي مندوب بعد</value>
+  </data>
+  <data name="noDiscount" xml:space="preserve">
+    <value>لا يوجد خصم</value>
+  </data>
+  <data name="normalCaptains" xml:space="preserve">
+    <value>مناديب عاديين</value>
+  </data>
+  <data name="noSelectedFile" xml:space="preserve">
+    <value>لم يتم اختيار الملف</value>
+  </data>
+  <data name="noSelectedImage" xml:space="preserve">
+    <value>لم يتم اختيار صورة</value>
+  </data>
+  <data name="notAcceptedOrders" xml:space="preserve">
+    <value>الطلبات التي لم يتم قبولها</value>
+  </data>
+  <data name="notAvailable" xml:space="preserve">
+    <value>غير متاح</value>
+  </data>
+  <data name="notAvailableService" xml:space="preserve">
+    <value>الخدمة غير متاحة</value>
+  </data>
+  <data name="notContracted" xml:space="preserve">
+    <value>المتاجر اللتي لم يتم التعاقد معها</value>
+  </data>
+  <data name="notContractedWith" xml:space="preserve">
+    <value>لم يتم التعاقد</value>
+  </data>
+  <data name="note" xml:space="preserve">
+    <value>ملاحظة</value>
+  </data>
+  <data name="noteForCaptain" xml:space="preserve">
+    <value>ملاحظة للمندوب</value>
+  </data>
+  <data name="notificationExpirationDate" xml:space="preserve">
+    <value>تاريخ انتهاء صلاحية التنبيه</value>
+  </data>
+  <data name="notifications" xml:space="preserve">
+    <value>التنبيهات</value>
+  </data>
+  <data name="notifyAll" xml:space="preserve">
+    <value>إرسال إلى جميع الحسابات</value>
+  </data>
+  <data name="notifyAllCaptains" xml:space="preserve">
+    <value>إرسال إلى جميع المناديب</value>
+  </data>
+  <data name="notifyAllClients" xml:space="preserve">
+    <value>إرسال إلى جميع العملاء</value>
+  </data>
+  <data name="notifySpecificCaptains" xml:space="preserve">
+    <value>إرسال إلى مناديب محددين</value>
+  </data>
+  <data name="notifySpecificClients" xml:space="preserve">
+    <value>إرسال إلى عملاء محددين</value>
+  </data>
+  <data name="notPaid" xml:space="preserve">
+    <value>غير مدفوعة</value>
+  </data>
+  <data name="notReceivedOrder" xml:space="preserve">
+    <value>غير مستلم</value>
+  </data>
+  <data name="notRequired" xml:space="preserve">
+    <value>غير إجبارية</value>
+  </data>
+  <data name="november" xml:space="preserve">
+    <value>نوفمبر</value>
+  </data>
+  <data name="numbersOnly" xml:space="preserve">
+    <value>أرقام فقط</value>
+  </data>
+  <data name="numeric" xml:space="preserve">
+    <value>عددي</value>
+  </data>
+  <data name="numericAddonMaximum" xml:space="preserve">
+    <value>أقصى عدد للإضافة العددية</value>
+  </data>
+  <data name="numericAddonMinimum" xml:space="preserve">
+    <value>أقل عدد للإضافة العددية</value>
+  </data>
+  <data name="october" xml:space="preserve">
+    <value>أكتوبر</value>
+  </data>
+  <data name="offer" xml:space="preserve">
+    <value>العرض</value>
+  </data>
+  <data name="offerEndTime" xml:space="preserve">
+    <value>وقت نهاية العرض</value>
+  </data>
+  <data name="offers" xml:space="preserve">
+    <value>العروض</value>
+  </data>
+  <data name="offerStartTime" xml:space="preserve">
+    <value>وقت بداية العرض</value>
+  </data>
+  <data name="offerWasApplied" xml:space="preserve">
+    <value>تم تنفيذ عرض</value>
+  </data>
+  <data name="offlineCaptains" xml:space="preserve">
+    <value>المناديب غير المتصلين</value>
+  </data>
+  <data name="ok" xml:space="preserve">
+    <value>موافق</value>
+  </data>
+  <data name="oldestToNewest" xml:space="preserve">
+    <value>الأقدم إلى الأحدث</value>
+  </data>
+  <data name="oneCaptainAccountingReport" xml:space="preserve">
+    <value>تقرير حسابات لمندوب واحد</value>
+  </data>
+  <data name="oneShift" xml:space="preserve">
+    <value>مناوبة واحدة</value>
+  </data>
+  <data name="oneStoreAccountingReport" xml:space="preserve">
+    <value>تقرير حسابات لمتجر واحد</value>
+  </data>
+  <data name="onlineCaptains" xml:space="preserve">
+    <value>المناديب المتصلين</value>
+  </data>
+  <data name="operations" xml:space="preserve">
+    <value>العمليات</value>
+  </data>
+  <data name="order" xml:space="preserve">
+    <value>الطلب</value>
+  </data>
+  <data name="orderConfirmed" xml:space="preserve">
+    <value>تم الإرسال للمناديب</value>
+  </data>
+  <data name="orderDetails" xml:space="preserve">
+    <value>تفاصيل الطلب</value>
+  </data>
+  <data name="orderDispatchingTimeout" xml:space="preserve">
+    <value>بالدقائق الوقت الذي بعد انقضائه إذا لم يتم استلام الطلب من أي مندوب سيتم تغيير حالة الطلب إلى لم يتم العثور على مندوب و إرسال تنبيه إلى العميل بذلك </value>
+  </data>
+  <data name="orderRetriesTimeInterval" xml:space="preserve">
+    <value>بالثواني، الوقت بين محاولات إرسال الطلب</value>
+  </data>
+  <data name="orders" xml:space="preserve">
+    <value>الطلبات</value>
+  </data>
+  <data name="ordersAndStores" xml:space="preserve">
+    <value>الطلبات و المتاجر</value>
+  </data>
+  <data name="ordersCount" xml:space="preserve">
+    <value>عدد الطلبات</value>
+  </data>
+  <data name="orderSendAttemptNumber" xml:space="preserve">
+    <value>رقم المحاولة</value>
+  </data>
+  <data name="orderSendingDetails" xml:space="preserve">
+    <value>تفاصيل إرسال الطلب</value>
+  </data>
+  <data name="orderSendTime" xml:space="preserve">
+    <value>وقت إرسال الطلب</value>
+  </data>
+  <data name="ordersReport" xml:space="preserve">
+    <value>تقرير طلبات</value>
+  </data>
+  <data name="orderStartTime" xml:space="preserve">
+    <value>وقت بدء الطلب</value>
+  </data>
+  <data name="orderStatus" xml:space="preserve">
+    <value>حالة الطلب</value>
+  </data>
+  <data name="orderTime" xml:space="preserve">
+    <value>وقت الطلب</value>
+  </data>
+  <data name="orderTimeField" xml:space="preserve">
+    <value>حقل وقت الطلب</value>
+  </data>
+  <data name="orderTransferredSuccessfully" xml:space="preserve">
+    <value>تم تحويل الطلب بنجاح</value>
+  </data>
+  <data name="other" xml:space="preserve">
+    <value>آخر</value>
+  </data>
+  <data name="otherCancellationReason" xml:space="preserve">
+    <value>سبب إلغاء آخر</value>
+  </data>
+  <data name="paid" xml:space="preserve">
+    <value>مدفوعة</value>
+  </data>
+  <data name="paidDues" xml:space="preserve">
+    <value>مستحقات تم سدادها</value>
+  </data>
+  <data name="partialService" xml:space="preserve">
+    <value>الخدمة متاحة جزئياً</value>
+  </data>
+  <data name="partners" xml:space="preserve">
+    <value>الشركاء</value>
+  </data>
+  <data name="partnersTechnicalSupport" xml:space="preserve">
+    <value>الدعم الفني للشركاء</value>
+  </data>
+  <data name="password" xml:space="preserve">
+    <value>كلمة المرور</value>
+  </data>
+  <data name="passwordRecoveryTitle" xml:space="preserve">
+    <value>استعادة كلمة مرور حساب {0}</value>
+  </data>
+  <data name="passwordReseted" xml:space="preserve">
+    <value>تم إعادة تعيين كلمة المرور الخاصة بك بنجاح!</value>
+  </data>
+  <data name="paymentCompletedMessage" xml:space="preserve">
+    <value>تم إتمام عملية الدفع بنجاح</value>
+  </data>
+  <data name="paymentMethod" xml:space="preserve">
+    <value>وسيلة الدفع</value>
+  </data>
+  <data name="pending" xml:space="preserve">
+    <value>قيد الانتظار</value>
+  </data>
+  <data name="pendingOrders" xml:space="preserve">
+    <value>طلبات قيد التنفيذ</value>
+  </data>
+  <data name="percentage" xml:space="preserve">
+    <value>نسبة مئوية</value>
+  </data>
+  <data name="permissions" xml:space="preserve">
+    <value>الصلاحيات</value>
+  </data>
+  <data name="pickUpLocation" xml:space="preserve">
+    <value>مكان الاستلام</value>
+  </data>
+  <data name="pickupOrPassingCars" xml:space="preserve">
+    <value>نقل صغير / سيارات عابرة</value>
+  </data>
+  <data name="pickUpTime" xml:space="preserve">
+    <value>وقت استلام الطلب</value>
+  </data>
+  <data name="platformFees" xml:space="preserve">
+    <value>رسوم المنصة</value>
+  </data>
+  <data name="platformFeesPayment" xml:space="preserve">
+    <value>سداد رسوم المنصة</value>
+  </data>
+  <data name="position" xml:space="preserve">
+    <value>الترتيب</value>
+  </data>
+  <data name="postpaid" xml:space="preserve">
+    <value>دفع آجل</value>
+  </data>
+  <data name="presence" xml:space="preserve">
+    <value>حضور</value>
+  </data>
+  <data name="previous" xml:space="preserve">
+    <value>السابق (السهم الأيمن)</value>
+  </data>
+  <data name="price" xml:space="preserve">
+    <value>السعر</value>
+  </data>
+  <data name="privacyPolicy" xml:space="preserve">
+    <value>سياسة الخصوصية</value>
+  </data>
+  <data name="private" xml:space="preserve">
+    <value>خاص</value>
+  </data>
+  <data name="privateLicense" xml:space="preserve">
+    <value>خاصة</value>
+  </data>
+  <data name="privateMinibus" xml:space="preserve">
+    <value>حافلة صغيرة خاصة</value>
+  </data>
+  <data name="privateTransport" xml:space="preserve">
+    <value>نقل خاص</value>
+  </data>
+  <data name="processed" xml:space="preserve">
+    <value>تمت المعالجة</value>
+  </data>
+  <data name="processing" xml:space="preserve">
+    <value>جار المعالجة</value>
+  </data>
+  <data name="productAddonChoices" xml:space="preserve">
+    <value>خيارات إضافات المنتج</value>
+  </data>
+  <data name="productAddons" xml:space="preserve">
+    <value>إضافات المنتج</value>
+  </data>
+  <data name="productAddonType" xml:space="preserve">
+    <value>نوع إضافة المنتج</value>
+  </data>
+  <data name="products" xml:space="preserve">
+    <value>المنتجات</value>
+  </data>
+  <data name="productsAddonsChoicesFile" xml:space="preserve">
+    <value>ملف خيارات إضافات المنتجات (اختياري)</value>
+  </data>
+  <data name="productsAddonsFile" xml:space="preserve">
+    <value>ملف إضافات المنتجات (اختياري)</value>
+  </data>
+  <data name="productsCategories" xml:space="preserve">
+    <value>تصنيفات المنتجات</value>
+  </data>
+  <data name="productsCategoriesFile" xml:space="preserve">
+    <value>ملف تصنيفات المنتجات (إجباري)</value>
+  </data>
+  <data name="productsFile" xml:space="preserve">
+    <value>ملف المنتجات (إجباري)</value>
+  </data>
+  <data name="productsPrice" xml:space="preserve">
+    <value>سعر المنتجات</value>
+  </data>
+  <data name="productsPriceDiscount" xml:space="preserve">
+    <value>سعر المنتجات</value>
+  </data>
+  <data name="profile" xml:space="preserve">
+    <value>الملف الشخصي</value>
+  </data>
+  <data name="profilePhoto" xml:space="preserve">
+    <value>صورة الملف الشخصي</value>
+  </data>
+  <data name="profit" xml:space="preserve">
+    <value>الأرباح</value>
+  </data>
+  <data name="progress" xml:space="preserve">
+    <value>الأداء</value>
+  </data>
+  <data name="publicMinibus" xml:space="preserve">
+    <value>حافلة صغيرة عامة</value>
+  </data>
+  <data name="publicPrivate" xml:space="preserve">
+    <value>عمومي خاصة</value>
+  </data>
+  <data name="publicTaxi" xml:space="preserve">
+    <value>أجرة عامة</value>
+  </data>
+  <data name="publicTransport" xml:space="preserve">
+    <value>نقل عام</value>
+  </data>
+  <data name="publicWorksVehicles" xml:space="preserve">
+    <value>مركبات أشغال عامة</value>
+  </data>
+  <data name="purchaseAmount" xml:space="preserve">
+    <value>مبلغ الشراء</value>
+  </data>
+  <data name="rating" xml:space="preserve">
+    <value>التقييم</value>
+  </data>
+  <data name="ratings" xml:space="preserve">
+    <value>التقييمات</value>
+  </data>
+  <data name="readAccess" xml:space="preserve">
+    <value>القراءة</value>
+  </data>
+  <data name="receivedOrder" xml:space="preserve">
+    <value>مستلم</value>
+  </data>
+  <data name="recoverPasswordMessage" xml:space="preserve">
+    <value>اضغط على الرابط أدناه لإعادة تعيين كلمة المرور الخاصة بك</value>
+  </data>
+  <data name="refundedSuccessfully" xml:space="preserve">
+    <value>تم إرجاع المبلغ</value>
+  </data>
+  <data name="refundFailed" xml:space="preserve">
+    <value>تعذر إرجاع المبلغ</value>
+  </data>
+  <data name="registrationDate" xml:space="preserve">
+    <value>تاريخ التسجيل</value>
+  </data>
+  <data name="remaining" xml:space="preserve">
+    <value>المتبقي</value>
+  </data>
+  <data name="remainingUsage" xml:space="preserve">
+    <value>عدد المرات المتبقية</value>
+  </data>
+  <data name="rememberMe" xml:space="preserve">
+    <value>تذكرني</value>
+  </data>
+  <data name="removeAll" xml:space="preserve">
+    <value>حذف الكل</value>
+  </data>
+  <data name="reports" xml:space="preserve">
+    <value>التقارير</value>
+  </data>
+  <data name="reportType" xml:space="preserve">
+    <value>نوع التقرير</value>
+  </data>
+  <data name="required" xml:space="preserve">
+    <value>إجبارية</value>
+  </data>
+  <data name="requiredProductAddon" xml:space="preserve">
+    <value>هل الإضافة إجبارية</value>
+  </data>
+  <data name="resendOrder" xml:space="preserve">
+    <value>إعادة إرسال الطلب</value>
+  </data>
+  <data name="resendOrderConfirmation" xml:space="preserve">
+    <value>هل أنت متأكد من أنك تريد إعادة إرسال هذا الطلب إلى المناديب؟</value>
+  </data>
+  <data name="resetAccountPassword" xml:space="preserve">
+    <value>إعادة تعيين كلمة المرور الخاصة بحسابك</value>
+  </data>
+  <data name="resetMyPassword" xml:space="preserve">
+    <value>إعادة تعيين كلمة المرور الخاصة بي</value>
+  </data>
+  <data name="resetPassword" xml:space="preserve">
+    <value>إعادة تعيين كلمة المرور</value>
+  </data>
+  <data name="resident" xml:space="preserve">
+    <value>مقيم</value>
+  </data>
+  <data name="restaurants" xml:space="preserve">
+    <value>مطاعم</value>
+  </data>
+  <data name="salary" xml:space="preserve">
+    <value>المرتب</value>
+  </data>
+  <data name="salaryPrompt" xml:space="preserve">
+    <value>المرتب (أدخل 0 لإيقاف إرسال الراتب إلى هذا المندوب)</value>
+  </data>
+  <data name="saturday" xml:space="preserve">
+    <value>السبت</value>
+  </data>
+  <data name="save" xml:space="preserve">
+    <value>حفظ</value>
+  </data>
+  <data name="search" xml:space="preserve">
+    <value>بحث</value>
+  </data>
+  <data name="searchForCaptains" xml:space="preserve">
+    <value>ابحث عن مناديب</value>
+  </data>
+  <data name="searchingForCaptains" xml:space="preserve">
+    <value>جار البحث</value>
+  </data>
+  <data name="searchMap" xml:space="preserve">
+    <value>البحث في الخريطة</value>
+  </data>
+  <data name="secondShiftEnd" xml:space="preserve">
+    <value>نهاية المناوبة الثانية</value>
+  </data>
+  <data name="secondShiftStart" xml:space="preserve">
+    <value>بداية المناوبة الثانية</value>
+  </data>
+  <data name="selectCaptains" xml:space="preserve">
+    <value>حدد المناديب</value>
+  </data>
+  <data name="selectClients" xml:space="preserve">
+    <value>حدد العملاء</value>
+  </data>
+  <data name="selectedCaptains" xml:space="preserve">
+    <value>المناديب اللذين تم اختيارهم</value>
+  </data>
+  <data name="selectedClients" xml:space="preserve">
+    <value>العملاء اللذين تم اختيارهم</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>إرسال</value>
+  </data>
+  <data name="sendCaptainAccountStatusNotification" xml:space="preserve">
+    <value>إرسال تنبيه إلى المندوب حول تغيير حالة حسابه</value>
+  </data>
+  <data name="sendCaptainDataToTga" xml:space="preserve">
+    <value>إرسال بيانات المندوب إلى الهيئة العامة للنقل</value>
+  </data>
+  <data name="sendCaptainDues" xml:space="preserve">
+    <value>إرسال مستحقات المندوب</value>
+  </data>
+  <data name="sendCaptainDuesConfirmation" xml:space="preserve">
+    <value>هل أنت متأكد من أنك تريد إرسال المستحقات المالية لهذا المندوب</value>
+  </data>
+  <data name="sendImage" xml:space="preserve">
+    <value>صورة</value>
+  </data>
+  <data name="sendImageMessage" xml:space="preserve">
+    <value>إرسال صورة</value>
+  </data>
+  <data name="sendingDues" xml:space="preserve">
+    <value>جار إرسالها</value>
+  </data>
+  <data name="sendLocation" xml:space="preserve">
+    <value>موقع على الخريطة</value>
+  </data>
+  <data name="sendLocationMessage" xml:space="preserve">
+    <value>إرسال موقع على الخريطة</value>
+  </data>
+  <data name="sendTo" xml:space="preserve">
+    <value>أرسل إلى</value>
+  </data>
+  <data name="sentTo" xml:space="preserve">
+    <value>تم إرسالها إلى</value>
+  </data>
+  <data name="september" xml:space="preserve">
+    <value>سبتمبر</value>
+  </data>
+  <data name="sequenceNumber" xml:space="preserve">
+    <value>الرقم التسلسلي</value>
+  </data>
+  <data name="sequenceNumberPrompt" xml:space="preserve">
+    <value>الرقم التسلسلي (الرقم في الزاوية اليمنى السفلى من الترخيص)</value>
+  </data>
+  <data name="serialNumber" xml:space="preserve">
+    <value>الرقم التسلسلي</value>
+  </data>
+  <data name="serviceFees" xml:space="preserve">
+    <value>رسوم الخدمة</value>
+  </data>
+  <data name="serviceStatus" xml:space="preserve">
+    <value>حالة الخدمة</value>
+  </data>
+  <data name="serviceZone" xml:space="preserve">
+    <value>منطقة الخدمة</value>
+  </data>
+  <data name="setTimeRange" xml:space="preserve">
+    <value>تحديد مدى زمني</value>
+  </data>
+  <data name="settings" xml:space="preserve">
+    <value>الإعدادات</value>
+  </data>
+  <data name="show" xml:space="preserve">
+    <value>عرض</value>
+  </data>
+  <data name="showBranches" xml:space="preserve">
+    <value>إظهار الفروع</value>
+  </data>
+  <data name="showCaptainLocation" xml:space="preserve">
+    <value>عرض موقع المندوب</value>
+  </data>
+  <data name="showDetails" xml:space="preserve">
+    <value>عرض التفاصيل</value>
+  </data>
+  <data name="signedIn" xml:space="preserve">
+    <value>سجل الدخول</value>
+  </data>
+  <data name="signedOut" xml:space="preserve">
+    <value>سجل الخروج</value>
+  </data>
+  <data name="signedUpSuccess" xml:space="preserve">
+    <value>تم إنشاء حسابك وتفعيله بنجاح</value>
+  </data>
+  <data name="signedUpSuccessPending" xml:space="preserve">
+    <value>تم إنشاء حسابك بنجاح و بانتظار الموافقة من الإدارة. سنقوم بإخطارك بمجرد تنشيط الحساب</value>
+  </data>
+  <data name="signInRequest" xml:space="preserve">
+    <value>الرجاء تسجيل الدخول</value>
+  </data>
+  <data name="signUp" xml:space="preserve">
+    <value>تسجيل</value>
+  </data>
+  <data name="signUpAgreement" xml:space="preserve">
+    <value>من خلال الضغط على تسجيل, أؤكد أنني وافقت على</value>
+  </data>
+  <data name="singleChoice" xml:space="preserve">
+    <value>خيار واحد</value>
+  </data>
+  <data name="singleMultipleChoice" xml:space="preserve">
+    <value>خيارات متعددة مع خيار نهائي واحد</value>
+  </data>
+  <data name="slogan" xml:space="preserve">
+    <value>طلبك تم .. لا تشيل هم</value>
+  </data>
+  <data name="smallBus" xml:space="preserve">
+    <value>حافلة صغيرة</value>
+  </data>
+  <data name="smsVerificationResendTime" xml:space="preserve">
+    <value>بالثوان, الوقت الذي سيتمكن المستخدم بعده من طلب إعادة إرسال رسالة التحقق</value>
+  </data>
+  <data name="specificTimeRange" xml:space="preserve">
+    <value>مدى زمني محدد</value>
+  </data>
+  <data name="startDate" xml:space="preserve">
+    <value>تاريخ البداية</value>
+  </data>
+  <data name="startedRefunding" xml:space="preserve">
+    <value>جار إرجاع المبلغ</value>
+  </data>
+  <data name="statistics" xml:space="preserve">
+    <value>الإحصائيات</value>
+  </data>
+  <data name="status" xml:space="preserve">
+    <value>الحالة</value>
+  </data>
+  <data name="stcPay" xml:space="preserve">
+    <value>STC Pay</value>
+  </data>
+  <data name="stcPayCaptainPaymentId" xml:space="preserve">
+    <value>معرف STC Pay لعملية الدفع</value>
+  </data>
+  <data name="store" xml:space="preserve">
+    <value>المتجر</value>
+  </data>
+  <data name="storeAdvertisement" xml:space="preserve">
+    <value>إعلان متجر</value>
+  </data>
+  <data name="storePayment" xml:space="preserve">
+    <value>مدفوعات المتجر</value>
+  </data>
+  <data name="storePaymentMessage" xml:space="preserve">
+    <value>حفظ بيانات الدفع؟</value>
+  </data>
+  <data name="storePerOrderCommission" xml:space="preserve">
+    <value>العمولة لكل طلب على المتاجر المتعاقد معها</value>
+  </data>
+  <data name="stores" xml:space="preserve">
+    <value>المتاجر</value>
+  </data>
+  <data name="storesAccountingReport" xml:space="preserve">
+    <value>تقرير حسابات للمتاجر</value>
+  </data>
+  <data name="storesCategories" xml:space="preserve">
+    <value>تصنيفات المتاجر</value>
+  </data>
+  <data name="storesRatings" xml:space="preserve">
+    <value>تقييمات المتاجر</value>
+  </data>
+  <data name="storesSearchDistance" xml:space="preserve">
+    <value>إظهار المتاجر للعملاء ضمن المسافة المحددة (بالأمتار)</value>
+  </data>
+  <data name="storeStatus" xml:space="preserve">
+    <value>حالة المتجر</value>
+  </data>
+  <data name="storesTransactions" xml:space="preserve">
+    <value>المعاملات المالية للمتاجر</value>
+  </data>
+  <data name="subcategories" xml:space="preserve">
+    <value>التصنيفات الفرعية</value>
+  </data>
+  <data name="subtitle" xml:space="preserve">
+    <value>العنوان الفرعي</value>
+  </data>
+  <data name="sunday" xml:space="preserve">
+    <value>الأحد</value>
+  </data>
+  <data name="supportTicketNotFound" xml:space="preserve">
+    <value>لم يتم العثور على تذكرة الدعم الفني</value>
+  </data>
+  <data name="supportTicketsCategories" xml:space="preserve">
+    <value>تصنيفات تذاكر الدعم الفني</value>
+  </data>
+  <data name="supportTicketsSubcategories" xml:space="preserve">
+    <value>التصنيفات الفرعية لتذاكر الدعم الفني</value>
+  </data>
+  <data name="systemManager" xml:space="preserve">
+    <value>مدير للنظام</value>
+  </data>
+  <data name="targetedStores" xml:space="preserve">
+    <value>المتاجر المستهدفة</value>
+  </data>
+  <data name="tax" xml:space="preserve">
+    <value>أجرة</value>
+  </data>
+  <data name="taxes" xml:space="preserve">
+    <value>الضرائب</value>
+  </data>
+  <data name="technicalSupport" xml:space="preserve">
+    <value>الدعم الفني</value>
+  </data>
+  <data name="technicalSupportTickets" xml:space="preserve">
+    <value>تذاكر الدعم الفني</value>
+  </data>
+  <data name="temporary" xml:space="preserve">
+    <value>مؤقت</value>
+  </data>
+  <data name="temporaryLicense" xml:space="preserve">
+    <value>رخصة مؤقتة (تصريح)</value>
+  </data>
+  <data name="termsAndConditions" xml:space="preserve">
+    <value>الشروط و الأحكام</value>
+  </data>
+  <data name="termsAndConditionsTitle" xml:space="preserve">
+    <value>الشروط و الأحكام</value>
+  </data>
+  <data name="thursday" xml:space="preserve">
+    <value>الخميس</value>
+  </data>
+  <data name="time" xml:space="preserve">
+    <value>الوقت</value>
+  </data>
+  <data name="title" xml:space="preserve">
+    <value>العنوان</value>
+  </data>
+  <data name="to" xml:space="preserve">
+    <value>إلى</value>
+  </data>
+  <data name="toggleFullscreen" xml:space="preserve">
+    <value>ملء الشاشة</value>
+  </data>
+  <data name="topCaptains" xml:space="preserve">
+    <value>المناديب الأكثر نشاطاً</value>
+  </data>
+  <data name="totalCaptainDeliveryPrice" xml:space="preserve">
+    <value>إجمالي سعر التوصيل للمندوب</value>
+  </data>
+  <data name="totalCaptainsDues" xml:space="preserve">
+    <value>إجمالي مستحقات المناديب</value>
+  </data>
+  <data name="totalCaptainsFees" xml:space="preserve">
+    <value>إجمالي الرسوم على المناديب</value>
+  </data>
+  <data name="totalDeliveryPrice" xml:space="preserve">
+    <value>إجمالي سعر التوصيل</value>
+  </data>
+  <data name="totalDiscounts" xml:space="preserve">
+    <value>إجمالي الخصومات</value>
+  </data>
+  <data name="totalDues" xml:space="preserve">
+    <value>إجمالي الخصومات</value>
+  </data>
+  <data name="totalExpenses" xml:space="preserve">
+    <value>إجمالي المصروفات</value>
+  </data>
+  <data name="totalIncomes" xml:space="preserve">
+    <value>إجمالي الإيرادات</value>
+  </data>
+  <data name="totalNetAmount" xml:space="preserve">
+    <value>إجمالي صافي المبلغ</value>
+  </data>
+  <data name="totalPayments" xml:space="preserve">
+    <value>إجمالي المدفوعات</value>
+  </data>
+  <data name="totalPlatformFees" xml:space="preserve">
+    <value>إجمالي رسوم المنصة</value>
+  </data>
+  <data name="totalPrice" xml:space="preserve">
+    <value>السعر</value>
+  </data>
+  <data name="totalPriceDiscount" xml:space="preserve">
+    <value>إجمالي الطلب</value>
+  </data>
+  <data name="totalProducts" xml:space="preserve">
+    <value>إجمالي المنتجات</value>
+  </data>
+  <data name="totalServiceFees" xml:space="preserve">
+    <value>إجمالي رسوم الخدمة</value>
+  </data>
+  <data name="totalVat" xml:space="preserve">
+    <value>إجمالي ضريبة القيمة المضافة</value>
+  </data>
+  <data name="transactionAmount" xml:space="preserve">
+    <value>المبلغ</value>
+  </data>
+  <data name="transactions" xml:space="preserve">
+    <value>المعاملات المالية</value>
+  </data>
+  <data name="transactionsStatistics" xml:space="preserve">
+    <value>الإحصائيات المالية</value>
+  </data>
+  <data name="transactionTime" xml:space="preserve">
+    <value>وقت المعاملة</value>
+  </data>
+  <data name="transactionType" xml:space="preserve">
+    <value>نوع المعاملة</value>
+  </data>
+  <data name="transferOrder" xml:space="preserve">
+    <value>تحويل الطلب</value>
+  </data>
+  <data name="tuesday" xml:space="preserve">
+    <value>الثلاثاء</value>
+  </data>
+  <data name="twentyFourHours" xml:space="preserve">
+    <value>24 ساعة</value>
+  </data>
+  <data name="twoShifts" xml:space="preserve">
+    <value>مناوبتان</value>
+  </data>
+  <data name="type" xml:space="preserve">
+    <value>النوع</value>
+  </data>
+  <data name="unconfirmedOrder" xml:space="preserve">
+    <value>طلب غير مؤكد</value>
+  </data>
+  <data name="undo" xml:space="preserve">
+    <value>تراجع</value>
+  </data>
+  <data name="updateProfile" xml:space="preserve">
+    <value>تحديث الملف الشخصي</value>
+  </data>
+  <data name="usageLimit" xml:space="preserve">
+    <value>حد الاستخدام</value>
+  </data>
+  <data name="username" xml:space="preserve">
+    <value>اسم المستخدم</value>
+  </data>
+  <data name="userWithWalletCredit" xml:space="preserve">
+    <value>{0} / رصيد المحفظة : {1}</value>
+  </data>
+  <data name="vat" xml:space="preserve">
+    <value>ضريبة القيمة المضافة</value>
+  </data>
+  <data name="vatPercentageValue" xml:space="preserve">
+    <value>نسبة ضريبة القيمة المضافة</value>
+  </data>
+  <data name="vehicleLicenseType" xml:space="preserve">
+    <value>نوع رخصة المركبة</value>
+  </data>
+  <data name="vehicleNumber" xml:space="preserve">
+    <value>رقم المركبة</value>
+  </data>
+  <data name="verificationCode" xml:space="preserve">
+    <value>رمز التحقق</value>
+  </data>
+  <data name="verificationSMS" xml:space="preserve">
+    <value>رمز التحقق الخاص بك هو {0}</value>
+  </data>
+  <data name="viewsCount" xml:space="preserve">
+    <value>عدد المشاهدات</value>
+  </data>
+  <data name="visa" xml:space="preserve">
+    <value>بطاقة Visa</value>
+  </data>
+  <data name="wallet" xml:space="preserve">
+    <value>المحفظة</value>
+  </data>
+  <data name="walletIsUsedInActiveOrder" xml:space="preserve">
+    <value>العميل العزيز لقد قمت باستخدام المحفظة في طلب آخر و ما زال قيد التنفيذ. الرجاء إعادة استخدام المحفظة بعد إنهاء الطلب السابق</value>
+  </data>
+  <data name="walletWithdrawal" xml:space="preserve">
+    <value>سحب من المحفظة</value>
+  </data>
+  <data name="webPageLink" xml:space="preserve">
+    <value>رابط لصفحة ويب</value>
+  </data>
+  <data name="wednesday" xml:space="preserve">
+    <value>الأربعاء</value>
+  </data>
+  <data name="welcomeToTeam" xml:space="preserve">
+    <value>أهلاً بك في فريقنا</value>
+  </data>
+  <data name="withLowestBalance" xml:space="preserve">
+    <value>الأدنى رصيداً</value>
+  </data>
+  <data name="withMostOrders" xml:space="preserve">
+    <value>الأكثر من حيث الطلبات</value>
+  </data>
+  <data name="withMostViews" xml:space="preserve">
+    <value>الأكثر من حيث عدد المشاهدات</value>
+  </data>
+  <data name="work" xml:space="preserve">
+    <value>العمل</value>
+  </data>
+  <data name="workingShifts" xml:space="preserve">
+    <value>مناوبات العمل</value>
+  </data>
+  <data name="workSchedule" xml:space="preserve">
+    <value>وقت العمل</value>
+  </data>
+  <data name="workSchedules" xml:space="preserve">
+    <value>أوقات العمل</value>
+  </data>
+  <data name="writeAccess" xml:space="preserve">
+    <value>التعديل</value>
+  </data>
+  <data name="yes" xml:space="preserve">
+    <value>نعم</value>
+  </data>
+  <data name="yourOrder" xml:space="preserve">
+    <value>طلبك هو:</value>
+  </data>
+  <data name="zoomInOut" xml:space="preserve">
+    <value>التكبير / التصغير</value>
+  </data>
+  <data name="addCompany" xml:space="preserve">
+    <value>إضافة شركة</value>
+  </data>
+  <data name="captainsCompany" xml:space="preserve">
+    <value>شركة مناديب</value>
+  </data>
+  <data name="captainsCompanyDues" xml:space="preserve">
+    <value>مستحقات شركة المناديب</value>
+  </data>
+  <data name="captainsWithoutSalaries" xml:space="preserve">
+    <value>بدون راتب</value>
+  </data>
+  <data name="captainsWithSalaries" xml:space="preserve">
+    <value>براتب</value>
+  </data>
+  <data name="commissionOnDelivery" xml:space="preserve">
+    <value>عمولة على التوصيل</value>
+  </data>
+  <data name="companies" xml:space="preserve">
+    <value>الشركات</value>
+  </data>
+  <data name="companiesTransactions" xml:space="preserve">
+    <value>المعاملات المالية للشركات</value>
+  </data>
+  <data name="company" xml:space="preserve">
+    <value>الشركة</value>
+  </data>
+  <data name="companyIban" xml:space="preserve">
+    <value>IBAN الشركة</value>
+  </data>
+  <data name="companyPerOrderCommission" xml:space="preserve">
+    <value>عمولة الشركة على كل طلب</value>
+  </data>
+  <data name="companyType" xml:space="preserve">
+    <value>نوع الشركة</value>
+  </data>
+  <data name="confirmDeleteCompany" xml:space="preserve">
+    <value>هل أنت متأكد من أنك تريد حذف هذه الشركة؟</value>
+  </data>
+  <data name="deleteCompany" xml:space="preserve">
+    <value>حذف شركة</value>
+  </data>
+  <data name="duesSum" xml:space="preserve">
+    <value>مجموع المستحقات</value>
+  </data>
+  <data name="editCompany" xml:space="preserve">
+    <value>تحرير شركة</value>
+  </data>
+  <data name="errorCompanyNotFound" xml:space="preserve">
+    <value>لم يتم العثور على الشركة</value>
+  </data>
+  <data name="errorDuplicateCompanyName" xml:space="preserve">
+    <value>توجد شركة مسجلة بنفس الاسم</value>
+  </data>
+  <data name="errorDuplicateManagerEmail" xml:space="preserve">
+    <value>يوجد مدير شركة مسجل بنفس البريد الإلكتروني</value>
+  </data>
+  <data name="errorDuplicateManagerMobileNumber" xml:space="preserve">
+    <value>يوجد مدير شركة مسجل بنفس رقم الجوال</value>
+  </data>
+  <data name="errorInvalidIban" xml:space="preserve">
+    <value>الرجاء إدخال رقم IBAN صحيح</value>
+  </data>
+  <data name="errorSelectCaptainsCompany" xml:space="preserve">
+    <value>الرجاء اختيار شركة مشغلة للمناديب</value>
+  </data>
+  <data name="managerName" xml:space="preserve">
+    <value>اسم المدير</value>
+  </data>
+  <data name="paymentsSum" xml:space="preserve">
+    <value>مجموع المدفوعات</value>
+  </data>
+  <data name="selectImagePrompt" xml:space="preserve">
+    <value>اختر الصورة الشخصية</value>
+  </data>
+  <data name="signUpLink" xml:space="preserve">
+    <value>رابط التسجيل</value>
+  </data>
+  <data name="stcPayMobileNumberNotice" xml:space="preserve">
+    <value>يجب أن يكون رقم الجوال الخاص بك مسجل في STC PAY حتى يتم قبول حسابك و تفعيله و لتتمكن من تحصيل المدفوعات الإلكترونية</value>
+  </data>
+  <data name="storesCompany" xml:space="preserve">
+    <value>شركة متاجر</value>
+  </data>
+  <data name="totalCaptainsCompaniesDues" xml:space="preserve">
+    <value>إجمالي مستحقات شركات المناديب</value>
+  </data>
+  <data name="captainCompany" xml:space="preserve">
+    <value>شركة المندوب</value>
+  </data>
+  <data name="couponName" xml:space="preserve">
+    <value>اسم الكوبون</value>
+  </data>
+  <data name="offerName" xml:space="preserve">
+    <value>اسم العرض</value>
+  </data>
+  <data name="connected" xml:space="preserve">
+    <value>متصل</value>
+  </data>
+  <data name="disconnected" xml:space="preserve">
+    <value>غير متصل</value>
+  </data>
+  <data name="contractedStoresAccountingReport" xml:space="preserve">
+    <value>تقرير حسابات للمطاعم المتعاقد معها</value>
+  </data>
+  <data name="contractedStoresReportType" xml:space="preserve">
+    <value>نوع تقرير المطاعم المتعاقد معها</value>
+  </data>
+  <data name="electronicPaymentRevenue" xml:space="preserve">
+    <value>عائد الدفع الإلكتروني</value>
+  </data>
+  <data name="errorSelectContractedStoresReportTarget" xml:space="preserve">
+    <value>الرجاء اختيار نوع تقرير المطاعم المتعاقد معها</value>
+  </data>
+  <data name="errorSelectOneStore" xml:space="preserve">
+    <value>الرجاء اختيار متجر واحد على الأقل</value>
+  </data>
+  <data name="multipleStores" xml:space="preserve">
+    <value>عدة متاجر</value>
+  </data>
+  <data name="specificStore" xml:space="preserve">
+    <value>متجر محدد</value>
+  </data>
+  <data name="totalElectronicPaymentRevenue" xml:space="preserve">
+    <value>إجمالي عائد الدفع الإلكتروني</value>
+  </data>
+  <data name="citcCity" xml:space="preserve">
+    <value>المدينة لدى هيئة الاتصالات</value>
+  </data>
+  <data name="citcRegion" xml:space="preserve">
+    <value>المنطقة لدى هيئة الاتصالات</value>
+  </data>
+  <data name="errorCashIsNotAvailable" xml:space="preserve">
+    <value>عذراً, الدفع نقداً غير متاح في هذا الطلب. الرجاء استخدام الدفع الإلكتروني</value>
+  </data>
+  <data name="essalyVendor" xml:space="preserve">
+    <value>المتجر لدى إيصالي</value>
+  </data>
+  <data name="citcAuthority" xml:space="preserve">
+    <value>نوع النشاط لدى هيئة الاتصالات</value>
+  </data>
+  <data name="citcCarTypeId" xml:space="preserve">
+    <value>نوع المركبة لدى هيئة الاتصالات</value>
+  </data>
+  <data name="citcCategory" xml:space="preserve">
+    <value>التصنيف لدى هيئة الاتصالات</value>
+  </data>
+  <data name="citcIdentityTypeId" xml:space="preserve">
+    <value>نوع الهوية لدى هيئة الاتصالات</value>
+  </data>
+  <data name="deletedCaptainFromTga" xml:space="preserve">
+    <value>حذف بيانات المندوب من الهيئة العامة للنقل</value>
+  </data>
+  <data name="deletedVehicleFromTga" xml:space="preserve">
+    <value>حذف بيانات المركبة من الهيئة العامة للنقل</value>
+  </data>
+  <data name="orderAcceptedAtCITC" xml:space="preserve">
+    <value>قبول الطلب لدى هيئة الاتصالات</value>
+  </data>
+  <data name="orderAssignedToCaptainAtCITC" xml:space="preserve">
+    <value>استلام الطلب لدى هيئة الاتصالات</value>
+  </data>
+  <data name="orderCancelledAtCITC" xml:space="preserve">
+    <value>إلغاء الطلب لدى هيئة الاتصالات</value>
+  </data>
+  <data name="orderCreatedAtCITC" xml:space="preserve">
+    <value>إنشاء الطلب لدى هيئة الاتصالات</value>
+  </data>
+  <data name="orderFinishedAtCITC" xml:space="preserve">
+    <value>توصيل الطلب لدى هيئة الاتصالات</value>
+  </data>
+  <data name="sendCaptainDataToCitc" xml:space="preserve">
+    <value>إرسال بيانات المندوب إلى هيئة الاتصالات</value>
+  </data>
+  <data name="sentCaptainToCITC" xml:space="preserve">
+    <value>إرسال بيانات المندوب إلى هيئة الاتصالات</value>
+  </data>
+  <data name="sentCaptainToTga" xml:space="preserve">
+    <value>إرسال بيانات المندوب إلى الهيئة العامة للنقل</value>
+  </data>
+  <data name="sentOrderToTga" xml:space="preserve">
+    <value>إرسال الطلب إلى الهيئة العامة للنقل</value>
+  </data>
+  <data name="sentVehicleToTga" xml:space="preserve">
+    <value>إرسال بيانات المركبة إلى الهيئة العامة للنقل</value>
+  </data>
+  <data name="updatedCaptainAtCITC" xml:space="preserve">
+    <value>تحديث بيانات المندوب لدى هيئة الاتصالات</value>
+  </data>
+  <data name="updatedOrderAtTga" xml:space="preserve">
+    <value>تحديث الطلب لدى الهيئة العامة للنقل</value>
+  </data>
+  <data name="wasNotSent" xml:space="preserve">
+    <value>لم يتم الإرسال</value>
+  </data>
+  <data name="electronicPaymentCost" xml:space="preserve">
+    <value>تكلفة الدفع الإلكتروني</value>
+  </data>
+  <data name="revenuesReport" xml:space="preserve">
+    <value>تقرير الإيرادات</value>
+  </data>
+  <data name="totalElectronicPaymentCost" xml:space="preserve">
+    <value>إجمالي تكلفة الدفع الإلكتروني</value>
+  </data>
+  <data name="addedClientToCouponSuccessfully" xml:space="preserve">
+    <value>تمت إضافة العميل إلى الكوبون بنجاح</value>
+  </data>
+  <data name="errorClientAlreadyAddedToCoupon" xml:space="preserve">
+    <value>تمت إضافة هذا العميل بالفعل إلى الكوبون</value>
+  </data>
+  <data name="errorCouponUnavailable" xml:space="preserve">
+    <value>عذراً, هذا الكوبون غير متاح</value>
+  </data>
+  <data name="errorRequiredCouponName" xml:space="preserve">
+    <value>حقل الكوبون إجباري</value>
+  </data>
+  <data name="accountVerificationSubtitle" xml:space="preserve">
+    <value>رمز التحقق الخاص بك هو {0}</value>
+  </data>
+  <data name="accountVerificationTitle" xml:space="preserve">
+    <value>{0} التحقق من الحساب</value>
+  </data>
+  <data name="errorVerificationLimit" xml:space="preserve">
+    <value>لقد تجاوزت الحد المسموح به للتحقق عن طريق البريد الإلكتروني</value>
+  </data>
+  <data name="errorSupportTicketNotFound" xml:space="preserve">
+    <value>لم يتم العثور على تذكرة الدعم الفني</value>
+  </data>
+  <data name="captainsRegistration" xml:space="preserve">
+    <value>تسجيل المناديب</value>
+  </data>
+  <data name="car" xml:space="preserve">
+    <value>سيارة</value>
+  </data>
+  <data name="errorInvalidLicensePlateLetters" xml:space="preserve">
+    <value>أحرف لوحة المركبة غير صحيحة. يجب أن تتكون أحرف المركبة من حرف إلى ثلاثة أحرف من الأحرف العربية التالية (ا ب ح د ر س ص ط ع ق ك ل م ن ه و ى)</value>
+  </data>
+  <data name="errorInvalidLicensePlateNumbers" xml:space="preserve">
+    <value>أرقام لوحة المركبة غير صحةيح. يجب أن يتكون رقم اللوحة من رقم واحد إلى أربعة أرقام</value>
+  </data>
+  <data name="vehicleType" xml:space="preserve">
+    <value>نوع المركبة</value>
+  </data>
+  <data name="storesReport" xml:space="preserve">
+    <value>تقرير للمتاجر</value>
+  </data>
+  <data name="activationStatus" xml:space="preserve">
+    <value>حالة التفعيل</value>
+  </data>
+  <data name="additionDate" xml:space="preserve">
+    <value>تاريخ الإضافة</value>
+  </data>
+  <data name="errorDuplicateGrubtechBranchId" xml:space="preserve">
+    <value>يوجد فرع مسجل بنفس معرف Grubtech</value>
+  </data>
+  <data name="errorGrubtechBranchIdIsRequired" xml:space="preserve">
+    <value>حقل معرف الفرع لدى Grubtech إجباري</value>
+  </data>
+  <data name="exportStores" xml:space="preserve">
+    <value>تصدير المتاجر</value>
+  </data>
+  <data name="grubtechBranchId" xml:space="preserve">
+    <value>معرف الفرع لدى Grubtech</value>
+  </data>
+  <data name="productsStatus" xml:space="preserve">
+    <value>حالة المنتجات</value>
+  </data>
+  <data name="searchStore" xml:space="preserve">
+    <value>البحث عن متجر</value>
+  </data>
+  <data name="sortStoresBy" xml:space="preserve">
+    <value>ترتيب المتاجر حسب</value>
+  </data>
+  <data name="grubtech" xml:space="preserve">
+    <value>Grubtech</value>
+  </data>
+  <data name="ordersReceivingPlatform" xml:space="preserve">
+    <value>منصة استقبال الطلبات</value>
+  </data>
+  <data name="errorTopListPosition" xml:space="preserve">
+    <value>الرجاء إدخال ترتيب المتجر في قائمة المتاجر المميزة</value>
+  </data>
+  <data name="humhumPartnersApp" xml:space="preserve">
+    <value>تطبيق شركاء هم هم</value>
+  </data>
+  <data name="pinStoreAtTopList" xml:space="preserve">
+    <value>تثبيت المتجر في قائمة المتاجر المميزة</value>
+  </data>
+  <data name="storeTopListPosition" xml:space="preserve">
+    <value>ترتيب المتجر في قائمة المتاجر المميزة (كلما كان الرقم أعلى كلما كان المتجر في أعلى القائمة)</value>
+  </data>
+  <data name="addVehicleBrand" xml:space="preserve">
+    <value>إضافة ماركة مركبة</value>
+  </data>
+  <data name="confirmDeleteVehicleBrand" xml:space="preserve">
+    <value>هل أنت متأكد من أنك تريد حذف ماركة المركبة؟ جميع المركبات المسجلة تحت هذه الماركة سوف يتم حذف معلوماتها من حسابات المناديب</value>
+  </data>
+  <data name="confirmDeleteVehicleModel" xml:space="preserve">
+    <value>هل أنت متأكد من أنك تريد حذف موديل المركبة؟ جميع المركبات المسجلة تحت هذا الموديل سوف يتم حذف معلوماتها من حسابات المناديب</value>
+  </data>
+  <data name="editVehicleBrand" xml:space="preserve">
+    <value>تحرير ماركة المركبة</value>
+  </data>
+  <data name="employeesReport" xml:space="preserve">
+    <value>تقرير الموظفين</value>
+  </data>
+  <data name="errorDuplicateVehicleBrandName" xml:space="preserve">
+    <value>توجد ماركة مركبة مسجلة بنفس الاسم</value>
+  </data>
+  <data name="errorVehicleBrand" xml:space="preserve">
+    <value>الرجاء تحديد ماركة المركبة</value>
+  </data>
+  <data name="errorVehicleBrandNotFound" xml:space="preserve">
+    <value>لم يتم العثور على ماركة المركبة</value>
+  </data>
+  <data name="errorVehicleModel" xml:space="preserve">
+    <value>الرجاء تحديد موديل المركبة</value>
+  </data>
+  <data name="errorVehicleModelNotFound" xml:space="preserve">
+    <value>لم يتم العثور على موديل المركبة</value>
+  </data>
+  <data name="otherVehicleBrand" xml:space="preserve">
+    <value>ماركة مركبة أخرى</value>
+  </data>
+  <data name="otherVehicleModel" xml:space="preserve">
+    <value>موديل مركبة أخرى</value>
+  </data>
+  <data name="vehicleBrandModels" xml:space="preserve">
+    <value>موديلات ماركة المركبات</value>
+  </data>
+  <data name="vehiclesBrands" xml:space="preserve">
+    <value>ماركات المركبات</value>
+  </data>
+  <data name="addVehicleModel" xml:space="preserve">
+    <value>إضافة موديل مركبة</value>
+  </data>
+  <data name="editVehicleModel" xml:space="preserve">
+    <value>تحرير موديل مركبة</value>
+  </data>
+  <data name="errorDuplicateVehicleModelName" xml:space="preserve">
+    <value>يوجد موديل مركبة مسجل بنفس الاسم</value>
+  </data>
+  <data name="vehicleBrand" xml:space="preserve">
+    <value>ماركة المركبة</value>
+  </data>
+  <data name="vehicleModel" xml:space="preserve">
+    <value>موديل المركبة</value>
+  </data>
+  <data name="vehiclesModels" xml:space="preserve">
+    <value>موديلات المركبات</value>
+  </data>
+  <data name="foodics" xml:space="preserve">
+    <value>Foodics</value>
+  </data>
+</root>

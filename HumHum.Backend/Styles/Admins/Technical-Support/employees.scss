@@ -1,0 +1,31 @@
+﻿@import "../_common.scss";
+@import "../AdminPanel/_pagination.scss";
+
+table {
+    min-width: $desktop !important;
+}
+
+.table-header {
+    margin: 1.5rem;
+}
+
+.pagination-container {
+    margin: 0.75rem;
+}
+
+table th, table td {
+    text-align: center !important;
+    vertical-align: middle !important;
+}
+
+table td figure {
+    width: 96px !important;
+    height: 96px !important;
+}
+
+table td figure img {
+    width: 96px !important;
+    height: 96px !important;
+    border-radius: 50%;
+    object-fit: cover;
+}

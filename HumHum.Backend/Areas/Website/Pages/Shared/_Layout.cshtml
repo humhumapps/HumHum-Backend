@@ -1,0 +1,40 @@
+﻿<!DOCTYPE html>
+<html dir="@(System.Threading.Thread.CurrentThread.CurrentCulture.TextInfo.IsRightToLeft ? "rtl" : "ltr")">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewBag.Title</title>
+    <partial name="_Favicons.cshtml" />
+
+    @RenderSection("Styles", false)
+
+    <script src="/lib/jquery/jquery.min.js"></script>
+    <script src="/lib/jquery-validation/jquery.validate.min.js"></script>
+    <script src="/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script src="/lib/jquery-unobtrusive-ajax/jquery.unobtrusive-ajax.min.js"></script>
+    @RenderSection("Scripts", false)
+</head>
+<body>
+    <section class="hero is-fullheight">
+        @RenderBody()
+        <div class="hero-foot">
+            <nav class="breadcrumb is-centered has-dot-separator mb-3 mb-3" aria-label="breadcrumbs">
+                <ul>
+                    @{
+                        var returnUrl = string.IsNullOrEmpty(Context.Request.Path) ? "~/" : $"~{Context.Request.GetEncodedPathAndQuery()}";
+                    }
+                    <li>
+                        <a class="has-text-white" asp-area="Website" asp-page="/SetLanguage" asp-route-language="en" asp-route-returnUrl="@returnUrl">@Localizer["english"]</a>
+                    </li>
+                    <li>
+                        <a class="has-text-white" asp-area="Website" asp-page="/SetLanguage" asp-route-language="ar" asp-route-returnUrl="@returnUrl">@Localizer["arabic"]</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </section>
+    <!-- Footer Scripts -->
+    @RenderSection("FooterScripts", false)
+</body>
+</html>

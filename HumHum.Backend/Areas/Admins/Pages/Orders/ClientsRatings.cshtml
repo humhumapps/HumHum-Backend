@@ -1,0 +1,154 @@
+﻿@page
+@model HumHum.Backend.Areas.Admins.Pages.Orders.ClientsRatingsModel
+@section Styles {
+<link href="/lib/rateit/rateit.css" rel="stylesheet" type="text/css">
+<stylesheet area="admins/orders" name="clients-ratings" />
+}
+@section Scripts {
+<script src="/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<script src="/lib/jquery-unobtrusive-ajax/jquery.unobtrusive-ajax.min.js"></script>
+<script src="/lib/rateit/jquery.rateit.min.js"></script>
+
+<app-script area="admins/orders" name="clients-ratings"></app-script>
+}
+@{
+	ViewData["Title"] = Localizer["captainsRatingForClients"];
+	var adminPanelViwModel = new AdminPanelViewModel() { Admin = Model.Admin };
+}
+<partial name="../Shared/_AdminPanel.cshtml" model="adminPanelViwModel" />
+<section class="section is-title-bar">
+	<div class="level">
+		<div class="level-left">
+			<div class="level-item">
+				<ul>
+					<li><a asp-page="/Index">@Localizer["dashboard"]</a></li>
+					<li><a asp-page="/Orders/ClientsRatings">@Localizer["captainsRatingForClients"]</a></li>
+				</ul>
+			</div>
+		</div>
+	</div>
+</section>
+<section class="hero is-hero-bar">
+	<div class="hero-body">
+		<div class="level">
+			<div class="level-left">
+				<div class="level-item">
+					<h1 class="title">
+						@Localizer["dashboard"]
+					</h1>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+<section class="section is-main-section">
+	<div class="card has-table has-mobile-sort-spaced">
+		<form method="get">
+			<div class="level table-header">
+				<div class="level-left">
+					<div class="level-item">
+						<div class="select">
+							<select id="page-size-select" name="pageSize" asp-items="@(new SelectList(new int[] { 10, 25, 50, 100 }, Model.PageSize))">
+							</select>
+						</div>
+					</div>
+				</div>
+				<div class="level-right">
+					<div class="level-item">
+						<input id="search-field" name="search" class="input" value="@Model.Search" />
+					</div>
+					<div class="level-item">
+						<button id="search-button" type="submit" class="button is-link">
+							<span aria-hidden="true"></span> @Localizer["search"]
+						</button>
+					</div>
+				</div>
+			</div>
+		</form>
+		<div class="card-content">
+			<div class="table-container">
+				<table class="table is-fullwidth is-striped is-hoverable is-sortable is-bordered">
+					<thead>
+						<tr>
+							<th>#</th>
+							<th>@Localizer["rating"]</th>
+							<th>@Localizer["client"]</th>
+							<th>@Localizer["captain"]</th>
+							<th>@Localizer["comment"]</th>
+							<th></th>
+						</tr>
+					</thead>
+					<tbody>
+						@{
+							bool clientsAccess = Model.Admin.IsAuthorized(Admin.ClientsPermission);
+							bool captainsAccess = Model.Admin.IsAuthorized(Admin.CaptainsPermission);
+
+							for (int i = 0; i < Model.ViewModel.Items.Count; i++)
+							{
+								var rating = Model.ViewModel.Items[i];
+
+								<tr>
+									<td>@(Model.ViewModel.PagedItems.FirstItemOnPage + i)</td>
+									<td>
+										<div class="rateit" data-rateit-value="@(rating.Rating.ToString(CultureInfo.InvariantCulture))" data-rateit-readonly="true"></div>
+									</td>
+									<td>@rating.Client?.Name</td>
+									<td>@rating.Captain?.Name</td>
+									<td>@rating.Comment</td>
+									<td>
+										<div class="level">
+											<div class="level-right">
+												<div class="level-item">
+													<a class="button is-link" asp-page="/Orders/OrderDetails" asp-route-id="@rating.OrderId">
+														@Localizer["orderDetails"]
+													</a>
+												</div>
+												@if (clientsAccess)
+												{
+													<div class="level-item">
+														<a class="button is-success" asp-page="/Clients/ClientDetails" asp-route-id="@rating.ClientId">
+															@Localizer["clientDetails"]
+														</a>
+													</div>
+												}
+												@if (captainsAccess)
+												{
+													<div class="level-item">
+														<a class="button is-info" asp-page="/Captains/CaptainDetails" asp-route-id="@rating.CaptainId">
+															@Localizer["captainDetails"]
+														</a>
+													</div>
+												}
+											</div>
+										</div>
+									</td>
+								</tr>
+							}
+						}
+					</tbody>
+				</table>
+			</div>
+			<div class="container pagination-container">
+				<nav aria-label="pagination">
+					@{
+						string pageUrl = Url.PageLink(pageName: "/Orders/ClientsRatings", values: new
+						{
+							area = "Admins"
+						});
+
+						@Html.PagedListPager((IPagedList)Model.ViewModel.PagedItems, (int page) =>
+					{
+					string finalUrl = QueryHelpers.AddQueryString(pageUrl, new Dictionary<string, string> {
+					{ "page" , page.ToString(CultureInfo.InvariantCulture)},
+					{ "pageSize" , Model.PageSize.ToString(CultureInfo.InvariantCulture)},
+					{ "filter" , Model.Search ?? "" }
+					});
+
+					return finalUrl;
+					}, PaginationRenderOptions)
+					}
+				</nav>
+			</div>
+		</div>
+	</div>
+</section>

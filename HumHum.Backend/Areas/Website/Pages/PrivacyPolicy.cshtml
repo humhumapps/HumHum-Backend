@@ -1,0 +1,22 @@
+﻿@page
+@model HumHum.Backend.Areas.Website.Pages.PrivacyPolicyModel
+@section Styles {
+    <stylesheet area="website" name="privacy-policy" />
+}
+@section Scripts {
+}
+@{
+    ViewBag.Title = Localizer["privacyPolicy"];
+}
+<section class="section">
+    <div class="container">
+        <div class="card">
+            <div class="card-content">
+                <div class="content">
+                    <h1 class="is-2 mb-6 has-text-white">@Localizer["privacyPolicy"]</h1>
+                    <p style="white-space: pre-wrap;">@Model.PrivacyPolicy</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

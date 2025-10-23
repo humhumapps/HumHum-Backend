@@ -1,0 +1,40 @@
+﻿@import "_common.scss";
+@import "bulma-checkradio/dist/css/bulma-checkradio";
+
+.table-container table {
+    min-width: $widescreen !important;
+}
+
+
+table th, table td {
+    text-align: center !important;
+    vertical-align: middle !important;
+}
+
+table td img {
+    width: 72px !important;
+    height: 72px !important;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.add-employee-profile-photo, .edit-employee-profile-photo {
+    width: 96px !important;
+    height: 96px !important;
+    border-radius: 50%;
+    object-fit: cover;
+    cursor: pointer;
+    margin: 0 auto 3rem auto;
+}
+
+html[dir=rtl] {
+    .switch-control {
+        min-width: 160px;
+    }
+}
+
+html[dir=ltr] {
+    .switch-control {
+        min-width: 250px;
+    }
+}

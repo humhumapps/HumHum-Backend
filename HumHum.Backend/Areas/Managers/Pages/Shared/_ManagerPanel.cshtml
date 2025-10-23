@@ -1,0 +1,88 @@
+﻿@model ManagerPanelViewModel;
+<nav id="navbar-main" class="navbar is-fixed-top">
+    <div class="navbar-brand">
+        <a class="navbar-item is-hidden-desktop jb-aside-mobile-toggle">
+            <span class="icon"><i class="mdi mdi-forwardburger mdi-24px"></i></span>
+        </a>
+    </div>
+    <div class="navbar-brand is-right">
+        <a class="navbar-item is-hidden-desktop jb-navbar-menu-toggle" data-target="navbar-menu">
+            <span class="icon"><i class="mdi mdi-dots-vertical"></i></span>
+        </a>
+    </div>
+    <div class="navbar-menu fadeIn animated faster" id="navbar-menu">
+        <div class="navbar-end">
+            <div class="navbar-item has-dropdown has-dropdown-with-icons has-divider has-user-avatar is-hoverable">
+                <a class="navbar-link is-arrowless">
+                    <div class="profile-avatar-container">
+                        <img class="profile-avatar-image" src="/images/user.png" alt="@Model.Manager.ManagerName">
+                    </div>
+                    <div class="is-user-name"><span>@Model.Manager.ManagerName</span></div>
+                    <span class="icon"><i class="mdi mdi-chevron-down"></i></span>
+                </a>
+                <div class="navbar-dropdown">
+                    <a class="navbar-item" asp-page="/Account/Logout">
+                        <span class="icon"><i class="mdi mdi-logout"></i></span>
+                        <span>@Localizer["logOut"]</span>
+                    </a>
+                </div>
+            </div>
+            <a title="@Localizer["logOut"]" class="navbar-item is-desktop-icon-only" asp-page="/Account/Logout">
+                <span class="icon"><i class="mdi mdi-logout"></i></span>
+                <span>@Localizer["logOut"]</span>
+            </a>
+        </div>
+    </div>
+</nav>
+<aside class="aside is-placed-left is-expanded">
+    <div class="aside-tools">
+        <div class="aside-tools-label">
+            <span><b>@Localizer["appName"]</b></span>
+        </div>
+    </div>
+    <div class="menu is-menu-main">
+        <p class="menu-label">@Localizer["dashboard"]</p>
+
+        <ul class="menu-list">
+            <li>
+                <a asp-page="/Index" is-active-page class="has-icon">
+                    <span class="icon"><i class="mdi mdi-desktop-mac"></i></span>
+                    <span class="menu-item-label">@Localizer["home"]</span>
+                </a>
+            </li>
+            <li>
+                <a href="/ManagersOperations" target="_blank" is-active-page class="has-icon">
+                    <span class="icon"><i class="mdi mdi-apps"></i></span>
+                    <span class="menu-item-label">@Localizer["operations"]</span>
+                </a>
+            </li>
+            <li>
+                <a asp-page="/Orders/Index" is-active-page class="has-icon">
+                    <span class="icon"><i class="mdi mdi-receipt"></i></span>
+                    <span class="menu-item-label">@Localizer["orders"]</span>
+                </a>
+            </li>
+            <li>
+                <a asp-page="/Captains/Index" is-active-page class="has-icon">
+                    <span class="icon"><i class="mdi mdi-car"></i></span>
+                    <span class="menu-item-label">@Localizer["captains"]</span>
+                </a>
+            </li>
+            <li>
+                <a asp-area="Website" asp-page="/Captains/Register" asp-route-companyId="@Model.Manager.Id" target="_blank" class="has-icon">
+                    <span class="icon"><i class="mdi mdi-account"></i></span>
+                    <span class="menu-item-label">@Localizer["captainsRegistration"]</span>
+                </a>
+            </li>
+        </ul>
+        <p class="menu-label">@Localizer["accountAndSettings"]</p>
+        <ul class="menu-list">
+            <li>
+                <a asp-page="/Account/Logout" is-active-page class="has-icon">
+                    <span class="icon"><i class="mdi mdi-logout"></i></span>
+                    <span class="menu-item-label">@Localizer["logOut"]</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+</aside>

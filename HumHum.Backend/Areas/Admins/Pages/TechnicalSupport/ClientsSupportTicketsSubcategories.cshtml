@@ -1,0 +1,219 @@
+﻿@page
+@model HumHum.Backend.Areas.Admins.Pages.TechnicalSupport.ClientsSupportTicketsSubcategoriesModel
+@section Styles {
+    <stylesheet area="admins/technical-support" name="clients-support-tickets-subcategories" />
+}
+@section Scripts {
+    <script src="/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script src="/lib/jquery-unobtrusive-ajax/jquery.unobtrusive-ajax.min.js"></script>
+    <script src="/lib/moment-js/moment.min.js"></script>
+
+    <app-script area="admins/technical-support" name="clients-support-tickets-subcategories"></app-script>
+}
+@{
+    ViewData["Title"] = Localizer["subcategories"];
+    var adminPanelViwModel = new AdminPanelViewModel() { Admin = Model.Admin };
+}
+<partial name="../Shared/_AdminPanel.cshtml" model="adminPanelViwModel" />
+<section class="section is-title-bar">
+    <div class="level">
+        <div class="level-left">
+            <div class="level-item">
+                <ul>
+                    <li><a asp-page="/TechnicalSupport/ClientsSupportTicketsCategories">@Localizer["supportTicketsCategories"]</a></li>
+                    @{
+                        var supportTicketCategoryName = Model.IsCurrentLanguage(Const.Application.ArabicLanguage) ? Model.ViewModel.ArabicName : Model.ViewModel.EnglishName;
+                    }
+                    <li><a asp-page="/TechnicalSupport/ClientsSupportTicketsSubcategories" asp-route-id="@Model.Id">@supportTicketCategoryName</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="hero is-hero-bar">
+    <div class="hero-body">
+        <div class="level">
+            <div class="level-left">
+                <div class="level-item">
+                    <h1 class="title">
+                        @Localizer["dashboard"]
+                    </h1>
+                </div>
+            </div>
+            <div class="level-right">
+                <div class="level-item">
+                    <div class="buttons is-right">
+                        <a id="new-button" class="button is-medium is-primary">
+                            <span class="icon">
+                                <i class="mdi mdi-plus"></i>
+                            </span>
+                            <span>@Localizer["new"]</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="section is-main-section">
+    <div class="card has-table has-mobile-sort-spaced">
+        <header class="card-header">
+            <p class="card-header-title">
+                <span class="icon"><i class="mdi mdi-account-multiple"></i></span>
+                @Localizer["subcategories"]
+            </p>
+            <a asp-page="/TechnicalSupport/ClientsSupportTicketsSubcategories" asp-route-id="@Model.Id" class="card-header-icon">
+                <span class="icon"><i class="mdi mdi-reload"></i></span>
+            </a>
+        </header>
+        <div class="card-content">
+            <div class="table-container">
+
+                <table class="table is-fullwidth is-striped is-hoverable is-sortable is-bordered">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>@Localizer["arabicName"]</th>
+                            <th>@Localizer["englishName"]</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (int i = 0; i < Model.ViewModel.Subcategories.Count; i++)
+                        {
+                            var subcategory = Model.ViewModel.Subcategories[i];
+                            <tr>
+                                <td>@subcategory.Position</td>
+                                <td>@subcategory.ArabicName</td>
+                                <td>@subcategory.EnglishName</td>
+                                <td>
+                                    <div class="buttons is-right">
+                                        <a class="button is-success edit-subcategory-button" data-id="@subcategory.Id">
+                                            @Localizer["edit"]
+                                        </a>
+                                        <a class="button is-danger delete-subcategory-button" data-id="@subcategory.Id">
+                                            @Localizer["delete"]
+                                        </a>
+                                    </div>
+                                </td>
+                                <td style="display: none;">
+                                    <div id="@subcategory.Id" data-arabic-name="@subcategory.ArabicName" data-english-name="@subcategory.EnglishName"
+                                     data-position="@subcategory.Position"></div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Add Dialog Start -->
+<div id="add-subcategory-dialog" class="modal">
+    <div class="modal-background jb-modal-close"></div>
+    <div class="modal-card">
+        <header class="modal-card-head">
+            <p class="modal-card-title">@Localizer["addSubcategory"]</p>
+            <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+        </header>
+        <form id="add-subcategory-form" method="post" asp-page-handler="Add" data-ajax="true" data-ajax-method="post" data-ajax-begin="onBegin" data-ajax-success="onAddSuccess" data-ajax-failure="onFailure" data-ajax-complete="onComplete">
+            <section class="modal-card-body">
+                <div class="content has-text-danger validation-summary-errors"></div>
+                <input asp-for="AddSubcategoryViewModel.SupportTicketCategoryId" value="@Model.Id" type="hidden" />
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["arabicName"]</label>
+                        <input class="input" type="text" asp-for="AddSubcategoryViewModel.ArabicName" required />
+                        <span asp-validation-for="AddSubcategoryViewModel.ArabicName" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["englishName"]</label>
+                        <input class="input" type="text" asp-for="AddSubcategoryViewModel.EnglishName" required />
+                        <span asp-validation-for="AddSubcategoryViewModel.EnglishName" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["position"]</label>
+                        <input class="input" type="number" asp-for="AddSubcategoryViewModel.Position" required min="1" />
+                        <span asp-validation-for="AddSubcategoryViewModel.Position" class="help is-danger"></span>
+                    </div>
+                </div>
+            </section>
+            <footer class="modal-card-foot">
+                <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                <button class="button is-primary jb-modal-save" type="submit">@Localizer["save"]</button>
+            </footer>
+        </form>
+    </div>
+    <button class="modal-close is-large" aria-label="close"></button>
+</div>
+<!-- Add Dialog End -->
+<!-- Edit Dialog Start -->
+<div id="edit-subcategory-dialog" class="modal">
+    <div class="modal-background jb-modal-close"></div>
+    <div class="modal-card">
+        <header class="modal-card-head">
+            <p class="modal-card-title">@Localizer["editSubcategory"]</p>
+            <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+        </header>
+        <form id="edit-subcategory-form" method="post" asp-page-handler="Edit" data-ajax="true" data-ajax-method="post" data-ajax-begin="onBegin" data-ajax-success="onEditSuccess" data-ajax-failure="onFailure" data-ajax-complete="onComplete">
+            <section class="modal-card-body">
+                <div class="content has-text-danger validation-summary-errors"></div>
+                <input asp-for="EditSubcategoryViewModel.Id" type="hidden" />
+                <input asp-for="EditSubcategoryViewModel.SupportTicketCategoryId" value="@Model.Id" type="hidden" />
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["arabicName"]</label>
+                        <input class="input" type="text" asp-for="EditSubcategoryViewModel.ArabicName" required />
+                        <span asp-validation-for="EditSubcategoryViewModel.ArabicName" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["englishName"]</label>
+                        <input class="input" type="tel" asp-for="EditSubcategoryViewModel.EnglishName" required />
+                        <span asp-validation-for="EditSubcategoryViewModel.EnglishName" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["position"]</label>
+                        <input class="input" type="number" asp-for="EditSubcategoryViewModel.Position" required min="1" />
+                        <span asp-validation-for="EditSubcategoryViewModel.Position" class="help is-danger"></span>
+                    </div>
+                </div>
+            </section>
+            <footer class="modal-card-foot">
+                <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                <button class="button is-primary jb-modal-save" type="submit">@Localizer["save"]</button>
+            </footer>
+        </form>
+    </div>
+    <button class="modal-close is-large jb-modal-close" aria-label="close"></button>
+</div>
+<!-- Edit Dialogs End -->
+<!-- Delete Dialog Start -->
+<div id="delete-subcategory-dialog" class="modal">
+    <div class="modal-background jb-modal-close"></div>
+    <div class="modal-card">
+        <header class="modal-card-head">
+            <p class="modal-card-title">@Localizer["confirmDelete"]</p>
+            <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+        </header>
+        <section class="modal-card-body">
+            <p>@Localizer["confirmDeleteSubcategory"] <b id="deleted-subcategory-name"></b></p>
+        </section>
+        <footer class="modal-card-foot">
+            <form method="post" asp-page-handler="Delete">
+                <input name="Id" type="hidden" />
+                <input name="CategoryId" value="@Model.Id" type="hidden" />
+                <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                <button class="button is-danger jb-modal-close confirm-delete-subcategory-button" type="submit">@Localizer["delete"]</button>
+            </form>
+        </footer>
+    </div>
+    <button class="modal-close is-large jb-modal-close" aria-label="close"></button>
+</div>

@@ -1,0 +1,46 @@
+﻿@import "../_common.scss";
+@import "../AdminPanel/_pagination.scss";
+@import "bulma-checkradio/dist/css/bulma-checkradio";
+
+.table-header {
+    margin: 1.5rem;
+}
+
+.pagination-container {
+    margin: 0.75rem;
+}
+
+table th, table td {
+    text-align: center !important;
+    vertical-align: middle !important;
+}
+
+table td figure {
+    width: 96px !important;
+    height: 96px !important;
+}
+
+table td figure img {
+    width: 96px !important;
+    height: 96px !important;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+form figure img {
+    width: 96px !important;
+    height: 96px !important;
+    border-radius: 50%;
+    object-fit: cover;
+    cursor: pointer;
+    margin: 0 auto 0.5rem auto;
+}
+
+form figure a img {
+    width: 120px !important;
+    height: 120px !important;
+    border-radius: unset;
+    object-fit: cover;
+    cursor: pointer;
+    margin: 0 1rem 1rem 1rem;
+}

@@ -1,0 +1,15 @@
+﻿@using Microsoft.AspNetCore.Http.Extensions;
+@using Microsoft.AspNetCore.WebUtilities;
+@using HumHum.Backend.DataModels;
+@using HumHum.Backend.Extensions;
+@using HumHum.Backend.Misc;
+@using HumHum.Backend.ViewModels.Managers;
+@using System.Globalization;
+@using X.PagedList.Mvc.Core;
+@using X.PagedList.Mvc.Core.Fluent;
+@using X.PagedList;
+@using X.PagedList.Web.Common;
+@inject HumHum.Backend.Resources.SharedViewLocalizer Localizer;
+@inject PagedListRenderOptions PaginationRenderOptions;
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@addTagHelper *, HumHum.Backend

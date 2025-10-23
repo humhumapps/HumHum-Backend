@@ -1,0 +1,22 @@
+﻿@page
+@model HumHum.Backend.Areas.Website.Pages.TermsModel
+@section Styles {
+    <stylesheet area="website" name="terms" />
+}
+@section Scripts {
+}
+@{
+    ViewBag.Title = Localizer["termsAndConditionsTitle"];
+}
+<section class="section">
+    <div class="container">
+        <div class="card">
+            <div class="card-content">
+                <div class="content">
+                    <h1 class="is-2 mb-6 has-text-white">@Localizer["termsAndConditionsTitle"]</h1>
+                    <p style="white-space: pre-wrap;">@Model.TermsAndConditions</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

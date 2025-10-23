@@ -1,0 +1,65 @@
+﻿<!DOCTYPE html>
+<html class="has-aside-left has-aside-mobile-transition has-navbar-fixed-top has-aside-expanded" dir="@(System.Threading.Thread.CurrentThread.CurrentCulture.TextInfo.IsRightToLeft ? "rtl" : "ltr")">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewData["Title"]</title>
+    <partial name="_Favicons.cshtml" />
+
+    <!-- Styles -->
+    @RenderSection("Styles", false)
+    <link href="/lib/bulma-badge/bulma-badge.min.css" rel="stylesheet" type="text/css">
+
+    <!-- Fonts -->
+    <link href="/fonts/materialdesignicons.min.css" rel="stylesheet" type="text/css">
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css?family=Nunito" rel="stylesheet" type="text/css">
+
+    <!-- Scripts -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=default"></script>
+    <script src="/lib/jquery/jquery.min.js"></script>
+    <script src="/lib/jquery-validation/jquery.validate.min.js"></script>
+    <script src="/lib/jqDoubleScroll/jquery.doubleScroll.js"></script>
+    @RenderSection("Scripts", false)
+    <script src="/js/managers/manager-panel.js"></script>
+</head>
+<body>
+    <div id="app">
+        @RenderBody()
+        <footer class="footer">
+            <div class="container-fluid">
+                <div class="columns is-vcentered">
+                    <div class="column">
+                        <nav class="breadcrumb has-dot-separator is-pulled-left" aria-label="breadcrumbs">
+                            <ul>
+                                @{ var returnUrl = string.IsNullOrEmpty(Context.Request.Path) ? "~/" : $"~{Context.Request.GetEncodedPathAndQuery()}"; }
+                                <li>
+                                    <a asp-area="Website" asp-page="/SetLanguage" asp-route-language="en" asp-route-returnUrl="@returnUrl">@Localizer["english"]</a>
+                                </li>
+                                <li>
+                                    <a asp-area="Website" asp-page="/SetLanguage" asp-route-language="ar" asp-route-returnUrl="@returnUrl">@Localizer["arabic"]</a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                    <div class="column">
+                        <p class="has-text-centered">@Html.Raw(string.Format("© {0}, {1}", DateTime.Now.Year, Localizer["appName"]))</p>
+                    </div>
+                    <div class="column">
+                        <div class="logo is-pulled-right">
+                            <a asp-page="Index" asp-area="Managers">
+                                <figure class="image is-32x32">
+                                    <img class="is-rounded" src="~/images/footer-colored-logo.png" alt="@Localizer["appName"]">
+                                </figure>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <!-- Footer Scripts -->
+    @RenderSection("FooterScripts", false)
+</body>
+</html>

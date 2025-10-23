@@ -1,0 +1,1011 @@
+﻿@page
+@model HumHum.Backend.Areas.Managers.Pages.Orders.OrderDetailsModel
+@section Styles {
+    <link href="/lib/select2/css/select2.min.css" rel="stylesheet" type="text/css">
+    <link href="/lib/rateit/rateit.css" rel="stylesheet" type="text/css">
+    <stylesheet area="managers/orders" name="order-details" />
+}
+@section Scripts {
+    <script src="/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script src="/lib/jquery-unobtrusive-ajax/jquery.unobtrusive-ajax.min.js"></script>
+    <script src=@Html.Raw($"https://maps.googleapis.com/maps/api/js?libraries=places&key={Model.GeoConfiguration.GoogleMapsApiKey}") type="text/javascript"></script>
+    <script src="/lib/jquery-locationpicker/locationpicker.jquery.min.js"></script>
+    <script src="/lib/select2/js/select2.full.min.js"></script>
+    <script src="@Html.Raw(Model.IsRightToLeft() ? "/lib/select2/js/i18n/ar.js" : "/lib/select2/js/i18n/en.js")"></script>
+    <script src="/lib/moment-js/moment.min.js"></script>
+    <script src="/lib/rateit/jquery.rateit.min.js"></script>
+}
+@{
+    ViewData["Title"] = Localizer["orderDetails"];
+    var managerPanelViwModel = new ManagerPanelViewModel() { Manager = Model.Manager };
+}
+<partial name="../Shared/_ManagerPanel.cshtml" model="managerPanelViwModel" />
+<section class="section is-title-bar">
+    <div class="level">
+        <div class="level-left">
+            <div class="level-item">
+                <ul>
+                    <li><a asp-page="/Orders/Index">@Localizer["orders"]</a></li>
+                    <li><a asp-page="/Orders/OrderDetails" asp-route-id="@Model.Id">@Localizer["orderDetails"]</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="hero is-hero-bar">
+    <div class="hero-body">
+        <div class="level">
+            <div class="level-left">
+                <div class="level-item">
+                    <h1 class="title">
+                        @Localizer["orderDetails"]
+                    </h1>
+                </div>
+            </div>
+            <div class="level-right">
+                @if (Model.ViewModel.OrderStatus == HumHum.Backend.DataModels.OrderStatus.Confirmed
+                   || Model.ViewModel.OrderStatus == HumHum.Backend.DataModels.OrderStatus.AcceptedByCaptain
+                   || Model.ViewModel.OrderStatus == HumHum.Backend.DataModels.OrderStatus.CaptainPickedUp)
+                {
+                    <div class="level-item">
+                        <div class="buttons is-right">
+                            <a id="cancel-order-button" class="button is-medium is-danger">
+                                <span class="icon">
+                                    <i class="mdi mdi-close"></i>
+                                </span>
+                                <span>@Localizer["cancelOrder"]</span>
+                            </a>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+<section class="section is-main-section">
+    <div class="card has-table has-mobile-sort-spaced">
+        <header class="card-header">
+            <p class="card-header-title">
+                <span class="icon"><i class="mdi mdi-account-multiple"></i></span>
+                @Localizer["orderDetails"]
+            </p>
+        </header>
+        <div class="card-content">
+            <form id="order-details-form" method="dialog">
+                <div class="field">
+                    <div class="control">
+                        @{
+                            var orderStatus = ""; var colorClass = "";
+
+                            switch (Model.ViewModel.OrderStatus)
+                            {
+                                case HumHum.Backend.DataModels.OrderStatus.Confirmed:
+                                    orderStatus = Localizer["orderConfirmed"].Value;
+                                    colorClass = "has-text-warning";
+                                    break;
+                                case HumHum.Backend.DataModels.OrderStatus.AcceptedByCaptain:
+                                    orderStatus = Localizer["acceptedByCaptain"].Value;
+                                    colorClass = "has-text-warning";
+                                    break;
+                                case HumHum.Backend.DataModels.OrderStatus.CaptainPickedUp:
+                                    orderStatus = Localizer["captainPickedUp"].Value;
+                                    colorClass = "has-text-warning";
+                                    break;
+                                case HumHum.Backend.DataModels.OrderStatus.CaptainDroppedOff:
+                                    orderStatus = Localizer["captainDroppedOff"].Value;
+                                    colorClass = "has-text-success";
+                                    break;
+                                case HumHum.Backend.DataModels.OrderStatus.CanceledByClient:
+                                    if (Model.ViewModel.CaptainId != null)
+                                    {
+                                        orderStatus = $"{Localizer["canceledByClient"].Value} ({Localizer["fromSupport"]})";
+                                    }
+                                    else
+                                    {
+                                        orderStatus = Localizer["canceledByClient"].Value;
+                                    }
+                                    colorClass = "has-text-danger";
+                                    break;
+                                case HumHum.Backend.DataModels.OrderStatus.CanceledByCaptain:
+                                    if (Model.ViewModel.CaptainId != null)
+                                    {
+                                        orderStatus = $"{Localizer["canceledByCaptain"].Value} ({Localizer["fromSupport"]})";
+                                    }
+                                    else
+                                    {
+                                        orderStatus = Localizer["canceledByCaptain"].Value;
+                                    }
+                                    colorClass = "has-text-danger";
+                                    break;
+                                case HumHum.Backend.DataModels.OrderStatus.NoCaptainsFound:
+                                    orderStatus = Localizer["noCaptainsFound"].Value;
+                                    colorClass = "has-text-grey";
+                                    break;
+                            }
+                        }
+                        <label class="label">@Localizer["orderStatus"]</label>
+                        <input class="input @colorClass" type="text" value="@orderStatus" readonly />
+                    </div>
+                </div>
+                @if (Model.ViewModel.OrderCancellation != null)
+                {
+                    @if (Model.ViewModel.OrderCancellation.CancellationReason == null)
+                    {
+                        <div class="field">
+                            <div class="control">
+                                <label class="label">@Localizer["cancellationReason"]</label>
+                                <textarea class="textarea" rows="4" readonly>@Model.ViewModel.OrderCancellation.OtherCancellationReason</textarea>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="field">
+                            <div class="control">
+                                <div class="field">
+                                    <label class="label">@Localizer["cancellationReason"]</label>
+                                    <div class="control">
+                                        @{
+                                            bool isArabic = Model.IsCurrentLanguage(Const.Application.ArabicLanguage);
+
+                                            @if (Model.ViewModel.OrderCancellation.CancellationReason is ClientOrderCancellationReason)
+                                            {
+                                                ClientOrderCancellationReason cancellationReason =
+                                                Model.ViewModel.OrderCancellation.CancellationReason as ClientOrderCancellationReason;
+
+                                                <input class="input" type="text" value="@(isArabic ? cancellationReason.ArabicName : cancellationReason.EnglishName)" readonly />
+                                            }
+                                            else
+                                            {
+                                                CaptainOrderCancellationReason cancellationReason =
+                                                Model.ViewModel.OrderCancellation.CancellationReason as CaptainOrderCancellationReason;
+                                                <input class="input" type="text" value="@(isArabic ? cancellationReason.ArabicName : cancellationReason.EnglishName)" readonly />
+                                            }
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["cancellationTime"]</label>
+                            <input class="input" type="text" data-utc-time="@Model.ViewModel.OrderCancellation.CancellationTime.ToLocalTime().ToString("o", CultureInfo.InvariantCulture)" readonly />
+                        </div>
+                    </div>
+                }
+                @if (Model.ViewModel.StoreId != null)
+                {
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["store"]</label>
+                            <input class="input" type="text" value="@Model.ViewModel.PickUpLocation.Name" readonly />
+                        </div>
+                    </div>
+                    @if (Model.ViewModel.Employee != null)
+                    {
+                        <label>@Localizer["employee"]</label>
+                        <div class="field">
+                            <div class="control">
+                                <figure class="image">
+                                    @{
+                                        var employeeImage = string.IsNullOrWhiteSpace(Model.ViewModel.Employee?.ProfilePhoto) ? "/images/user.png" : Model.ViewModel.Employee.ProfilePhoto;
+                                    }
+                                    <img class="show-profile-photo default-cursor" width="96" height="96" src="@employeeImage" />
+                                </figure>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control">
+                                <label class="label">@Localizer["fullName"]</label>
+                                <label>@Model.ViewModel.Employee?.Name</label>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control">
+                                <label class="label">@Localizer["mobileNumber"]</label>
+                                <input class="input has-text-left" type="text" value="@Model.ViewModel.Employee?.MobileNumber" dir="ltr" readonly />
+                            </div>
+                        </div>
+                    }
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["pickUpLocation"]</label>
+                            <input class="input" type="text" value="@Model.ViewModel.PickUpLocation.Address" readonly />
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["store"]</label>
+                            <input class="input" type="text" value="@Localizer["fastShipping"]" readonly />
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["pickUpLocation"]</label>
+                            <input class="input" type="text" value="@Model.ViewModel.PickUpLocation.Address" readonly />
+                        </div>
+                    </div>
+                }
+                @{
+
+                    string contractedWithText, contractedWithColorClass;
+
+                    if (Model.ViewModel.EmployeeId != null)
+                    {
+                        contractedWithText = Localizer["contractedWith"];
+                        contractedWithColorClass = "has-text-success";
+                    }
+                    else
+                    {
+                        contractedWithText = Localizer["notContractedWith"];
+                        contractedWithColorClass = "has-text-danger";
+                    }
+                }
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["storeStatus"]</label>
+                        <input class="input @contractedWithColorClass" type="text" value="@contractedWithText" readonly />
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["dropOffLocation"]</label>
+                        <input class="input" type="text" value="@Model.ViewModel.DropOffLocation.Address" readonly />
+                    </div>
+                </div>
+                <label>@Localizer["client"]</label>
+                <div class="field">
+                    <div class="control">
+                        <figure class="image">
+                            @{
+                                var clientImage = string.IsNullOrWhiteSpace(Model.ViewModel.Client?.ProfilePhoto) ? "/images/user.png" : Model.ViewModel.Client.ProfilePhoto;
+                            }
+                            <img class="show-profile-photo default-cursor" width="96" height="96" src="@clientImage" />
+                        </figure>
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["fullName"]</label>
+                        <label>@Model.ViewModel.Client?.Name</label>
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["mobileNumber"]</label>
+                        <input class="input has-text-left" type="text" value="@Model.ViewModel.Client?.MobileNumber" dir="ltr" readonly />
+                    </div>
+                </div>
+                @if (Model.ViewModel.Captain != null)
+                {
+                    <label>@Localizer["captain"]</label>
+                    <div class="field">
+                        <div class="control">
+                            <figure class="image">
+                                <img class="show-profile-photo default-cursor" width="96" height="96" src="@Model.ViewModel.Captain.ProfilePhoto" />
+                            </figure>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["fullName"]</label>
+                            <label><a asp-page="/Captains/CaptainDetails" asp-route-id="@Model.ViewModel.Captain.Id">@Model.ViewModel.Captain.Name</a></label>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["mobileNumber"]</label>
+                            <input class="input has-text-left" type="text" value="@Model.ViewModel.Captain.MobileNumber" dir="ltr" readonly />
+                        </div>
+                    </div>
+                }
+                @if (Model.ViewModel.CaptainsCompanyId != null)
+                {
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["captainsCompany"]</label>
+                            <input class="input" type="text" value="@Model.ViewModel.CaptainsCompany?.Name" readonly />
+                        </div>
+                    </div>
+                }
+                @if (Model.ViewModel.CaptainCompanyPayment != null)
+                {
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["captainsCompanyDues"]</label>
+                            <input class="input" type="text" value="@Model.ViewModel.CaptainCompanyPayment.Value.ToString(CultureInfo.InvariantCulture)" readonly />
+                        </div>
+                    </div>
+                }
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["serialNumber"]</label>
+                        <input class="input" type="text" value="@Model.ViewModel.SerialNumber" readonly />
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["products"]</label>
+                        <textarea class="textarea" rows="4" readonly>@Model.ViewModel.Products</textarea>
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["noteForCaptain"]</label>
+                        <textarea class="textarea" rows="4" readonly>@Model.ViewModel.Note</textarea>
+                    </div>
+                </div>
+                @if (Model.ViewModel.PaymentMethod != null)
+                {
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["paymentMethod"]</label>
+                            @{
+                                string cardBrand = (Model.ViewModel.PaymentDetails?.PaymentGatewayResponse as HumHum.Backend.Models.UrwayPaymentReponse)?.CardBrand?.ToUpperInvariant();
+                            }
+                            <input class="input" type="text" value="@Localizer[PaymentUtils.GetPaymentMethodText(cardBrand, Model.ViewModel.PaymentMethod.Value)]" readonly />
+                        </div>
+                    </div>
+                }
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["productsPrice"]</label>
+                        <input class="input" type="text" value="@Model.ViewModel.ProductsPrice.ToString(CultureInfo.InvariantCulture)" readonly />
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["vat"]</label>
+                        <input class="input" type="text" value="@Model.ViewModel.VatValue?.ToString(CultureInfo.InvariantCulture)" readonly />
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["deliveryPrice"]</label>
+                        <input class="input" type="text" value="@Model.ViewModel.DeliveryPrice.ToString(CultureInfo.InvariantCulture)" readonly />
+                    </div>
+                </div>
+                @if (Model.ViewModel.Coupon != null)
+                {
+                    string title = Model.ViewModel.Coupon.IsCashback ? "clientUsedCashbackCoupon" : "clientUsedCoupon";
+
+                    <label class="has-text-danger has-text-weight-bold">@Localizer[title]</label>
+                    <div class="control">
+                        <label class="label has-text-danger has-text-weight-bold">@Localizer["coupon"]</label>
+                        <input class="input" type="text" value="@Model.ViewModel.Coupon.SerialNumber" readonly />
+                    </div>
+                    <div class="control">
+                        <label class="label has-text-danger has-text-weight-bold">@Localizer["amount"]</label>
+                        <input class="input" type="text" value="@Model.ViewModel.Coupon.TotalValue.ToString(CultureInfo.InvariantCulture)" readonly />
+                    </div>
+                }
+                @if (Model.ViewModel.Offer != null)
+                {
+                    bool isArabic = Model.IsCurrentLanguage(Const.Application.ArabicLanguage);
+
+                    string offerTitle = $"{(Localizer["offerWasApplied"])} ({(isArabic ? Model.ViewModel.Offer.ArabicTitle : Model.ViewModel.Offer.EnglishTitle)})";
+
+                    <label class="has-text-danger has-text-weight-bold">@offerTitle</label>
+                    <div class="control">
+                        <label class="label has-text-danger has-text-weight-bold">@Localizer["amount"]</label>
+                        <input class="input" type="text" value="@Model.ViewModel.Offer.TotalValue.ToString(CultureInfo.InvariantCulture)" readonly />
+                    </div>
+                }
+                @if (Model.ViewModel.Wallet != null)
+                {
+                    <label class="has-text-danger has-text-weight-bold">@Localizer["clientUsedWalletCredit"]</label>
+                    <div class="control">
+                        <label class="label has-text-danger has-text-weight-bold">@Localizer["amount"]</label>
+                        <input class="input" type="text" value="@Model.ViewModel.Wallet.Value.ToString(CultureInfo.InvariantCulture)" readonly />
+                    </div>
+                }
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["netAmount"]</label>
+                        <input class="input" type="text" value="@Model.ViewModel.NetAmount.ToString(CultureInfo.InvariantCulture)" readonly />
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        @{
+                            var clientPaymentsStatus = ""; var clientPaymentsStatusColorClass = "";
+
+                            switch (Model.ViewModel.ClientOrderPaymentStatus)
+                            {
+                                case ClientOrderPaymentStatus.DidNotPay:
+                                    clientPaymentsStatus = Localizer["didNotPay"].Value;
+                                    clientPaymentsStatusColorClass = "has-text-warning";
+                                    break;
+                                case ClientOrderPaymentStatus.CashPayment:
+                                    clientPaymentsStatus = Localizer["cashPayment"].Value;
+                                    clientPaymentsStatusColorClass = "has-text-success";
+                                    break;
+                                case ClientOrderPaymentStatus.ElectronicPayment:
+                                    clientPaymentsStatus = Localizer["electronicPayment"].Value;
+                                    clientPaymentsStatusColorClass = "has-text-success";
+                                    break;
+                                case ClientOrderPaymentStatus.StartedRefunding:
+                                    clientPaymentsStatus = Localizer["startedRefunding"].Value;
+                                    clientPaymentsStatusColorClass = "has-text-info";
+                                    break;
+                                case ClientOrderPaymentStatus.RefundedSuccessfully:
+                                    clientPaymentsStatus = Localizer["refundedSuccessfully"].Value;
+                                    clientPaymentsStatusColorClass = "has-text-success";
+                                    break;
+                                case ClientOrderPaymentStatus.RefundFailed:
+                                    clientPaymentsStatus = Localizer["refundFailed"].Value;
+                                    clientPaymentsStatusColorClass = "has-text-danger";
+                                    break;
+                            }
+                        }
+                        <label class="label">@Localizer["clientPayments"]</label>
+                        <input class="input @clientPaymentsStatusColorClass" type="text" value="@clientPaymentsStatus" readonly />
+                    </div>
+                </div>
+                <label class="label">@Localizer["captainDues"]</label>
+                <div class="field is-grouped">
+                    <div class="control">
+                        <input class="input has-text-weight-bold " type="text" value="@Model.ViewModel.CaptainPayment.ToString(CultureInfo.InvariantCulture)" readonly />
+                    </div>
+                    <div class="control">
+                        @{
+                            var captainDuesStatus = ""; var captainDuesStatusColorClass = "";
+
+                            switch (Model.ViewModel.CaptainDuesStatus)
+                            {
+                                case CaptainOrderDuesStatus.NoDues:
+                                    captainDuesStatus = Localizer["captainHasNoDues"].Value;
+                                    captainDuesStatusColorClass = "has-text-success";
+                                    break;
+                                case CaptainOrderDuesStatus.HasDues:
+                                    captainDuesStatus = Localizer["captainHasDues"].Value;
+                                    captainDuesStatusColorClass = "has-text-warning";
+                                    break;
+                                case CaptainOrderDuesStatus.Sending:
+                                    captainDuesStatus = Localizer["sendingDues"].Value;
+                                    captainDuesStatusColorClass = "has-text-info";
+                                    break;
+                                case CaptainOrderDuesStatus.SentSuccessfully:
+                                    captainDuesStatus = Localizer["duesSentSuccessfully"].Value;
+                                    captainDuesStatusColorClass = "has-text-success";
+                                    break;
+                                case CaptainOrderDuesStatus.Cancelling:
+                                    captainDuesStatus = Localizer["cancelling"].Value;
+                                    captainDuesStatusColorClass = "has-text-warning";
+                                    break;
+                                case CaptainOrderDuesStatus.Cancelled:
+                                    captainDuesStatus = Localizer["duesSendingCancelled"].Value;
+                                    captainDuesStatusColorClass = "has-text-danger";
+                                    break;
+                                case CaptainOrderDuesStatus.ErrorOccurred:
+                                    captainDuesStatus = Localizer["duesSendingFailed"].Value;
+                                    captainDuesStatusColorClass = "has-text-danger";
+                                    break;
+                            }
+                        }
+
+                        <input class="input @captainDuesStatusColorClass" type="text" value="@captainDuesStatus" readonly />
+                    </div>
+                </div>
+                @if (Model.ViewModel.OrderCaptainPayment != null)
+                {
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["amountSentToCaptain"]</label>
+                            <input class="input" type="text" value="@Model.ViewModel.OrderCaptainPayment.Amount.ToString(CultureInfo.InvariantCulture)" readonly />
+                        </div>
+                    </div>
+                }
+                @if (Model.ViewModel.OrderCaptainDue != null)
+                {
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer[Model.ViewModel.CaptainDuesStatus == CaptainOrderDuesStatus.SentSuccessfully ? "amountDeductedFromCaptainForStcPay" : "amountDeductedFromCaptain"]</label>
+                            <input class="input" type="text" value="@Model.ViewModel.OrderCaptainDue.Amount.ToString(CultureInfo.InvariantCulture)" readonly />
+                        </div>
+                    </div>
+                }
+                @if (Model.ViewModel.OrderCaptainPayment != null)
+                {
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["captainPaymentId"]</label>
+                            <input class="input" type="text" value="@Model.ViewModel.OrderCaptainPayment?.Id" readonly />
+                        </div>
+                    </div>
+                }
+                @if (Model.ViewModel.OrderCaptainPayment?.PaymentDetails?.PaymentGatewayResponse is STCPayoutDetails)
+                {
+                    STCPayoutDetails payoutDetails = Model.ViewModel.OrderCaptainPayment.PaymentDetails.PaymentGatewayResponse as STCPayoutDetails;
+
+                    string stcPayCaptainPaymentId = payoutDetails?.PaymentInquiryResponse?.PaymentOrderInquiryResponseMessage?.Payments?.FirstOrDefault()?.PaymentReference;
+
+                    if (!string.IsNullOrWhiteSpace(stcPayCaptainPaymentId))
+                    {
+                        <div class="field">
+                            <div class="control">
+                                <label class="label">@Localizer["stcPayCaptainPaymentId"]</label>
+                                <input class="input" type="text" value="@stcPayCaptainPaymentId" readonly />
+                            </div>
+                        </div>
+                    }
+                }
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["captainWalletBeforeFinishingOrder"]</label>
+                        <input class="input" type="text" value="@Model.ViewModel.CaptainWallet" readonly />
+                    </div>
+                </div>
+                <div class="field">
+                    @{
+                        double distanceInKms = Model.ViewModel.Distance / 1000.0;
+                        string distanceDescription = string.Format(CultureInfo.InvariantCulture, "{0:f2} {1}", distanceInKms, Localizer["kilometers"]);
+                    }
+                    <div class="control">
+                        <label class="label">@Localizer["deliveryDistance"]</label>
+                        <input class="input" type="text" value="@distanceDescription" readonly />
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["orderTime"]</label>
+                        <input class="input" type="text" data-utc-time="@Model.ViewModel.StartTime.ToLocalTime().ToString("o", CultureInfo.InvariantCulture)" readonly />
+                    </div>
+                </div>
+                @if (Model.ViewModel.ConfirmationTime != null)
+                {
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["confirmationTime"]</label>
+                            <input class="input" type="text" data-utc-time="@Model.ViewModel.ConfirmationTime?.ToLocalTime().ToString("o", CultureInfo.InvariantCulture)" readonly />
+                        </div>
+                    </div>
+                }
+                @if (Model.ViewModel.AcceptanceTime != null)
+                {
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["acceptanceTime"]</label>
+                            <input class="input" type="text" data-utc-time="@Model.ViewModel.AcceptanceTime?.ToLocalTime().ToString("o", CultureInfo.InvariantCulture)" readonly />
+                        </div>
+                    </div>
+                }
+                @if (Model.ViewModel.PickUpTime != null)
+                {
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["pickUpTime"]</label>
+                            <input class="input" type="text" data-utc-time="@Model.ViewModel.PickUpTime?.ToLocalTime().ToString("o", CultureInfo.InvariantCulture)" readonly />
+                        </div>
+                    </div>
+                }
+                @if (Model.ViewModel.DropOffTime != null)
+                {
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["dropOffTime"]</label>
+                            <input class="input" type="text" data-utc-time="@Model.ViewModel.DropOffTime?.ToLocalTime().ToString("o", CultureInfo.InvariantCulture)" readonly />
+                        </div>
+                    </div>
+                }
+                @if (Model.ViewModel.CaptainRating != null)
+                {
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["clientRatingForCaptain"]</label>
+                            <div class="rateit" data-rateit-value="@(Model.ViewModel.CaptainRating.Rating.ToString(CultureInfo.InvariantCulture))" data-rateit-readonly="true">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["comment"]</label>
+                            <textarea class="textarea" rows="4" readonly>@Model.ViewModel.CaptainRating.Comment</textarea>
+                        </div>
+                    </div>
+                }
+                @if (Model.ViewModel.ClientRating != null)
+                {
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["captainRatingForClient"]</label>
+                            <div class="rateit" data-rateit-value="@(Model.ViewModel.ClientRating.Rating.ToString(CultureInfo.InvariantCulture))" data-rateit-readonly="true">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["comment"]</label>
+                            <textarea class="textarea" rows="4" readonly>@Model.ViewModel.ClientRating.Comment</textarea>
+                        </div>
+                    </div>
+                }
+                <div class="field">
+                    <label class="label">@Localizer["map"]</label>
+                    <div id="order-location-container" style="height: 400px;">
+                    </div>
+                </div>
+                @{
+                    var pickUpLatitude = Model.ViewModel.PickUpLocation.Location.Coordinates.Latitude;
+                    var pickUpLongitude = Model.ViewModel.PickUpLocation.Location.Coordinates.Longitude;
+
+                    var dropOffLatitude = Model.ViewModel.DropOffLocation.Location.Coordinates.Latitude;
+                    var dropOffLongitude = Model.ViewModel.DropOffLocation.Location.Coordinates.Longitude;
+                }
+                <script>
+                    var pickUpLocation = { lat: @Html.Raw(pickUpLatitude.ToString(CultureInfo.InvariantCulture)), lng: @Html.Raw(pickUpLongitude.ToString(CultureInfo.InvariantCulture))};
+                    var dropOffLocation = { lat: @Html.Raw(dropOffLatitude.ToString(CultureInfo.InvariantCulture)), lng: @Html.Raw(dropOffLongitude.ToString(CultureInfo.InvariantCulture))};
+
+                    var captainLocationLatitude = @Html.Raw(Model.ViewModel.CaptainLocation != null ? Model.ViewModel.CaptainLocation.Coordinates.Latitude.ToString(CultureInfo.InvariantCulture) : "null");
+                    var captainLocationLongitude = @Html.Raw(Model.ViewModel.CaptainLocation != null ? Model.ViewModel.CaptainLocation.Coordinates.Longitude.ToString(CultureInfo.InvariantCulture) : "null");
+                </script>
+            </form>
+        </div>
+    </div>
+    @if (Model.ViewModel.Cart?.Count > 0)
+    {
+        <div class="card">
+            <header class="card-header">
+                <p class="card-header-title">
+                    <span class="icon"><i class="mdi mdi-message-text"></i></span>
+                    @Localizer["cartProducts"]
+                </p>
+            </header>
+            <div class="card-content">
+                @{
+                    bool isArabic = Model.IsCurrentLanguage(Const.Application.ArabicLanguage);
+
+                    foreach (var product in Model.ViewModel.Cart)
+                    {
+                        <article class="media">
+                            <figure class="media-left">
+                                <p class="image is-64x64">
+                                    <img src="@product.Image">
+                                </p>
+                            </figure>
+                            <div class="media-content">
+                                <p>
+                                    @{
+
+                                        string productSummary = string.Format("{0} x {1} - {2} {3}", product.Count, isArabic ? product.ArabicName : product.EnglishName,
+                                        product.TotalPrice, Localizer["currencySymbol"]);
+                                    }
+
+                                    <strong>@productSummary</strong>
+                                    <br />
+
+                                    @foreach (var addon in product?.Addons)
+                                    {
+                                        if (!addon.IsSelected)
+                                        {
+                                            continue;
+                                        }
+
+                                        string addonSummary;
+
+                                        if (addon.IsPaid)
+                                        {
+                                            addonSummary = string.Format("{0} x {1} - {2} {3}", addon.Count, isArabic ? addon.ArabicName : addon.EnglishName,
+                                            addon.TotalAmount, Localizer["currencySymbol"]);
+                                        }
+                                        else
+                                        {
+                                            addonSummary = string.Format("{0} x {1}", addon.Count, isArabic ? addon.ArabicName : addon.EnglishName);
+                                        }
+
+                                        if (addon.AddonType == ProductAddonType.SingleMultipleChoice && addon.Choices != null)
+                                        {
+                                            var selectedChoice = addon.Choices.FirstOrDefault(c => c.IsSelected);
+                                            addonSummary = $"{addonSummary} ({(isArabic ? selectedChoice.ArabicName : selectedChoice.EnglishName)})";
+                                        }
+
+                                        if (addon.AddonType == ProductAddonType.MultipleChoices && addon.Choices != null)
+                                        {
+                                            var selectedChoices = addon.Choices.Where(c => c.IsSelected).Select(c => isArabic ? c.ArabicName : c.EnglishName);
+                                            var selectedChoicesText = string.Join(" - ", selectedChoices);
+
+                                            addonSummary = $"{addonSummary} ({selectedChoicesText})";
+                                        }
+
+                                        @addonSummary
+                                        <br />
+                                    }
+                                    @if (!string.IsNullOrWhiteSpace(product.Note))
+                                    {
+                                        <strong>@product.Note</strong>
+                                        <br />
+                                    }
+                                </p>
+                            </div>
+                        </article>
+                    }
+                }
+            </div>
+            <footer class="card-footer">
+                <label>
+                    @($"{Localizer["productsPrice"]}: {Model.ViewModel.ProductsPrice.ToString(CultureInfo.InvariantCulture)}")
+                </label>
+            </footer>
+        </div>
+    }
+    @if (Model.ViewModel.CandidateCaptains?.Count > 0)
+    {
+        <div class="card">
+            <header class="card-header">
+                <p class="card-header-title">
+                    <span class="icon"><i class="mdi mdi-message-text"></i></span>
+                    @Localizer["candidatesCaptains"]
+                </p>
+            </header>
+            <div class="card-content">
+                @{
+                    bool isArabic = Model.IsCurrentLanguage(Const.Application.ArabicLanguage);
+
+                    foreach (var captain in Model.ViewModel.CandidateCaptains)
+                    {
+                        <article class="media">
+                            <figure class="media-left">
+                                <p class="image is-64x64">
+                                    @{
+                                        var captainProfilePhoto = string.IsNullOrWhiteSpace(captain.ProfilePhoto) ? "/images/user.png" : captain.ProfilePhoto;
+                                    }
+                                    <img src="@captainProfilePhoto">
+                                </p>
+                            </figure>
+                            <div class="media-content">
+                                <div class="content">
+                                    <p>
+                                        <strong>@captain.Name</strong>
+                                        <br />
+                                        <strong dir="ltr">@captain.MobileNumber</strong>
+                                    </p>
+                                </div>
+                                @{
+                                    var captainDispatchInfo = Model.ViewModel.OrderDispatch?.Captains.FirstOrDefault(c => c.Id == captain.Id);
+
+                                    if (captainDispatchInfo != null && captainDispatchInfo.SentTime != null)
+                                    {
+                                        <nav class="level">
+                                            <div class="level-left">
+                                                <label class="level-item">@(string.Format(Localizer["captainDispatchInfo"], captainDispatchInfo.CurrentDispatchCount ?? 1))</label>
+                                                <label class="level-item" data-utc-time="@captainDispatchInfo.SentTime.Value.ToLocalTime().ToString("o", CultureInfo.InvariantCulture)"></label>
+                                            </div>
+                                            @if (captainDispatchInfo.Location != null)
+                                            {
+                                                <div class="level-right">
+                                                    <div class="level-item">
+                                                        <button class="button is-info show-order-sending-details-button"
+                                                                data-name="@captain.Name" data-mobile-number="@captain.MobileNumber"
+                                                                data-profile-photo="@captain.ProfilePhoto" data-current-dispatch-count="@captainDispatchInfo.CurrentDispatchCount"
+                                                                data-sent-time="@captainDispatchInfo.SentTime?.ToString("o", CultureInfo.InvariantCulture)"
+                                                                data-latitude="@captainDispatchInfo.Location.Coordinates.Latitude.ToString(CultureInfo.InvariantCulture)"
+                                                                data-longitude="@captainDispatchInfo.Location.Coordinates.Longitude.ToString(CultureInfo.InvariantCulture)"
+                                                                data-last-location-update="@captainDispatchInfo.LastLocationUpdate?.ToString("o", CultureInfo.InvariantCulture)">
+                                                            @Localizer["details"]
+                                                        </button>
+                                                    </div>
+                                                    @*                                                    <div class="level-item">
+                                                            <a class="button is-link" asp-page="/Captains/CaptainDetails" asp-route-id="@captain.Id" target="_blank">
+                                                                @Localizer["captain"]
+                                                            </a>
+                                                        </div>*@
+                                                </div>
+                                            }
+                                        </nav>
+                                    }
+                                }
+                            </div>
+                        </article>
+                    }
+                }
+            </div>
+        </div>
+    }
+    @if (Model.ViewModel.OrderChats?.Count > 0)
+    {
+        @foreach (var chat in Model.ViewModel.OrderChats)
+        {
+            <div class="card">
+                <header class="card-header">
+                    <p class="card-header-title">
+                        <span class="icon"><i class="mdi mdi-message-text"></i></span>
+                        @Localizer["chat"]
+                    </p>
+                </header>
+                <div class="card-content">
+                    @foreach (var message in chat.Messages)
+                    {
+                        string chatBubbleClass;
+                        string textColorClass;
+                        string messageTimeClass;
+
+                        if (message.AccountType == HumHum.Backend.DataModels.AccountType.Captain)
+                        {
+                            chatBubbleClass = "captain-chat-bubble";
+                            textColorClass = "has-text-white";
+                            messageTimeClass = "captain-chat-bubble-message-time";
+                        }
+                        else
+                        {
+                            chatBubbleClass = "client-chat-bubble";
+                            textColorClass = "has-text-black";
+                            messageTimeClass = "client-chat-bubble-message-time";
+                        }
+
+                        switch (message.MessageType)
+                        {
+                            case HumHum.Backend.DataModels.MessageType.Text:
+                                <div class="my-5 p-2 @chatBubbleClass">
+                                    <p class="@textColorClass has-text-weight-bold">@message.Message</p>
+                                    <small class="@messageTimeClass @textColorClass" data-utc-time="@message.SendTime.ToString("o")"></small>
+                                </div>
+                                break;
+                            case HumHum.Backend.DataModels.MessageType.Image:
+                                <div class="my-5 p-2 @chatBubbleClass image-chat-bubble">
+                                    <a href="@message.Message" target="_blank">
+                                        <img src="@message.Message" />
+                                    </a>
+                                    <small class="@messageTimeClass @textColorClass" data-utc-time="@message.SendTime.ToString("o")"></small>
+                                </div>
+                                break;
+                            case HumHum.Backend.DataModels.MessageType.Location:
+                                string locationUrl = $"https://maps.googleapis.com/maps/api/staticmap?size=256x256&markers=color:red|{message.Message}&zoom=12&key={Model.GeoConfiguration.GoogleMapsApiKey}";
+
+                                <div class="my-5 p-2 @chatBubbleClass">
+                                    <div>
+                                        <a href="@locationUrl" target="_blank">
+                                            <img src="@locationUrl" width="256" height="256" />
+                                        </a>
+                                    </div>
+                                    <small class="@messageTimeClass @textColorClass" data-utc-time="@message.SendTime.ToString("o")"></small>
+                                </div>
+                                break;
+                        }
+                    }
+                </div>
+            </div>
+        }
+    }
+</section>
+<!-- Cancel Order Dialog Start -->
+<div id="cancel-order-dialog" class="modal">
+    <div class="modal-background jb-modal-close"></div>
+    <div class="modal-card">
+        <header class="modal-card-head">
+            <p class="modal-card-title">@Localizer["cancelOrder"]</p>
+            <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+        </header>
+        <form id="cancel-order-form" method="post" asp-page-handler="CancelOrder" data-ajax="true" data-ajax-method="post" data-ajax-begin="onBegin" data-ajax-success="onCancelOrderSuccess" data-ajax-failure="onFailure" data-ajax-complete="onComplete">
+            <section class="modal-card-body">
+                <div class="content has-text-danger validation-summary-errors"></div>
+                <input asp-for="@Model.CancelOrderViewModel.OrderId" value="@Model.Id" type="hidden" />
+                <div class="field">
+                    <div class="control">
+                        @{
+                            var acconutType = new[] {
+                        new { Value = HumHum.Backend.DataModels.AccountType.Client, Text = Localizer["client"] },
+                        new { Value = HumHum.Backend.DataModels.AccountType.Captain, Text = Localizer["captain"] },
+                                        };
+
+                            <div class="field">
+                                <label class="label">@Localizer["cancellationRequest"]</label>
+                                <div class="control">
+                                    <div class="select">
+                                        <select asp-for="CancelOrderViewModel.AccountType" asp-items="@(new SelectList(acconutType, "Value", "Text"))">
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        @{
+                            <div class="field">
+                                <label class="label">@Localizer["cancellationReason"]</label>
+                                <div class="control">
+                                    <div class="select">
+                                        <select asp-for="CancelOrderViewModel.CancellationReasonId">
+                                            <option value=" "></option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+                <div class="field is-hidden">
+                    <div class="control">
+                        <label class="label">@Localizer["otherCancellationReason"]</label>
+                        <textarea class="textarea" asp-for="CancelOrderViewModel.OtherCancellationReason" rows="4"></textarea>
+                    </div>
+                </div>
+            </section>
+            <footer class="modal-card-foot">
+                <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                <button class="button is-danger jb-modal-save confirm-cancel-order-button" type="submit">@Localizer["confirm"]</button>
+            </footer>
+        </form>
+    </div>
+    <button class="modal-close is-large jb-modal-close" aria-label="close"></button>
+</div>
+<!-- Cancel Order Dialog End -->
+<!-- Captain Dispatch Info Dialog Start -->
+<div id="show-order-sending-details-dialog" class="modal">
+    <div class="modal-background jb-modal-close"></div>
+    <div class="modal-card">
+        <header class="modal-card-head">
+            <p class="modal-card-title">@Localizer["orderSendingDetails"]</p>
+            <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+        </header>
+        <form id="cancel-order-form" method="dialog">
+            <section class="modal-card-body">
+                <div class="field">
+                    <div class="control">
+                        <figure class="image">
+                            <img class="show-captain-profile-photo default-cursor" width="96" height="96" src="/images/black-logo.png" />
+                        </figure>
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["fullName"]</label>
+                        <input class="input" type="text" asp-for="CaptainDispatchInfoViewModel.Name" disabled />
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["mobileNumber"]</label>
+                        <input class="input has-text-left" type="text" asp-for="CaptainDispatchInfoViewModel.MobileNumber" dir="ltr" disabled />
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["orderSendTime"]</label>
+                        <input class="input has-text-left" type="text" asp-for="CaptainDispatchInfoViewModel.SentTime" disabled />
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["orderSendAttemptNumber"]</label>
+                        <input class="input has-text-left" type="text" asp-for="CaptainDispatchInfoViewModel.CurrentDispatchCount" disabled />
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["lastLocationUpdateAtSend"]</label>
+                        <input class="input has-text-left" type="text" asp-for="CaptainDispatchInfoViewModel.LastLocationUpdate" disabled />
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="label">@Localizer["locationWhenOrderWasSent"]</label>
+                    <div id="captain-location-container" style="height: 400px;">
+                    </div>
+                </div>
+            </section>
+            <footer class="modal-card-foot">
+                <button class="button is-primary jb-modal-close cancel-dialog-button" type="button">@Localizer["ok"]</button>
+            </footer>
+        </form>
+    </div>
+    <button class="modal-close is-large jb-modal-close" aria-label="close"></button>
+</div>
+<!-- Captain Dispatch Info Dialog End-->
+@section FooterScripts {
+    <script>
+        var orderTransferredSuccessfullyMessage = '@Html.Raw(Localizer["orderTransferredSuccessfully"])';
+        var orderPickUpData = JSON.parse('@Html.Raw(await JsonConvertUtils.SerializeAsync(Model.ViewModel.PickUpLocation))');
+        var orderDropOffData = JSON.parse('@Html.Raw(await JsonConvertUtils.SerializeAsync(Model.ViewModel.DropOffLocation))');
+
+        var captainsCancellationReasons = JSON.parse(`@Html.Raw(await JsonConvertUtils.SerializeAsync(Model.CaptainsReasons))`);
+        var clientsCancellationReasons = JSON.parse(`@Html.Raw(await JsonConvertUtils.SerializeAsync(Model.ClientsReasons))`);
+        var otherLabel = '@Html.Raw(Localizer["other"])';
+    </script>
+
+    <app-script area="managers/orders" name="order-details"></app-script>
+}

@@ -1,0 +1,45 @@
+﻿@page
+@model HumHum.Backend.Areas.Website.Pages.MessageModel
+@section Styles {
+    <stylesheet area="website" name="message" />
+}
+@{
+    ViewBag.Title = Localizer["appName"];
+}
+<div class="hero-body">
+    <div class="container">
+        <div class="columns is-centered">
+            <div class="column is-5">
+                <div class="card grey-background">
+                    <div class="card-header has-background-link">
+                        <p class="card-header-title has-text-centered">@Localizer["appName"]</p>
+                    </div>
+                    <div class="card-content">
+                        <form method="post">
+                            <div class="content">
+                                @{
+                                    var messageClass = Model.Result ? "content has-text-success" : "content has-text-danger";
+                                }
+                                <div class="@messageClass">@Localizer[Model.Message]</div>
+                            </div>
+                            @{
+                                var targetPage = string.IsNullOrWhiteSpace(Model.TargetPage) ? Model.TargetPage : "Index";
+
+                                <div class="buttons is-right">
+                                    @if (!string.IsNullOrWhiteSpace(Model.TargetArea))
+                                    {
+                                        <a class="button is-primary is-rounded" asp-area="@Model.TargetArea" asp-page="@Model.TargetPage">@Localizer["ok"]</a>
+                                    }
+                                    else
+                                    {
+                                        <a class="button is-primary is-rounded" asp-page="@targetPage">@Localizer["ok"]</a>
+                                    }
+                                </div>
+                            }
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

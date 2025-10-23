@@ -1,0 +1,168 @@
+﻿@page
+@model HumHum.Backend.Areas.Managers.Pages.Captains.TransactionsModel
+@section Styles {
+    <stylesheet area="managers/captains" name="transactions" />
+}
+@section Scripts {
+    <script src="/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script src="/lib/jquery-unobtrusive-ajax/jquery.unobtrusive-ajax.min.js"></script>
+    <script src="/lib/moment-js/moment.min.js"></script>
+    <script src="/lib/select2/js/select2.full.min.js"></script>
+    <script src="@Html.Raw(Model.IsRightToLeft() ? "/lib/select2/js/i18n/ar.js" : "/lib/select2/js/i18n/en.js")"></script>
+
+    <app-script area="managers/captains" name="transactions"></app-script>
+}
+@{
+    ViewData["Title"] = Localizer["transactions"];
+    var managerPanelViwModel = new ManagerPanelViewModel() { Manager = Model.Manager };
+}
+<partial name="../Shared/_ManagerPanel.cshtml" model="managerPanelViwModel" />
+<section class="section is-title-bar">
+    <div class="level">
+        <div class="level-left">
+            <div class="level-item">
+                <ul>
+                    <li><a asp-page="/Captains/Index">@Localizer["captains"]</a></li>
+                    <li><a asp-page="/Captains/Transactions" asp-route-id="@Model.Id">@Localizer["transactions"]</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="hero is-hero-bar">
+    <div class="hero-body">
+        <div class="level">
+            <div class="level-left">
+                <div class="level-item">
+                    <h1 class="title">
+                        @Localizer["dashboard"]
+                    </h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="section is-main-section">
+    <div class="card has-table has-mobile-sort-spaced">
+        <form method="get">
+            <input type="hidden" name="id" value="@Model.Captain.Id" />
+            <div class="level table-header">
+                <div class="level-left">
+                    <div class="level-item">
+                        <span class="icon"><i class="mdi mdi-account-multiple"></i></span>
+                        @Html.Raw(string.Format(CultureInfo.InvariantCulture, Localizer["userWithWalletCredit"], Model.Captain.Name, Model.Captain.Wallet))
+                    </div>
+                    <div class="level-item">
+                        <div class="select">
+                            <select id="page-size-select" name="pageSize" asp-items="@(new SelectList(new int[] { 10, 25, 50, 100 }, Model.PageSize))">
+                            </select>
+                        </div>
+                    </div>
+                    <div class="level-item">
+                        <label>@Localizer["from"]</label>
+                        <input class="input" type="datetime-local" asp-for="@Model.From" />
+                    </div>
+                    <div class="level-item">
+                        <label>@Localizer["to"]</label>
+                        <input class="input" type="datetime-local" asp-for="@Model.To" />
+                    </div>
+                </div>
+                <div class="level-right">
+                    <div class="level-item">
+                        <button id="search-button" type="submit" class="button is-link">
+                            <span aria-hidden="true"></span> @Localizer["search"]
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div class="card-content">
+            <div class="table-container">
+                <table class="table is-fullwidth is-striped is-hoverable is-sortable is-bordered">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>@Localizer["serialNumber"]</th>
+                            <th>@Localizer["amount"]</th>
+                            <th>@Localizer["description"]</th>
+                            <th>@Localizer["time"]</th>
+                            <th>@Localizer["note"]</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (int i = 0; i < Model.ViewModel.Items.Count; i++)
+                        {
+                            var transaction = Model.ViewModel.Items[i];
+
+                            bool isPayment = transaction.TransactionType == HumHum.Backend.ViewModels.Shared.Transactions.TransactionType.Payment;
+
+                            string typeDescription = Localizer[isPayment ? CaptainPayment.GetPaymentTypeDescription((int)transaction.OriginalTransactionType, transaction.OriginalOtherTransactionType)
+                                : CaptainDue.GetDueTypeDescription((int)transaction.OriginalTransactionType, transaction.OriginalOtherTransactionType)];
+
+                            string transactionAmount = string.Format(CultureInfo.InvariantCulture, "{0}{1:f2}", isPayment ? "+" : "-", transaction.Amount);
+                            string amountTextColor = isPayment ? "has-text-success" : "has-text-danger";
+
+                            <tr>
+                                <td>@(Model.ViewModel.PagedItems.FirstItemOnPage + i)</td>
+                                <td>@transaction.SerialNumber</td>
+                                <td class="@amountTextColor">@transactionAmount</td>
+                                <td>@typeDescription</td>
+                                <td data-utc-time="@transaction.TimeAdded.ToString("o", CultureInfo.InvariantCulture)"></td>
+                                <td>@transaction.Note</td>
+                                @if (transaction.OrderId != null)
+                                {
+                                    <td>
+                                        <div class="level">
+                                            <div class="level-right">
+                                                <div class="level-item">
+                                                    <a class="button is-info" asp-page="/Orders/OrderDetails" asp-route-id="@transaction.OrderId">
+                                                        @Localizer["orderDetails"]
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="level py-3 px-3">
+                <div class="level-left">
+                    <p>@Html.Raw(string.Format(CultureInfo.InvariantCulture, "{0}: {1}", Localizer["paymentsSum"], Model.Summary.PaymentsSum))</p>
+                </div>
+                <div class="level-item">
+                    <p>@Html.Raw(string.Format(CultureInfo.InvariantCulture, "{0}: {1}", Localizer["duesSum"], Model.Summary.DuesSum))</p>
+                </div>
+                <div class="level-right">
+                    <p>@Html.Raw(string.Format(CultureInfo.InvariantCulture, "{0}: {1}", Localizer["netAmount"], Model.Summary.NetProfit))</p>
+                </div>
+            </div>
+            <div class="container pagination-container">
+                <nav aria-label="pagination">
+                    @{
+                        string pageUrl = Url.PageLink(pageName: "/Captains/Transactions", values: new
+                        {
+                            area = "Managers"
+                        });
+
+                        @Html.PagedListPager((IPagedList)Model.ViewModel.PagedItems, (int page) =>
+                    {
+                    string finalUrl = QueryHelpers.AddQueryString(pageUrl, new Dictionary<string, string> {
+                    { "page" , page.ToString(CultureInfo.InvariantCulture)},
+                    { "pageSize" , Model.PageSize.ToString(CultureInfo.InvariantCulture)},
+                    { "id" , Model.Captain.Id.ToString() },
+                    { "from" , Model.From?.ToString("s", CultureInfo.InvariantCulture) ?? "" },
+                    { "to" , Model.To?.ToString("s", CultureInfo.InvariantCulture) ?? "" }
+                    });
+
+                    return finalUrl;
+                    }, PaginationRenderOptions)
+                    }
+                </nav>
+            </div>
+        </div>
+    </div>
+</section>

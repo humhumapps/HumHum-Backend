@@ -1,0 +1,498 @@
+﻿@page
+@model HumHum.Backend.Areas.Admins.Pages.Companies.IndexModel
+@section Styles {
+    <stylesheet area="admins/companies" name="index" />
+}
+@section Scripts {
+    <script src="/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script src="/lib/jquery-unobtrusive-ajax/jquery.unobtrusive-ajax.min.js"></script>
+
+    <app-script area="admins/companies" name="index"></app-script>
+}
+@{
+    ViewData["Title"] = Localizer["companies"];
+    var adminPanelViwModel = new AdminPanelViewModel() { Admin = Model.Admin };
+}
+<partial name="../Shared/_AdminPanel.cshtml" model="adminPanelViwModel" />
+<section class="section is-title-bar">
+    <div class="level">
+        <div class="level-left">
+            <div class="level-item">
+                <ul>
+                    <li><a asp-page="/Index">@Localizer["dashboard"]</a></li>
+                    <li><a asp-page="/Companies">@Localizer["companies"]</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="hero is-hero-bar">
+    <div class="hero-body">
+        <div class="level">
+            <div class="level-left">
+                <div class="level-item">
+                    <h1 class="title">
+                        @Localizer["dashboard"]
+                    </h1>
+                </div>
+            </div>
+            @{
+                bool canAdd = Model.Admin.CanAdd(Admin.CompaniesPermission);
+            }
+            @if (canAdd)
+            {
+                <div class="level-right">
+                    <div class="level-item">
+                        <div class="buttons is-right">
+                            <a id="new-button" class="button is-medium is-primary">
+                                <span class="icon">
+                                    <i class="mdi mdi-plus"></i>
+                                </span>
+                                <span>@Localizer["new"]</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+<section class="section is-main-section">
+    <div class="card has-table has-mobile-sort-spaced">
+        <form method="get">
+            <div class="level table-header">
+                <div class="level-left">
+                    <div class="level-item">
+                        <div class="select">
+                            <select id="page-size-select" name="pageSize" asp-items="@(new SelectList(new int[] { 10, 25, 50, 100 }, Model.PageSize))">
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="level-right">
+                    <div class="level-item">
+                        <input id="search-field" name="search" class="input" value="@Model.Search" />
+                    </div>
+                    <div class="level-item">
+                        <button id="search-button" type="submit" class="button is-link">
+                            <span aria-hidden="true"></span> @Localizer["search"]
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div class="card-content">
+            <div class="table-container">
+                <table class="table is-fullwidth is-striped is-hoverable is-sortable is-bordered">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>@Localizer["name"]</th>
+                            <th>@Localizer["companyType"]</th>
+                            <th>@Localizer["managerName"]</th>
+                            <th>@Localizer["mobileNumber"]</th>
+                            <th>@Localizer["email"]</th>
+                            <th>@Localizer["companyIban"]</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            bool isArabic = Model.IsCurrentLanguage(Const.Application.ArabicLanguage);
+
+                            bool transactionsAccess = Model.Admin.IsAuthorized(Admin.CompaniesTransactionsPermission);
+                            bool canEdit = Model.Admin.CanWrite(Admin.CompaniesPermission);
+                            bool canDelete = Model.Admin.CanDelete(Admin.CompaniesPermission);
+
+                            for (int i = 0; i < Model.Companies.Items.Count; i++)
+                            {
+                                var company = Model.Companies.Items[i];
+
+                                <tr>
+                                    <td>@(Model.Companies.PagedItems.FirstItemOnPage + i)</td>
+                                    <td>@company.Name</td>
+                                    <td>@(Localizer[company.AccountType == CompanyAccountType.CaptainsCompany ? "captainsCompany" : "storesCompany"])</td>
+                                    <td>@company.ManagerName</td>
+                                    <td dir="ltr">@company.ManagerMobileNumber</td>
+                                    <td>@company.ManagerEmail</td>
+                                    <td>@company.CompanyIban</td>
+                                    <td>
+                                        <div class="buttons is-right">
+                                            <a class="button is-info show-company-button" data-id="@company.Id">
+                                                @Localizer["show"]
+                                            </a>
+                                            @if (transactionsAccess)
+                                            {
+                                                <div class="level-item">
+                                                    <a class="button is-link" asp-page="/Companies/Transactions" asp-route-id="@company.Id">
+                                                        @Localizer["transactions"]
+                                                    </a>
+                                                </div>
+                                            }
+                                            @if (company.AccountType == CompanyAccountType.CaptainsCompany)
+                                            {
+                                                <div class="level-item">
+                                                    <a class="button is-info" asp-area="Website" asp-page="/Captains/Register" asp-route-companyId="@company.Id" target="_blank">
+                                                        @Localizer["signUpLink"]
+                                                    </a>
+                                                </div>
+                                            }
+                                            @if (canEdit)
+                                            {
+                                                <a class="button is-success edit-company-button" data-id="@company.Id">
+                                                    @Localizer["edit"]
+                                                </a>
+                                            }
+                                            @if (canDelete)
+                                            {
+                                                <a class="button is-danger delete-company-button" data-id="@company.Id">
+                                                    @Localizer["delete"]
+                                                </a>
+                                            }
+                                        </div>
+                                    </td>
+                                    <td style="display: none;">
+                                        <div id="@company.Id" data-company="@(await JsonConvertUtils.SerializeAsync(company))"></div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="container pagination-container">
+                <nav aria-label="pagination">
+                    @{
+                        string pageUrl = Url.PageLink(pageName: "/Companies/Index", values: new
+                        {
+                            area = "Admins"
+                        });
+
+                        @Html.PagedListPager((IPagedList)Model.Companies.PagedItems, (int page) =>
+                    {
+                    string finalUrl = QueryHelpers.AddQueryString(pageUrl, new Dictionary<string, string> {
+                    { "page" , page.ToString(CultureInfo.InvariantCulture)},
+                    { "pageSize" , Model.PageSize.ToString(CultureInfo.InvariantCulture)},
+                    { "filter" , Model.Search ?? "" },
+                    });
+
+                    return finalUrl;
+                    }, PaginationRenderOptions)
+                    }
+                </nav>
+            </div>
+        </div>
+    </div>
+</section>
+@{
+    var amountTypes = new[] {
+        new { Value = HumHum.Backend.DataModels.AmountType.Value, Text = Localizer["fixedValue"] },
+        new { Value = HumHum.Backend.DataModels.AmountType.Percentage, Text = Localizer["percentage"] },
+    };
+
+    var accountsTypes = new[] {
+        new { Value = HumHum.Backend.DataModels.CompanyAccountType.CaptainsCompany, Text = Localizer["captainsCompany"] },
+        new { Value = HumHum.Backend.DataModels.CompanyAccountType.StoresCompany, Text = Localizer["storesCompany"] }
+    };
+}
+<!-- Show Dialog Start -->
+<div id="show-company-dialog" class="modal">
+    <div class="modal-background jb-modal-close"></div>
+    <div class="modal-card">
+        <header class="modal-card-head">
+            <p class="modal-card-title">@Localizer["showDetails"]</p>
+            <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+        </header>
+        <form id="show-company-form" method="dialog">
+            <section class="modal-card-body">
+                <div class="content has-text-danger validation-summary-errors"></div>
+                <input asp-for="ShowCompanyViewModel.Id" type="hidden" />
+                <div class="field">
+                    <label class="label">@Localizer["name"]</label>
+                    <div class="control mb-5">
+                        <input class="input" type="text" asp-for="ShowCompanyViewModel.Name" disabled>
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="label">@Localizer["companyType"]</label>
+                    <div class="control">
+                        <div class="select">
+                            <select asp-for="ShowCompanyViewModel.AccountType" asp-items="@(new SelectList(accountsTypes, "Value", "Text"))" disabled>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="label">@Localizer["managerName"]</label>
+                    <div class="control mb-5">
+                        <input class="input" type="text" asp-for="ShowCompanyViewModel.ManagerName" disabled>
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="label">@Localizer["mobileNumber"]</label>
+                    <div class="control mb-5">
+                        <input class="input has-text-left" type="tel" asp-for="ShowCompanyViewModel.ManagerMobileNumber" dir="ltr" disabled>
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="label">@Localizer["email"]</label>
+                    <div class="control mb-5">
+                        <input class="input" type="email" asp-for="ShowCompanyViewModel.ManagerEmail" disabled>
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="label">@Localizer["companyIban"]</label>
+                    <div class="control mb-5">
+                        <input class="input" type="text" asp-for="ShowCompanyViewModel.CompanyIban" disabled>
+                    </div>
+                </div>
+                <label class="label">@Localizer["companyPerOrderCommission"]</label>
+                <div class="field is-grouped">
+                    <div class="control">
+                        <div class="select">
+                            <select asp-for="ShowCompanyViewModel.CommissionPerOrderType" asp-items="@(new SelectList(amountTypes, "Value", "Text"))" disabled>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="control is-expanded">
+                        <input class="input" type="text" asp-for="ShowCompanyViewModel.CommissionPerOrder" disabled />
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["wallet"]</label>
+                        <input class="input" type="text" asp-for="ShowCompanyViewModel.Wallet" disabled />
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <input class="is-checkradio" type="checkbox" asp-for="ShowCompanyViewModel.AutomaticCaptainsPayouts" disabled />
+                        <label asp-for="ShowCompanyViewModel.AutomaticCaptainsPayouts">@Localizer["automaticCaptainsPayouts"]</label>
+                    </div>
+                </div>
+            </section>
+            <footer class="modal-card-foot">
+                <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                <button class="button is-primary jb-modal-save" type="submit">@Localizer["save"]</button>
+            </footer>
+        </form>
+    </div>
+    <button class="modal-close is-large" aria-label="close"></button>
+</div>
+<!-- Show Dialogs End -->
+@if (canAdd)
+{
+    <!-- Add Dialog Start -->
+    <div id="add-company-dialog" class="modal">
+        <div class="modal-background jb-modal-close"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">@Localizer["addCompany"]</p>
+                <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+            </header>
+            <form id="add-company-form" method="post" asp-page-handler="Add" data-ajax="true" data-ajax-method="post" data-ajax-begin="onBegin" data-ajax-success="onAddSuccess" data-ajax-failure="onFailure" data-ajax-complete="onComplete">
+                <section class="modal-card-body">
+                    <div class="content has-text-danger validation-summary-errors"></div>
+                    <div class="field">
+                        <label class="label">@Localizer["name"]</label>
+                        <div class="control mb-5">
+                            <input class="input" type="text" asp-for="AddCompanyViewModel.Name">
+                            <span asp-validation-for="AddCompanyViewModel.Name" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["companyType"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="AddCompanyViewModel.AccountType" asp-items="@(new SelectList(accountsTypes, "Value", "Text"))">
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["managerName"]</label>
+                        <div class="control mb-5">
+                            <input class="input" type="text" asp-for="AddCompanyViewModel.ManagerName">
+                            <span asp-validation-for="AddCompanyViewModel.ManagerName" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["mobileNumber"]</label>
+                        <div class="control mb-5">
+                            <input class="input has-text-left" type="tel" asp-for="AddCompanyViewModel.ManagerMobileNumber" dir="ltr">
+                            <span asp-validation-for="AddCompanyViewModel.ManagerMobileNumber" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["email"]</label>
+                        <div class="control mb-5">
+                            <input class="input" type="email" asp-for="AddCompanyViewModel.ManagerEmail">
+                            <span asp-validation-for="AddCompanyViewModel.ManagerEmail" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["password"]</label>
+                        <div class="control mb-5">
+                            <input class="input" type="password" asp-for="AddCompanyViewModel.ManagerPassword">
+                            <span asp-validation-for="AddCompanyViewModel.ManagerPassword" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["companyIban"]</label>
+                        <div class="control mb-5">
+                            <input class="input" type="text" asp-for="AddCompanyViewModel.CompanyIban">
+                            <span asp-validation-for="AddCompanyViewModel.CompanyIban" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <label class="label">@Localizer["companyPerOrderCommission"]</label>
+                    <div class="field is-grouped">
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="AddCompanyViewModel.CommissionPerOrderType" asp-items="@(new SelectList(amountTypes, "Value", "Text"))">
+                                </select>
+                            </div>
+                            <span asp-validation-for="AddCompanyViewModel.CommissionPerOrderType" class="help is-danger"></span>
+                        </div>
+                        <div class="control is-expanded">
+                            <input class="input" type="number" asp-for="AddCompanyViewModel.CommissionPerOrder" min="0" step="0.01" />
+                            <span asp-validation-for="AddCompanyViewModel.CommissionPerOrder" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="AddCompanyViewModel.AutomaticCaptainsPayouts" />
+                            <label asp-for="AddCompanyViewModel.AutomaticCaptainsPayouts">@Localizer["automaticCaptainsPayouts"]</label>
+                        </div>
+                    </div>
+                </section>
+                <footer class="modal-card-foot">
+                    <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                    <button class="button is-primary jb-modal-save" type="submit">@Localizer["save"]</button>
+                </footer>
+            </form>
+        </div>
+        <button class="modal-close is-large" aria-label="close"></button>
+    </div>
+    <!-- Add Dialog End -->
+}
+@if (canEdit)
+{
+    <!-- Edit Dialog Start -->
+    <div id="edit-company-dialog" class="modal">
+        <div class="modal-background jb-modal-close"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">@Localizer["editCompany"]</p>
+                <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+            </header>
+            <form id="edit-company-form" method="post" asp-page-handler="Edit" data-ajax="true" data-ajax-method="post" data-ajax-begin="onBegin" data-ajax-success="onEditSuccess" data-ajax-failure="onFailure" data-ajax-complete="onComplete">
+                <section class="modal-card-body">
+                    <div class="content has-text-danger validation-summary-errors"></div>
+                    <input asp-for="EditCompanyViewModel.Id" type="hidden" />
+                    <div class="field">
+                        <label class="label">@Localizer["name"]</label>
+                        <div class="control mb-5">
+                            <input class="input" type="text" asp-for="EditCompanyViewModel.Name">
+                            <span asp-validation-for="EditCompanyViewModel.Name" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["companyType"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="EditCompanyViewModel.AccountType" asp-items="@(new SelectList(accountsTypes, "Value", "Text"))">
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["managerName"]</label>
+                        <div class="control mb-5">
+                            <input class="input" type="text" asp-for="EditCompanyViewModel.ManagerName">
+                            <span asp-validation-for="EditCompanyViewModel.ManagerName" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["mobileNumber"]</label>
+                        <div class="control mb-5">
+                            <input class="input has-text-left" type="tel" asp-for="EditCompanyViewModel.ManagerMobileNumber" dir="ltr">
+                            <span asp-validation-for="EditCompanyViewModel.ManagerMobileNumber" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["email"]</label>
+                        <div class="control mb-5">
+                            <input class="input" type="email" asp-for="EditCompanyViewModel.ManagerEmail">
+                            <span asp-validation-for="EditCompanyViewModel.ManagerEmail" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["changePassword"]</label>
+                        <div class="control mb-5">
+                            <input class="input" type="password" asp-for="EditCompanyViewModel.ManagerPassword">
+                            <span asp-validation-for="EditCompanyViewModel.ManagerPassword" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["companyIban"]</label>
+                        <div class="control mb-5">
+                            <input class="input" type="text" asp-for="EditCompanyViewModel.CompanyIban">
+                            <span asp-validation-for="EditCompanyViewModel.CompanyIban" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <label class="label">@Localizer["companyPerOrderCommission"]</label>
+                    <div class="field is-grouped">
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="EditCompanyViewModel.CommissionPerOrderType" asp-items="@(new SelectList(amountTypes, "Value", "Text"))">
+                                </select>
+                            </div>
+                            <span asp-validation-for="EditCompanyViewModel.CommissionPerOrderType" class="help is-danger"></span>
+                        </div>
+                        <div class="control is-expanded">
+                            <input class="input" type="number" asp-for="EditCompanyViewModel.CommissionPerOrder" min="0" step="0.01" />
+                            <span asp-validation-for="EditCompanyViewModel.CommissionPerOrder" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="EditCompanyViewModel.AutomaticCaptainsPayouts" />
+                            <label asp-for="EditCompanyViewModel.AutomaticCaptainsPayouts">@Localizer["automaticCaptainsPayouts"]</label>
+                        </div>
+                    </div>
+                </section>
+                <footer class="modal-card-foot">
+                    <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                    <button class="button is-primary jb-modal-save" type="submit">@Localizer["save"]</button>
+                </footer>
+            </form>
+        </div>
+        <button class="modal-close is-large" aria-label="close"></button>
+    </div>
+    <!-- Edit Dialogs End -->
+}
+@if (canDelete)
+{
+    <!-- Delete Dialog Start -->
+    <div id="delete-company-dialog" class="modal">
+        <div class="modal-background jb-modal-close"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">@Localizer["confirmDelete"]</p>
+                <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+            </header>
+            <section class="modal-card-body">
+                <p>@Localizer["confirmDeleteCompany"] <b id="deleted-company-name"></b></p>
+            </section>
+            <footer class="modal-card-foot">
+                <form method="post" asp-page-handler="Delete">
+                    <input name="Id" type="hidden" />
+                    <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                    <button class="button is-danger jb-modal-close confirm-delete-company-button" type="submit">@Localizer["delete"]</button>
+                </form>
+            </footer>
+        </div>
+        <button class="modal-close is-large jb-modal-close" aria-label="close"></button>
+    </div>
+}
+}

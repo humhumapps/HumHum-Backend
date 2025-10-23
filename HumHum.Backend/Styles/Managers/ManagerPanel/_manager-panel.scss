@@ -1,0 +1,53 @@
+/* Theme style (colors & sizes) */
+@import "theme-default";
+
+/* Core Libs & Lib configs */
+@import "libs/all";
+
+/* Mixins */
+@import "mixins";
+
+/* Theme components */
+@import "nav-bar";
+@import "aside";
+@import "title-bar";
+@import "hero-bar";
+@import "card";
+@import "table";
+@import "tiles";
+@import "form";
+@import "main-section";
+@import "modal";
+@import "footer";
+@import "misc";
+
+aside {
+    overflow-y: auto;
+}
+
+.notification-badge {
+    width: 1.25rem;
+    height: 1.25rem;
+    background-color: $danger;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.submenu-notification-badge {
+    width: 1.25rem;
+    height: 1.25rem;
+    position: absolute;
+    top: 25%;
+    right: 12px;
+    background-color: $danger;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.notification-count {
+    color: white;
+    font-weight: 700;
+    text-align: center;
+}

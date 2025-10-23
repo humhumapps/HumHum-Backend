@@ -1,0 +1,212 @@
+﻿@page
+@model HumHum.Backend.Areas.Admins.Pages.Orders.CaptainsCancellationReasonsModel
+@section Styles {
+    <stylesheet area="admins/orders" name="captains-cancellation-reasons" />
+}
+@section Scripts {
+    <script src="/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script src="/lib/jquery-unobtrusive-ajax/jquery.unobtrusive-ajax.min.js"></script>
+
+    <app-script area="admins/orders" name="captains-cancellation-reasons"></app-script>
+}
+@{
+    ViewData["Title"] = Localizer["captainsCancellationReasons"];
+    var adminPanelViwModel = new AdminPanelViewModel() { Admin = Model.Admin };
+}
+<partial name="../Shared/_AdminPanel.cshtml" model="adminPanelViwModel" />
+<section class="section is-title-bar">
+    <div class="level">
+        <div class="level-left">
+            <div class="level-item">
+                <ul>
+                    <li><a asp-page="/Orders/Index">@Localizer["orders"]</a></li>
+                    <li><a asp-page="/Orders/CaptainsCancellationReasons">@Localizer["captainsCancellationReasons"]</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="hero is-hero-bar">
+    <div class="hero-body">
+        <div class="level">
+            <div class="level-left">
+                <div class="level-item">
+                    <h1 class="title">
+                        @Localizer["dashboard"]
+                    </h1>
+                </div>
+            </div>
+            <div class="level-right">
+                <div class="level-item">
+                    <div class="buttons is-right">
+                        <a id="new-button" class="button is-medium is-primary">
+                            <span class="icon">
+                                <i class="mdi mdi-plus"></i>
+                            </span>
+                            <span>@Localizer["new"]</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="section is-main-section">
+    <div class="card has-table has-mobile-sort-spaced">
+        <header class="card-header">
+            <p class="card-header-title">
+                <span class="icon"><i class="mdi mdi-account-multiple"></i></span>
+                @Localizer["captainsCancellationReasons"]
+            </p>
+            <a asp-page="/Orders/CaptainsCancellationReasons" class="card-header-icon">
+                <span class="icon"><i class="mdi mdi-reload"></i></span>
+            </a>
+        </header>
+        <div class="card-content">
+            <div class="table-container">
+
+                <table class="table is-fullwidth is-striped is-hoverable is-sortable is-bordered">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>@Localizer["arabicName"]</th>
+                            <th>@Localizer["englishName"]</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (int i = 0; i < Model.CancellationReasons.Count; i++)
+                        {
+                            var cancellationReason = Model.CancellationReasons[i];
+                            <tr>
+                                <td>@cancellationReason.Position</td>
+                                <td>@cancellationReason.ArabicName</td>
+                                <td>@cancellationReason.EnglishName</td>
+                                <td>
+                                    <div class="buttons is-right">
+                                        <a class="button is-success edit-cancellation-reason-button" data-id="@cancellationReason.Id">
+                                            @Localizer["edit"]
+                                        </a>
+                                        <a class="button is-danger delete-cancellation-reason-button" data-id="@cancellationReason.Id">
+                                            @Localizer["delete"]
+                                        </a>
+                                    </div>
+                                </td>
+                                <td style="display: none;">
+                                    <div id="@cancellationReason.Id" data-arabic-name="@cancellationReason.ArabicName"
+                                         data-english-name="@cancellationReason.EnglishName" data-position="@cancellationReason.Position"></div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Add Dialog Start -->
+<div id="add-cancellation-reason-dialog" class="modal">
+    <div class="modal-background jb-modal-close"></div>
+    <div class="modal-card">
+        <header class="modal-card-head">
+            <p class="modal-card-title">@Localizer["addCancellationReason"]</p>
+            <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+        </header>
+        <form id="add-cancellation-reason-form" method="post" asp-page-handler="Add" data-ajax="true" data-ajax-method="post" data-ajax-begin="onBegin" data-ajax-success="onAddSuccess" data-ajax-failure="onFailure" data-ajax-complete="onComplete">
+            <section class="modal-card-body">
+                <div class="content has-text-danger validation-summary-errors"></div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["arabicName"]</label>
+                        <input class="input" type="text" asp-for="AddCancellationReasonViewModel.ArabicName" required autofocus />
+                        <span asp-validation-for="AddCancellationReasonViewModel.ArabicName" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["englishName"]</label>
+                        <input class="input" type="text" asp-for="AddCancellationReasonViewModel.EnglishName" required />
+                        <span asp-validation-for="AddCancellationReasonViewModel.EnglishName" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["position"]</label>
+                        <input class="input" type="number" asp-for="AddCancellationReasonViewModel.Position" required min="1" />
+                        <span asp-validation-for="AddCancellationReasonViewModel.Position" class="help is-danger"></span>
+                    </div>
+                </div>
+            </section>
+            <footer class="modal-card-foot">
+                <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                <button class="button is-primary jb-modal-save" type="submit">@Localizer["save"]</button>
+            </footer>
+        </form>
+    </div>
+    <button class="modal-close is-large" aria-label="close"></button>
+</div>
+<!-- Add Dialog End -->
+<!-- Edit Dialog Start -->
+<div id="edit-cancellation-reason-dialog" class="modal">
+    <div class="modal-background jb-modal-close"></div>
+    <div class="modal-card">
+        <header class="modal-card-head">
+            <p class="modal-card-title">@Localizer["editCancellationReason"]</p>
+            <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+        </header>
+        <form id="edit-cancellation-reason-form" method="post" asp-page-handler="Edit" data-ajax="true" data-ajax-method="post" data-ajax-begin="onBegin" data-ajax-success="onEditSuccess" data-ajax-failure="onFailure" data-ajax-complete="onComplete">
+            <section class="modal-card-body">
+                <div class="content has-text-danger validation-summary-errors"></div>
+                <input asp-for="EditCancellationReasonViewModel.Id" type="hidden" />
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["arabicName"]</label>
+                        <input class="input" type="text" asp-for="EditCancellationReasonViewModel.ArabicName" required autofocus />
+                        <span asp-validation-for="EditCancellationReasonViewModel.ArabicName" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["englishName"]</label>
+                        <input class="input" type="text" asp-for="EditCancellationReasonViewModel.EnglishName" required />
+                        <span asp-validation-for="EditCancellationReasonViewModel.EnglishName" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["position"]</label>
+                        <input class="input" type="number" asp-for="EditCancellationReasonViewModel.Position" required min="1" />
+                        <span asp-validation-for="EditCancellationReasonViewModel.Position" class="help is-danger"></span>
+                    </div>
+                </div>
+            </section>
+            <footer class="modal-card-foot">
+                <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                <button class="button is-primary jb-modal-save" type="submit">@Localizer["save"]</button>
+            </footer>
+        </form>
+    </div>
+    <button class="modal-close is-large jb-modal-close" aria-label="close"></button>
+</div>
+<!-- Edit Dialogs End -->
+<!-- Delete Dialog Start -->
+<div id="delete-cancellation-reason-dialog" class="modal">
+    <div class="modal-background jb-modal-close"></div>
+    <div class="modal-card">
+        <header class="modal-card-head">
+            <p class="modal-card-title">@Localizer["confirmDelete"]</p>
+            <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+        </header>
+        <section class="modal-card-body">
+            <p>@Localizer["confirmDeleteCancellationReason"] <b id="deleted-cancellation-reason-name"></b></p>
+        </section>
+        <footer class="modal-card-foot">
+            <form method="post" asp-page-handler="Delete">
+                <input name="Id" type="hidden" />
+                <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                <button class="button is-danger jb-modal-close confirm-delete-cancellation-reason-button" type="submit">@Localizer["delete"]</button>
+            </form>
+        </footer>
+    </div>
+    <button class="modal-close is-large jb-modal-close" aria-label="close"></button>
+</div>

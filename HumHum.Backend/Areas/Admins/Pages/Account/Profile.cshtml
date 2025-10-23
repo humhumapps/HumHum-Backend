@@ -1,0 +1,102 @@
+﻿@page
+@model HumHum.Backend.Areas.Admins.Pages.Account.ProfileModel
+@section Styles {
+    <stylesheet area="admins/account" name="profile" />
+}
+@section Scripts {
+    <script src="/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script src="/lib/jquery-unobtrusive-ajax/jquery.unobtrusive-ajax.min.js"></script>
+
+    <app-script area="admins/account" name="profile"></app-script>
+}
+@{
+    ViewData["Title"] = Localizer["profile"];
+    var adminPanelViwModel = new AdminPanelViewModel() { Admin = Model.Admin };
+}
+<partial name="../Shared/_AdminPanel.cshtml" model="adminPanelViwModel" />
+<section class="section is-title-bar">
+    <div class="level">
+        <div class="level-left">
+            <div class="level-item">
+                <ul>
+                    <li><a asp-page="/Index">@Localizer["dashboard"]</a></li>
+                    <li><a asp-page="/Profile">@Localizer["profile"]</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="hero is-hero-bar">
+    <div class="hero-body">
+        <div class="level">
+            <div class="level-left">
+                <div class="level-item">
+                    <h1 class="title">
+                        @Localizer["profile"]
+                    </h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="section is-main-section">
+    <div class="card has-table has-mobile-sort-spaced">
+        <header class="card-header">
+            <p class="card-header-title">
+                <span class="icon"><i class="mdi mdi-account-multiple"></i></span>
+                @Localizer["updateProfile"]
+            </p>
+        </header>
+        <div class="card-content">
+            <form id="profile-form" method="post" data-ajax="true" data-ajax-method="post" enctype="multipart/form-data" data-ajax-begin="onBegin" data-ajax-success="onSuccess" data-ajax-failure="onFailure" data-ajax-complete="onComplete">
+                <div class="content has-text-danger validation-summary-errors"></div>
+                <input asp-for="ViewModel.Id" type="hidden" />
+                <div class="field">
+                    <div class="control">
+                        <figure class="image">
+                            @{
+                                var imageSrc = string.IsNullOrWhiteSpace(Model.ViewModel.ProfilePhotoUrl) ? "/images/user.png" : Model.ViewModel.ProfilePhotoUrl;
+                            }
+                            <img class="profile-image" width="96" height="96" src="@imageSrc" />
+                        </figure>
+                        <input id="profile-image-input" asp-for="ViewModel.ProfilePhoto" type="file" style="display: none;" accept=".png, .jpg, .jpeg" />
+                        <span asp-validation-for="ViewModel.ProfilePhoto" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="label">@Localizer["email"]</label>
+                    <div class="control mb-5">
+                        <input class="input" type="email" asp-for="ViewModel.Email">
+                        <span asp-validation-for="ViewModel.Email" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="label">@Localizer["changePassword"]</label>
+                    <div class="control mb-5">
+                        <input class="input" type="password" asp-for="ViewModel.Password">
+                        <span asp-validation-for="ViewModel.Password" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="label">@Localizer["name"]</label>
+                    <div class="control mb-5">
+                        <input class="input" type="text" asp-for="ViewModel.Name">
+                        <span asp-validation-for="ViewModel.Name" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="label">@Localizer["mobileNumber"]</label>
+                    <div class="control mb-5">
+                        <input class="input" type="tel" asp-for="ViewModel.MobileNumber">
+                        <span asp-validation-for="ViewModel.MobileNumber" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field is-grouped is-grouped-right">
+                    <div class="control">
+                        <button class="button is-primary is-rounded" type="submit">@Localizer["save"]</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>

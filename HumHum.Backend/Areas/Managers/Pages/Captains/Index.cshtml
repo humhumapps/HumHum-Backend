@@ -1,0 +1,267 @@
+﻿@page
+@model HumHum.Backend.Areas.Managers.Pages.Captains.IndexModel
+@section Styles {
+    <stylesheet area="managers/captains" name="index" />
+}
+@section Scripts {
+    <script src="/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script src="/lib/jquery-unobtrusive-ajax/jquery.unobtrusive-ajax.min.js"></script>
+    <script src=@Html.Raw($"https://maps.google.com/maps/api/js?libraries=places&key={Model.GeoConfiguration.GoogleMapsApiKey}") type="text/javascript"></script>
+}
+@{
+    ViewData["Title"] = Localizer["captains"];
+    var managerPanelViwModel = new ManagerPanelViewModel() { Manager = Model.Manager };
+}
+<partial name="../Shared/_ManagerPanel.cshtml" model="managerPanelViwModel" />
+<section class="section is-title-bar">
+    <div class="level">
+        <div class="level-left">
+            <div class="level-item">
+                <ul>
+                    <li><a asp-page="/Index">@Localizer["dashboard"]</a></li>
+                    <li><a asp-page="/Captains/Index">@Localizer["captains"]</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="hero is-hero-bar">
+    <div class="hero-body">
+        <div class="level">
+            <div class="level-left">
+                <div class="level-item">
+                    <h1 class="title">
+                        @Localizer["dashboard"]
+                    </h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="section is-main-section">
+    <div class="card has-table has-mobile-sort-spaced">
+        <form method="get">
+            <div class="level table-header">
+                <div class="level-left">
+                    <div class="level-item">
+                        <div class="select">
+                            <select id="page-size-select" name="pageSize" asp-items="@(new SelectList(new int[] { 10, 25, 50, 100 }, Model.PageSize))">
+                            </select>
+                        </div>
+                    </div>
+                    <div class="level-item">
+                        <div class="select">
+                            @{
+                                var availabilityValues = new[] {
+                            new { Value = "all", Text =  Localizer["allCaptains"]},
+                            new { Value = "online", Text =  Localizer["onlineCaptains"]},
+                            new { Value = "offline", Text =  Localizer["offlineCaptains"]},
+                            new { Value = "receivedOrder", Text =  Localizer["receivedOrder"]},
+                            new { Value = "notReceivedOrder", Text =  Localizer["notReceivedOrder"]},
+                                                };
+                            }
+                            <select id="captains-availability-select" asp-for="@Model.Status" asp-items="@(new SelectList(availabilityValues, "Value", "Text"))">
+                            </select>
+                        </div>
+                    </div>
+                    <div class="level-item">
+                        <div class="select">
+                            @{
+                                var captainsSalariesTypes = new[] {
+                            new { Value = "all", Text =  Localizer["allCaptains"]},
+                            new { Value = "captainsWithSalaries", Text =  Localizer["captainsWithSalaries"]},
+                            new { Value = "captainsWithoutSalaries", Text =  Localizer["captainsWithoutSalaries"]},
+                                                };
+                            }
+                            <select id="captains-salaries-select" asp-for="@Model.CaptainsSalaries" asp-items="@(new SelectList(captainsSalariesTypes, "Value", "Text"))">
+                            </select>
+                        </div>
+                    </div>
+                    <div class="level-item">
+                        <div class="select">
+                            @{
+                                var idTypes = new[] {
+                            new { Value = "all", Text =  Localizer["allCaptains"]},
+                            new { Value = "citizen", Text =  Localizer["citizen"]},
+                            new { Value = "resident", Text =  Localizer["resident"]},
+                                                };
+                            }
+                            <select id="id-type-select" asp-for="@Model.IdType" asp-items="@(new SelectList(idTypes, "Value", "Text"))">
+                            </select>
+                        </div>
+                    </div>
+                    <div class="level-item">
+                        <div class="select">
+                            @{
+                                var captainsTypes = new[] {
+                            new { Value = "all", Text =  Localizer["allCaptains"]},
+                            new { Value = "normalCaptains", Text =  Localizer["normalCaptains"]},
+                            new { Value = "companiesCaptains", Text =  Localizer["companiesCaptains"]},
+                                                };
+                            }
+                            <select id="captain-type-select" asp-for="@Model.CaptainType" asp-items="@(new SelectList(captainsTypes, "Value", "Text"))">
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="level-right">
+                    <div class="level-item">
+                        <input id="search-field" name="search" class="input" value="@Model.Search" />
+                    </div>
+                    <div class="level-item">
+                        <button id="search-button" type="submit" class="button is-link">
+                            <span aria-hidden="true"></span> @Localizer["search"]
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div class="card-content">
+            <div class="table-container">
+                <table class="table is-fullwidth is-striped is-hoverable is-sortable is-bordered">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th></th>
+                            <th>@Localizer["name"]</th>
+                            <th>@Localizer["mobileNumber"]</th>
+                            <th>@Localizer["orderStatus"]</th>
+                            <th>@Localizer["accountStatus"]</th>
+                            <th>@Localizer["status"]</th>
+                            <th>@Localizer["deviceType"]</th>
+                            <th>@Localizer["verificationCode"]</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            for (int i = 0; i < Model.ViewModel.Items.Count; i++)
+                            {
+                                var captain = Model.ViewModel.Items[i];
+
+                                string orderStatus, orderStatusColorClass;
+
+                                if (captain.CurrentOrders?.Count > 0)
+                                {
+                                    orderStatus = Localizer["receivedOrder"].Value;
+                                    orderStatusColorClass = "has-text-success";
+                                }
+                                else
+                                {
+                                    orderStatus = Localizer["notReceivedOrder"].Value;
+                                    orderStatusColorClass = "has-text-danger";
+                                }
+
+                                var accountStatus = ""; var accountStatusColorClass = "";
+
+                                switch (captain.AccountStatus)
+                                {
+                                    case HumHum.Backend.DataModels.AccountStatus.Active:
+                                        accountStatus = Localizer["active"].Value;
+                                        accountStatusColorClass = "has-text-success";
+                                        break;
+                                    case HumHum.Backend.DataModels.AccountStatus.Pending:
+                                        accountStatus = Localizer["pending"].Value;
+                                        accountStatusColorClass = "has-text-warning";
+                                        break;
+                                    case HumHum.Backend.DataModels.AccountStatus.Blocked:
+                                        accountStatus = Localizer["blocked"].Value;
+                                        accountStatusColorClass = "has-text-danger";
+                                        break;
+                                }
+
+                                string status, statusColorClass;
+
+                                if (captain.Uid != null)
+                                {
+                                    status = Localizer["signedIn"].Value;
+                                    statusColorClass = "has-text-success";
+                                }
+                                else
+                                {
+                                    status = Localizer["signedOut"].Value;
+                                    statusColorClass = "has-text-danger";
+                                }
+
+                                string verificationCodeKey = string.Format(CultureInfo.InvariantCulture, "{0}_{1}_verification_code", "captain", captain.MobileNumber);
+
+                                StackExchange.Redis.RedisValue verificationCodeRedisValue = Model.VerificationCodes[verificationCodeKey];
+
+                                string verificationCodeValue = verificationCodeRedisValue != StackExchange.Redis.RedisValue.Null ? (string)verificationCodeRedisValue : "";
+
+                                <tr>
+                                    <td>@(Model.ViewModel.PagedItems.FirstItemOnPage + i)</td>
+                                    <td>
+                                        <figure class="image">
+                                            <img src="@captain.ProfilePhoto" width="96" height="96" />
+                                        </figure>
+                                    </td>
+                                    <td>@captain.Name</td>
+                                    <td dir="ltr">@captain.MobileNumber</td>
+                                    <td class="@orderStatusColorClass has-text-weight-bold is-size-5">@orderStatus</td>
+                                    <td class="@accountStatusColorClass has-text-weight-bold is-size-5">@accountStatus</td>
+                                    <td class="@statusColorClass has-text-weight-bold is-size-5">@status</td>
+                                    <td>@(Localizer[captain.DeviceType == DeviceType.Android ? "android" : "iOS"])</td>
+                                    <td>@verificationCodeValue</td>
+                                    <td>
+                                        <div class="level">
+                                            <div class="level-right">
+                                                <div class="level-item">
+                                                    <a class="button is-info" asp-page="/Captains/CaptainDetails" asp-route-id="@captain.Id">
+                                                        @Localizer["show"]
+                                                    </a>
+                                                </div>
+                                                <div class="level-item">
+                                                    <a class="button is-link" asp-page="/Captains/Transactions" asp-route-id="@captain.Id">
+                                                        @Localizer["transactions"]
+                                                    </a>
+                                                </div>
+                                                <div class="level-item">
+                                                    <a class="button is-link" asp-page="/Captains/AttendanceRecord" asp-route-id="@captain.Id">
+                                                        @Localizer["attendanceRecord"]
+                                                    </a>
+                                                </div>
+                                                <div class="level-item">
+                                                    <a class="button is-link" asp-page="/Orders/CaptainsRatings" asp-route-captainId="@captain.Id">
+                                                        @Localizer["ratings"]
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="container pagination-container">
+                <nav aria-label="pagination">
+                    @{
+                        string pageUrl = Url.PageLink(pageName: "/Captains/Index", values: new
+                        {
+                            area = "Managers"
+                        });
+
+                        @Html.PagedListPager((IPagedList)Model.ViewModel.PagedItems, (int page) =>
+                        {
+                            string finalUrl = QueryHelpers.AddQueryString(pageUrl, new Dictionary<string, string> {
+                                { "page" , page.ToString(CultureInfo.InvariantCulture)},
+                                { "pageSize" , Model.PageSize.ToString(CultureInfo.InvariantCulture)},
+                                { "filter" , Model.Search ?? "" },
+                                { "status" , Model.Status ?? "" },
+                                { "idType" , Model.IdType ?? "" },
+                                { "captainType" , Model.CaptainType ?? "" },
+                            });
+
+                            return finalUrl;
+                        }, PaginationRenderOptions)
+                    }
+                </nav>
+            </div>
+        </div>
+    </div>
+</section>
+@section FooterScripts{
+    <app-script area="managers/captains" name="index"></app-script>
+}

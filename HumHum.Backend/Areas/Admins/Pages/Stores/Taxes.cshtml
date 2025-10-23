@@ -1,0 +1,235 @@
+﻿@page
+@model HumHum.Backend.Areas.Admins.Pages.Stores.TaxesModel
+@section Styles {
+    <link href="/lib/select2/css/select2.min.css" rel="stylesheet" type="text/css">
+    <stylesheet area="admins/stores" name="taxes" />
+}
+@section Scripts {
+    <script src="/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script src="/lib/jquery-unobtrusive-ajax/jquery.unobtrusive-ajax.min.js"></script>
+    <script src="/lib/moment-js/moment.min.js"></script>
+    <script src="/lib/select2/js/select2.full.min.js"></script>
+    <script src="@Html.Raw(Model.IsRightToLeft() ? "/lib/select2/js/i18n/ar.js" : "/lib/select2/js/i18n/en.js")"></script>
+}
+@{
+    ViewData["Title"] = Localizer["taxes"];
+    var adminPanelViwModel = new AdminPanelViewModel() { Admin = Model.Admin };
+}
+<partial name="../Shared/_AdminPanel.cshtml" model="adminPanelViwModel" />
+<section class="section is-title-bar">
+    <div class="level">
+        <div class="level-left">
+            <div class="level-item">
+                <ul>
+                    <li><a asp-page="/Stores/Index">@Localizer["stores"]</a></li>
+                    <li><a asp-page="/Stores/Taxes">@Localizer["taxes"]</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="hero is-hero-bar">
+    <div class="hero-body">
+        <div class="level">
+            <div class="level-left">
+                <div class="level-item">
+                    <h1 class="title">
+                        @Localizer["dashboard"]
+                    </h1>
+                </div>
+            </div>
+            @{
+                bool canAdd = Model.Admin.CanAdd(Admin.StoresTaxesPermission);
+            }
+            @if (canAdd)
+            {
+                <div class="level-right">
+                    <div class="level-item">
+                        <div class="buttons is-right">
+                            <a id="new-tax-income-button" class="button is-medium is-success">
+                                <span class="icon">
+                                    <i class="mdi mdi-plus"></i>
+                                </span>
+                                <span>@Localizer["addIncomeTax"]</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+<section class="section is-main-section">
+    <div class="card has-table has-mobile-sort-spaced">
+        <form method="get">
+            <div class="level table-header">
+                <div class="level-left">
+                    <div class="level-item">
+                        <div class="select">
+                            <select id="page-size-select" name="pageSize" asp-items="@(new SelectList(new int[] { 10, 25, 50, 100 }, Model.PageSize))">
+                            </select>
+                        </div>
+                    </div>
+                    <div class="level-item">
+                        <div class="select">
+                            <label>@Localizer["store"]</label>
+                            <div class="select">
+                                <select id="store-select" asp-for="@Model.StoreId"></select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="level-item">
+                        <label>@Localizer["from"]</label>
+                        <input class="input" type="datetime-local" asp-for="@Model.From" />
+                    </div>
+                    <div class="level-item">
+                        <label>@Localizer["to"]</label>
+                        <input class="input" type="datetime-local" asp-for="@Model.To" />
+                    </div>
+                </div>
+                <div class="level-right">
+                    <div class="level-item">
+                        <button id="search-button" type="submit" class="button is-link">
+                            <span aria-hidden="true"></span> @Localizer["search"]
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div class="card-content">
+            <div class="table-container">
+                <table class="table is-fullwidth is-striped is-hoverable is-sortable is-bordered">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>@Localizer["serialNumber"]</th>
+                            <th>@Localizer["amount"]</th>
+                            <th>@Localizer["transactionType"]</th>
+                            <th>@Localizer["store"]</th>
+                            <th>@Localizer["time"]</th>
+                            <th>@Localizer["note"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (int i = 0; i < Model.ViewModel.Items.Count; i++)
+                        {
+                            var transaction = Model.ViewModel.Items[i];
+
+                            bool isIncome = transaction.TransactionType == HumHum.Backend.ViewModels.Admins.Stores.TaxTransactionType.Income;
+
+                            string transactionAmountSign;
+                            string amountTextColor;
+                            string transactionType;
+
+                            if (isIncome)
+                            {
+                                transactionAmountSign = "+";
+                                amountTextColor = "has-text-success";
+                                transactionType = Localizer["income"];
+                            }
+                            else
+                            {
+                                transactionAmountSign = "-";
+                                amountTextColor = "has-text-danger";
+                                transactionType = Localizer["expense"];
+                            }
+
+                            string transactionAmount = string.Format(CultureInfo.InvariantCulture, "{0}{1:f2}", transactionAmountSign, transaction.Amount);
+
+                            <tr>
+                                <td>@(Model.ViewModel.PagedItems.FirstItemOnPage + i)</td>
+                                <td>@transaction.SerialNumber</td>
+                                <td class="@amountTextColor">@transactionAmount</td>
+                                <td>@transactionType</td>
+                                <td>@(transaction.Store ?? "-")</td>
+                                <td data-utc-time="@transaction.PaymentTime.ToString("o", CultureInfo.InvariantCulture)"></td>
+                                <td>@transaction.Note</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="level py-3 px-3">
+                <div class="level-left">
+                    <p>@Html.Raw(string.Format(CultureInfo.InvariantCulture, "{0}: {1}", Localizer["totalIncomes"], Model.Summary.TotalIncomes))</p>
+                </div>
+                <div class="level-item">
+                    <p>@Html.Raw(string.Format(CultureInfo.InvariantCulture, "{0}: {1}", Localizer["totalExpenses"], Model.Summary.TotalExpenses))</p>
+                </div>
+                <div class="level-right">
+                    <p>@Html.Raw(string.Format(CultureInfo.InvariantCulture, "{0}: {1}", Localizer["netAmount"], Model.Summary.NetAmount))</p>
+                </div>
+            </div>
+            <div class="container pagination-container">
+                <nav aria-label="pagination">
+                    @{
+                        string pageUrl = Url.PageLink(pageName: "/Stores/Index", values: new
+                        {
+                            area = "Admins"
+                        });
+
+                        @Html.PagedListPager((IPagedList)Model.ViewModel.PagedItems, (int page) =>
+                    {
+                    string finalUrl = QueryHelpers.AddQueryString(pageUrl, new Dictionary<string, string> {
+                    { "page" , page.ToString(CultureInfo.InvariantCulture)},
+                    { "pageSize" , Model.PageSize.ToString(CultureInfo.InvariantCulture)},
+                    { "storeId" , Model.StoreId ?? "" },
+                    { "from" , Model.From?.ToString("o", CultureInfo.InvariantCulture) ?? "" },
+                    { "to" , Model.To?.ToString("o", CultureInfo.InvariantCulture) ?? "" }
+                    });
+
+                    return finalUrl;
+                    }, PaginationRenderOptions)
+                    }
+                </nav>
+            </div>
+        </div>
+    </div>
+</section>
+@if (canAdd)
+{
+    <!-- Add Tax Income Dialog Start -->
+    <div id="add-tax-income-dialog" class="modal">
+        <div class="modal-background jb-modal-close"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">@Localizer["addTaxIncome"]</p>
+                <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+            </header>
+            <form id="add-tax-income-form" method="post" asp-page-handler="AddTaxIncome" data-ajax="true" data-ajax-method="post" data-ajax-begin="onBegin" data-ajax-success="onAddTaxIncomeSuccess" data-ajax-failure="onFailure" data-ajax-complete="onComplete">
+                <section class="modal-card-body">
+                    <div class="content has-text-danger validation-summary-errors"></div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["amount"]</label>
+                            <input class="input" type="number" asp-for="AddTaxIncomeViewModel.Amount" required min="0" step="0.01" />
+                            <span asp-validation-for="AddTaxIncomeViewModel.Amount" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["transactionTime"]</label>
+                            <input class="input" type="datetime-local" asp-for="AddTaxIncomeViewModel.PaymentTime" required />
+                            <span asp-validation-for="AddTaxIncomeViewModel.PaymentTime" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["note"]</label>
+                            <textarea class="textarea" asp-for="AddTaxIncomeViewModel.Note" rows="4"></textarea>
+                        </div>
+                    </div>
+                </section>
+                <footer class="modal-card-foot">
+                    <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                    <button class="button is-primary jb-modal-save" type="submit">@Localizer["save"]</button>
+                </footer>
+            </form>
+        </div>
+        <button class="modal-close is-large" aria-label="close"></button>
+    </div>
+    <!-- Add Tax Income Dialog End -->
+}
+@section FooterScripts {
+    <app-script area="admins/stores" name="taxes"></app-script>
+}

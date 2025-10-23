@@ -1,0 +1,602 @@
+﻿@page
+@model HumHum.Backend.Areas.Admins.Pages.Stores.OffersModel
+@section Styles {
+    <link href="/lib/select2/css/select2.min.css" rel="stylesheet" type="text/css">
+    <stylesheet area="admins/stores" name="offers" />
+}
+@section Scripts {
+    <script src="/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script src="/lib/jquery-unobtrusive-ajax/jquery.unobtrusive-ajax.min.js"></script>
+    <script src="/lib/select2/js/select2.full.min.js"></script>
+    <script src="@Html.Raw(Model.IsRightToLeft() ? "/lib/select2/js/i18n/ar.js" : "/lib/select2/js/i18n/en.js")"></script>
+    <script src="/lib/moment-js/moment.min.js"></script>
+
+    <app-script area="admins/stores" name="offers"></app-script>
+}
+@{
+    ViewData["Title"] = Localizer["offers"];
+    var adminPanelViwModel = new AdminPanelViewModel() { Admin = Model.Admin };
+}
+<partial name="../Shared/_AdminPanel.cshtml" model="adminPanelViwModel" />
+<section class="section is-title-bar">
+    <div class="level">
+        <div class="level-left">
+            <div class="level-item">
+                <ul>
+                    <li><a asp-page="/Stores/Index">@Localizer["stores"]</a></li>
+                    <li><a asp-page="/Stores/Offers">@Localizer["offers"]</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="hero is-hero-bar">
+    <div class="hero-body">
+        <div class="level">
+            <div class="level-left">
+                <div class="level-item">
+                    <h1 class="title">
+                        @Localizer["dashboard"]
+                    </h1>
+                </div>
+            </div>
+            @{
+                bool canAdd = Model.Admin.CanAdd(Admin.OffersPermission);
+            }
+            @if (canAdd)
+            {
+                <div class="level-right">
+                    <div class="level-item">
+                        <div class="buttons is-right">
+                            <a id="new-button" class="button is-medium is-primary">
+                                <span class="icon">
+                                    <i class="mdi mdi-plus"></i>
+                                </span>
+                                <span>@Localizer["new"]</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+<section class="section is-main-section">
+    <div class="card has-table has-mobile-sort-spaced">
+        <form method="get">
+            <div class="level table-header">
+                <div class="level-left">
+                    <div class="level-item">
+                        <div class="select">
+                            <select id="page-size-select" name="pageSize" asp-items="@(new SelectList(new int[] { 10, 25, 50, 100 }, Model.PageSize))">
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="level-right">
+                    <div class="level-item">
+                        <input id="search-field" name="search" class="input" value="@Model.Search" />
+                    </div>
+                    <div class="level-item">
+                        <button id="search-button" type="submit" class="button is-link">
+                            <span aria-hidden="true"></span> @Localizer["search"]
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div class="card-content">
+            <div class="table-container">
+                <table class="table is-fullwidth is-striped is-hoverable is-sortable is-bordered">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>@Localizer["title"]</th>
+                            <th>@Localizer["status"]</th>
+                            <th>@Localizer["discountType"]</th>
+                            <th>@Localizer["amount"]</th>
+                            <th>@Localizer["type"]</th>
+                            <th>@Localizer["usageLimit"]</th>
+                            <th>@Localizer["purchaseAmount"]</th>
+                            <th>@Localizer["remaining"]</th>
+                            <th>@Localizer["beginningDate"]</th>
+                            <th>@Localizer["expirationDate"]</th>
+                            <th>@Localizer["position"]</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            bool isArabic = Model.IsCurrentLanguage(Const.Application.ArabicLanguage);
+
+                            bool canEdit = Model.Admin.CanWrite(Admin.OffersPermission);
+                            bool canDelete = Model.Admin.CanDelete(Admin.OffersPermission);
+
+                            for (int i = 0; i < Model.ViewModel.Items.Count; i++)
+                            {
+                                var offer = Model.ViewModel.Items[i];
+
+                                string statusText, statusTextColorClass;
+
+                                if (offer.IsActive)
+                                {
+                                    statusText = "active";
+                                    statusTextColorClass = "has-text-success";
+                                }
+                                else
+                                {
+                                    statusText = "inactive";
+                                    statusTextColorClass = "has-text-danger";
+                                }
+
+                                string discountType;
+
+                                switch (offer.DiscountType)
+                                {
+                                    case DiscountTargetType.DeliveryPrice:
+                                        discountType = "deliveryPriceDiscount";
+                                        break;
+                                    case DiscountTargetType.ProductsPrice:
+                                        discountType = "productsPriceDiscount";
+                                        break;
+                                    case DiscountTargetType.TotalPrice:
+                                        discountType = "totalPriceDiscount";
+                                        break;
+                                    default:
+                                        discountType = "";
+                                        break;
+                                }
+
+                                string discountAmountType;
+
+                                switch (offer.AmountType)
+                                {
+                                    case DiscountAmountType.Value:
+                                        discountAmountType = "fixedValue";
+                                        break;
+                                    case DiscountAmountType.Percentage:
+                                        discountAmountType = "percentage";
+                                        break;
+                                    case DiscountAmountType.FixedPrice:
+                                        discountAmountType = "fixedPrice";
+                                        break;
+                                    default:
+                                        discountAmountType = "";
+                                        break;
+                                }
+
+                                <tr>
+                                    <td>@(Model.ViewModel.PagedItems.FirstItemOnPage + i)</td>
+                                    <td>@(isArabic ? offer.ArabicTitle : offer.EnglishTitle)</td>
+                                    <td class="@statusTextColorClass">@Localizer[statusText]</td>
+                                    <td>@Localizer[discountType]</td>
+                                    <td>@offer.Amount</td>
+                                    <td>@(Localizer[discountAmountType])</td>
+                                    <td>@offer.UsageLimit</td>
+                                    <td>@offer.PurchaseAmount</td>
+                                    <td>@offer.RemainingUsage</td>
+                                    <td>@(offer.BeginningDate?.ToString(Const.Formats.Date) ?? "-")</td>
+                                    <td>@(offer.ExpirationDate?.ToString(Const.Formats.Date) ?? "-")</td>
+                                    <td>@(offer.Position)</td>
+                                    <td>
+                                        <div class="buttons is-right">
+                                            @if (canEdit)
+                                            {
+                                                <a class="button is-success edit-offer-button" data-id="@offer.Id">
+                                                    @Localizer["edit"]
+                                                </a>
+                                            }
+                                            @if (canDelete)
+                                            {
+                                                <a class="button is-danger delete-offer-button" data-id="@offer.Id">
+                                                    @Localizer["delete"]
+                                                </a>
+                                            }
+                                        </div>
+                                    </td>
+                                    <td style="display: none;">
+                                        <div id="@offer.Id" data-arabic-title="@offer.ArabicTitle" data-english-title="@offer.EnglishTitle"
+                                             data-arabic-description="@offer.ArabicDescription" data-english-description="@offer.EnglishDescription"
+                                             data-discount-type="@offer.DiscountType" data-amount="@offer.Amount"
+                                             data-amount-type="@offer.AmountType" data-usage-limit="@offer.UsageLimit"
+                                             data-remaining-usage="@offer.RemainingUsage" data-purchase-amount="@offer.PurchaseAmount"
+                                             data-offer-start-time="@offer.OfferStartTime?.ToString(Const.Formats.Html5DateTime)"
+                                             data-offer-end-time="@offer.OfferEndTime?.ToString(Const.Formats.Html5DateTime)"
+                                             data-beginning-date="@offer.BeginningDate?.ToString(Const.Formats.Html5DateTime)"
+                                             data-expiration-date="@offer.ExpirationDate?.ToString(Const.Formats.Html5DateTime)"
+                                             data-target-stores="@(await JsonConvertUtils.SerializeAsync(offer.TargetStores))"
+                                             data-target-clients="@(await JsonConvertUtils.SerializeAsync(offer.TargetClients))"
+                                             data-client-daily-limit="@offer.ClientDailyLimit"
+                                             data-is-active="@offer.IsActive"
+                                             data-position="@offer.Position">
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="container pagination-container">
+                <nav aria-label="pagination">
+                    @{
+                        string pageUrl = Url.PageLink(pageName: "/Stores/Offers", values: new
+                        {
+                            area = "Admins"
+                        });
+
+                        @Html.PagedListPager((IPagedList)Model.ViewModel.PagedItems, (int page) =>
+                    {
+                    string finalUrl = QueryHelpers.AddQueryString(pageUrl, new Dictionary<string, string> {
+                    { "page" , page.ToString(CultureInfo.InvariantCulture)},
+                    { "pageSize" , Model.PageSize.ToString(CultureInfo.InvariantCulture)},
+                    { "filter" , Model.Search ?? "" }
+                    });
+
+                    return finalUrl;
+                    }, PaginationRenderOptions)
+                    }
+                </nav>
+            </div>
+        </div>
+    </div>
+</section>
+@{
+    var discountsTypes = new[] {
+        new { Value = DiscountTargetType.DeliveryPrice, Text = Localizer["deliveryPriceDiscount"] },
+        new { Value = DiscountTargetType.ProductsPrice, Text = Localizer["productsPriceDiscount"] },
+        new { Value = DiscountTargetType.TotalPrice, Text = Localizer["totalPriceDiscount"] },
+    };
+
+    var amountTypes = new[] {
+        new { Value = DiscountAmountType.Value, Text = Localizer["fixedValue"] },
+        new { Value = DiscountAmountType.Percentage, Text = Localizer["percentage"] },
+        new { Value = DiscountAmountType.FixedPrice, Text = Localizer["fixedPrice"] },
+    };
+}
+@if (canAdd)
+{
+    <!-- Add Dialog Start -->
+    <div id="add-offer-dialog" class="modal">
+        <div class="modal-background jb-modal-close"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">@Localizer["addOffer"]</p>
+                <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+            </header>
+            <form id="add-offer-form" method="post" asp-page-handler="Add" data-ajax="true" data-ajax-method="post" data-ajax-begin="onBegin" data-ajax-success="onAddSuccess" data-ajax-failure="onFailure" data-ajax-complete="onComplete">
+                <section class="modal-card-body">
+                    <div class="content has-text-danger validation-summary-errors"></div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["position"]</label>
+                            <input class="input" type="number" asp-for="AddOfferViewModel.Position" required min="1" />
+                            <span asp-validation-for="AddOfferViewModel.Position" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["arabicTitle"]</label>
+                            <input class="input" type="text" asp-for="AddOfferViewModel.ArabicTitle" required autofocus />
+                            <span asp-validation-for="AddOfferViewModel.ArabicTitle" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["englishTitle"]</label>
+                            <input class="input" type="text" asp-for="AddOfferViewModel.EnglishTitle" required />
+                            <span asp-validation-for="AddOfferViewModel.EnglishTitle" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["arabicDescription"]</label>
+                            <input class="input" type="text" asp-for="AddOfferViewModel.ArabicDescription" />
+                            <span asp-validation-for="AddOfferViewModel.ArabicDescription" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["englishDescription"]</label>
+                            <input class="input" type="text" asp-for="AddOfferViewModel.EnglishDescription" />
+                            <span asp-validation-for="AddOfferViewModel.EnglishDescription" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["discountType"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="AddOfferViewModel.DiscountType" asp-items="@(new SelectList(discountsTypes, "Value", "Text"))" required>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["type"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="AddOfferViewModel.AmountType" asp-items="@(new SelectList(amountTypes, "Value", "Text"))" required>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["amount"]</label>
+                            <input class="input" type="number" asp-for="AddOfferViewModel.Amount" min="0" step="1.00" required />
+                            <span asp-validation-for="AddOfferViewModel.Amount" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["usageLimit"]</label>
+                            <input class="input" type="number" asp-for="AddOfferViewModel.UsageLimit" min="1" />
+                            <span asp-validation-for="AddOfferViewModel.UsageLimit" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["purchaseAmount"]</label>
+                            <input class="input" type="number" asp-for="AddOfferViewModel.PurchaseAmount" min="0.01" step="1.00" />
+                            <span asp-validation-for="AddOfferViewModel.PurchaseAmount" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["stores"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="AddOfferViewModel.TargetStores">
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["clients"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="AddOfferViewModel.TargetClients">
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["offerStartTime"]</label>
+                            <input class="input" type="time" asp-for="AddOfferViewModel.OfferStartTime" />
+                            <span asp-validation-for="AddOfferViewModel.OfferStartTime" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["offerEndTime"]</label>
+                            <input class="input" type="time" asp-for="AddOfferViewModel.OfferEndTime" />
+                            <span asp-validation-for="AddOfferViewModel.OfferEndTime" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["beginningDate"]</label>
+                            <input class="input" type="datetime-local" asp-for="AddOfferViewModel.BeginningDate" />
+                            <span asp-validation-for="AddOfferViewModel.BeginningDate" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["expirationDate"]</label>
+                            <input class="input" type="datetime-local" asp-for="AddOfferViewModel.ExpirationDate" />
+                            <span asp-validation-for="AddOfferViewModel.ExpirationDate" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["clientDailyLimit"]</label>
+                            <input class="input" type="number" asp-for="AddOfferViewModel.ClientDailyLimit" min="1" />
+                            <span asp-validation-for="AddOfferViewModel.ClientDailyLimit" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control switch-control">
+                            <label class="switch is-rounded">
+                                <input type="checkbox" asp-for="AddOfferViewModel.IsActive">
+                                <span class="check"></span>
+                                <span class="control-label">@Localizer["status"]</span>
+                            </label>
+                        </div>
+                    </div>
+                </section>
+                <footer class="modal-card-foot">
+                    <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                    <button class="button is-primary jb-modal-save" type="submit">@Localizer["save"]</button>
+                </footer>
+            </form>
+        </div>
+        <button class="modal-close is-large" aria-label="close"></button>
+    </div>
+    <!-- Add Dialog End -->
+}
+@if (canEdit)
+{
+    <!-- Edit Dialog Start -->
+    <div id="edit-offer-dialog" class="modal">
+        <div class="modal-background jb-modal-close"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">@Localizer["editOffer"]</p>
+                <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+            </header>
+            <form id="edit-offer-form" method="post" asp-page-handler="Edit" data-ajax="true" data-ajax-method="post" data-ajax-begin="onBegin" data-ajax-success="onEditSuccess" data-ajax-failure="onFailure" data-ajax-complete="onComplete">
+                <section class="modal-card-body">
+                    <div class="content has-text-danger validation-summary-errors"></div>
+                    <input asp-for="EditOfferViewModel.Id" type="hidden" />
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["position"]</label>
+                            <input class="input" type="number" asp-for="EditOfferViewModel.Position" required min="1" />
+                            <span asp-validation-for="EditOfferViewModel.Position" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["arabicTitle"]</label>
+                            <input class="input" type="text" asp-for="EditOfferViewModel.ArabicTitle" required autofocus />
+                            <span asp-validation-for="EditOfferViewModel.ArabicTitle" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["englishTitle"]</label>
+                            <input class="input" type="text" asp-for="EditOfferViewModel.EnglishTitle" required />
+                            <span asp-validation-for="EditOfferViewModel.EnglishTitle" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["arabicDescription"]</label>
+                            <input class="input" type="text" asp-for="EditOfferViewModel.ArabicDescription" />
+                            <span asp-validation-for="EditOfferViewModel.ArabicDescription" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["englishDescription"]</label>
+                            <input class="input" type="text" asp-for="EditOfferViewModel.EnglishDescription" />
+                            <span asp-validation-for="EditOfferViewModel.EnglishDescription" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["discountType"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="EditOfferViewModel.DiscountType" asp-items="@(new SelectList(discountsTypes, "Value", "Text"))" required>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["type"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="EditOfferViewModel.AmountType" asp-items="@(new SelectList(amountTypes, "Value", "Text"))" required>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["amount"]</label>
+                            <input class="input" type="number" asp-for="EditOfferViewModel.Amount" min="0" step="0.01" required />
+                            <span asp-validation-for="EditOfferViewModel.Amount" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["purchaseAmount"]</label>
+                            <input class="input" type="number" asp-for="EditOfferViewModel.PurchaseAmount" min="0.01" step="1.00" />
+                            <span asp-validation-for="EditOfferViewModel.PurchaseAmount" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["usageLimit"]</label>
+                            <input class="input" type="number" asp-for="EditOfferViewModel.UsageLimit" min="1" />
+                            <span asp-validation-for="EditOfferViewModel.UsageLimit" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["stores"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="EditOfferViewModel.TargetStores">
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["clients"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="EditOfferViewModel.TargetClients">
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["clientDailyLimit"]</label>
+                            <input class="input" type="number" asp-for="EditOfferViewModel.ClientDailyLimit" min="1" />
+                            <span asp-validation-for="EditOfferViewModel.ClientDailyLimit" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["offerStartTime"]</label>
+                            <input class="input" type="time" asp-for="EditOfferViewModel.OfferStartTime" />
+                            <span asp-validation-for="EditOfferViewModel.OfferStartTime" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["offerEndTime"]</label>
+                            <input class="input" type="time" asp-for="EditOfferViewModel.OfferEndTime" />
+                            <span asp-validation-for="EditOfferViewModel.OfferEndTime" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["beginningDate"]</label>
+                            <input class="input" type="datetime-local" asp-for="EditOfferViewModel.BeginningDate" />
+                            <span asp-validation-for="EditOfferViewModel.BeginningDate" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["expirationDate"]</label>
+                            <input class="input" type="datetime-local" asp-for="EditOfferViewModel.ExpirationDate" />
+                            <span asp-validation-for="EditOfferViewModel.ExpirationDate" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control switch-control">
+                            <label class="switch is-rounded">
+                                <input type="checkbox" asp-for="EditOfferViewModel.IsActive">
+                                <span class="check"></span>
+                                <span class="control-label">@Localizer["status"]</span>
+                            </label>
+                        </div>
+                    </div>
+                </section>
+                <footer class="modal-card-foot">
+                    <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                    <button class="button is-primary jb-modal-save" type="submit">@Localizer["save"]</button>
+                </footer>
+            </form>
+        </div>
+        <button class="modal-close is-large jb-modal-close" aria-label="close"></button>
+    </div>
+    <!-- Edit Dialogs End -->
+}
+@if (canDelete)
+{
+    <!-- Delete Dialog Start -->
+    <div id="delete-offer-dialog" class="modal">
+        <div class="modal-background jb-modal-close"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">@Localizer["confirmDelete"]</p>
+                <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+            </header>
+            <section class="modal-card-body">
+                <p>@Localizer["confirmDeleteOffer"] <b id="deleted-offer-title"></b></p>
+            </section>
+            <footer class="modal-card-foot">
+                <form method="post" asp-page-handler="Delete">
+                    <input name="Id" type="hidden" />
+                    <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                    <button class="button is-danger jb-modal-close confirm-delete-coupon-button" type="submit">@Localizer["delete"]</button>
+                </form>
+            </footer>
+        </div>
+        <button class="modal-close is-large jb-modal-close" aria-label="close"></button>
+    </div>
+    <!-- Delete Dialog End -->
+}

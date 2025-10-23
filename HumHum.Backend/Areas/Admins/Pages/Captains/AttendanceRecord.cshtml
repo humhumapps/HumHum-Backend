@@ -1,0 +1,138 @@
+﻿@page
+@model HumHum.Backend.Areas.Admins.Pages.Captains.AttendanceRecordModel
+@section Styles {
+    <link href="/lib/select2/css/select2.min.css" rel="stylesheet" type="text/css">
+    <stylesheet area="admins/captains" name="attendance-record" />
+}
+@section Scripts {
+    <script src="/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script src="/lib/jquery-unobtrusive-ajax/jquery.unobtrusive-ajax.min.js"></script>
+    <script src="/lib/moment-js/moment.min.js"></script>
+    <script src="@Html.Raw(Model.IsRightToLeft() ? "/lib/select2/js/i18n/ar.js" : "/lib/select2/js/i18n/en.js")"></script>
+    <app-script area="admins/captains" name="attendance-record"></app-script>
+}
+@{
+    ViewData["Title"] = Localizer["attendanceRecord"];
+    var adminPanelViwModel = new AdminPanelViewModel() { Admin = Model.Admin };
+}
+<partial name="../Shared/_AdminPanel.cshtml" model="adminPanelViwModel" />
+<section class="section is-title-bar">
+    <div class="level">
+        <div class="level-left">
+            <div class="level-item">
+                <ul>
+                    <li><a asp-page="/Captains/Index">@Localizer["captains"]</a></li>
+                    <li><a asp-page="/Captains/AttendanceRecord" asp-route-id="@Model.Id">@Localizer["attendanceRecord"]</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="hero is-hero-bar">
+    <div class="hero-body">
+        <div class="level">
+            <div class="level-left">
+                <div class="level-item">
+                    <h3 class="subtitle">
+                        @Model.Captain.Name
+                    </h3>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="section is-main-section">
+    <div class="card has-table has-mobile-sort-spaced">
+        <form method="get">
+            <input name="id" value="@Model.Id" type="hidden" />
+            <div class="level table-header">
+                <div class="level-left">
+                    <div class="level-item">
+                        <div class="select">
+                            <select id="page-size-select" name="pageSize" asp-items="@(new SelectList(new int[] { 10, 25, 50, 100 }, Model.PageSize))">
+                            </select>
+                        </div>
+                    </div>
+                    <div class="level-item">
+                        <label>@Localizer["from"]</label>
+                        <input class="input" type="datetime-local" asp-for="@Model.From" />
+                    </div>
+                    <div class="level-item">
+                        <label>@Localizer["to"]</label>
+                        <input class="input" type="datetime-local" asp-for="@Model.To" />
+                    </div>
+                </div>
+                <div class="level-right">
+                    <div class="level-item">
+                        <button id="search-button" type="submit" class="button is-link">
+                            <span aria-hidden="true"></span> @Localizer["search"]
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div class="card-content">
+            <div class="table-container">
+                <table class="table is-fullwidth is-striped is-hoverable is-sortable is-bordered">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>@Localizer["type"]</th>
+                            <th>@Localizer["date"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (int i = 0; i < Model.ViewModel.Items.Count; i++)
+                        {
+                            var attendanceRecord = Model.ViewModel.Items[i];
+
+                            bool isPresence = attendanceRecord.AttendanceEvent == CaptainAttendanceEvent.Presence;
+
+                            string eventTypeTextColor;
+                            string eventType;
+
+                            if (isPresence)
+                            {
+                                eventTypeTextColor = "has-text-success";
+                                eventType = Localizer["presence"];
+                            }
+                            else
+                            {
+                                eventTypeTextColor = "has-text-danger";
+                                eventType = Localizer["absence"];
+                            }
+                            <tr>
+                                <td>@(Model.ViewModel.PagedItems.FirstItemOnPage + i)</td>
+                                <td class="@eventTypeTextColor">@eventType</td>
+                                <td data-utc-time="@attendanceRecord.EventTime.ToString("o", CultureInfo.InvariantCulture)"></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="container pagination-container">
+                <nav aria-label="pagination">
+                    @{
+                        string pageUrl = Url.PageLink(pageName: "/Captains/AttendanceRecord", values: new
+                        {
+                            area = "Admins"
+                        });
+
+                        @Html.PagedListPager((IPagedList)Model.ViewModel.PagedItems, (int page) =>
+                    {
+                    string finalUrl = QueryHelpers.AddQueryString(pageUrl, new Dictionary<string, string> {
+                    { "page" , page.ToString(CultureInfo.InvariantCulture)},
+                    { "pageSize" , Model.PageSize.ToString(CultureInfo.InvariantCulture)},
+                    { "id" , Model.Captain.Id.ToString() },
+                    { "from" , Model.From?.ToString("s", CultureInfo.InvariantCulture) ?? "" },
+                    { "to" , Model.To?.ToString("s", CultureInfo.InvariantCulture) ?? "" }
+                    });
+
+                    return finalUrl;
+                    }, PaginationRenderOptions)
+                    }
+                </nav>
+            </div>
+        </div>
+    </div>
+</section>

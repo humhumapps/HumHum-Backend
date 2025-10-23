@@ -1,0 +1,99 @@
+﻿@page
+@model HumHum.Backend.Areas.Admins.Pages.Stores.ProductsStatusModel
+@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
+@section Styles {
+    <stylesheet area="admins/stores" name="products-status" />
+}
+@{
+    ViewData["Title"] = Localizer["productsStatus"];
+    var adminPanelViwModel = new AdminPanelViewModel() { Admin = Model.Admin };
+    bool isArabic = Model.IsRightToLeft();
+    string storeTitle = isArabic ? Model.ViewModel.Store.ArabicName : Model.ViewModel.Store.EnglishName;
+    string storeTitleWithBranch = $"{storeTitle} - {Model.ViewModel.Address}";
+    var requestToken = Antiforgery.GetAndStoreTokens(Model.HttpContext).RequestToken;
+}
+<partial name="../Shared/_AdminPanel.cshtml" model="adminPanelViwModel" />
+<section class="section is-title-bar">
+    <div class="level">
+        <div class="level-left">
+            <div class="level-item">
+                <ul>
+                    <li><a asp-page="/Stores/Index">@Localizer["stores"]</a></li>
+                    <li><a asp-page="/Stores/Branches" asp-route-id="@Model.Id">@storeTitleWithBranch</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="hero is-hero-bar">
+    <div class="hero-body">
+        <div class="level">
+            <div class="level-left">
+                <div class="level-item">
+                    <h1 class="title">
+                        @storeTitleWithBranch
+                    </h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="section is-main-section">
+    <div class="card has-table has-mobile-sort-spaced">
+        <header class="card-header">
+            <p class="card-header-title">
+                <span class="icon"><i class="mdi mdi-account-multiple"></i></span>
+                @Localizer["productsStatus"]
+            </p>
+            <a asp-page="/Stores/ProductsStatus" asp-route-id="@Model.Id" class="card-header-icon">
+                <span class="icon"><i class="mdi mdi-reload"></i></span>
+            </a>
+        </header>
+        <div class="card-content">
+            <div class="content has-text-danger validation-summary-errors"></div>
+            <input id="RequestVerificationToken" type="hidden" value="@requestToken" />
+            @foreach (var productsCategory in Model.ViewModel.Products)
+            {
+                <div class="py-4">
+                    <div class="field my-0">
+                        <div class="control switch-control">
+                            <label class="switch is-rounded">
+                                <input class="products-category" type="checkbox" checked="@(productsCategory.IsAvailable)" data-category-id="@productsCategory.Id">
+                                <span class="check"></span>
+                                <span class="control-label has-text-weight-bold is-size-5">@(isArabic ? productsCategory.CategoryArabicName : productsCategory.CategoryEnglishName)</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="px-4">
+                        @foreach (var product in productsCategory.Products)
+                        {
+                            <div class="field my-0">
+                                <div class="control switch-control">
+                                    <label class="switch is-rounded">
+                                        <input class="product" type="checkbox" checked="@(product.IsAvailable)" data-category-id="@productsCategory.Id" data-product-id="@product.Id">
+                                        <span class="check"></span>
+                                        <span class="control-label">@(isArabic ? product.ArabicName : product.EnglishName)</span>
+                                    </label>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+            <div class="field is-grouped is-grouped-right">
+                <div class="control">
+                    <button id="save-button" class="button is-primary is-rounded" type="button">@Localizer["save"]</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section FooterScripts {
+    <script>
+        var branchId = '@Html.Raw(Model.ViewModel.Id)';
+        var generalErrorMessage = '@Html.Raw(Localizer["errorGeneral"])';
+    </script>
+
+    <app-script area="admins/stores" name="products-status"></app-script>
+}

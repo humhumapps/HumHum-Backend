@@ -1,0 +1,447 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="acceptedOrderAr" xml:space="preserve">
+    <value>تم قبول الطلب من المندوب {0} 😍</value>
+  </data>
+  <data name="acceptedOrderEn" xml:space="preserve">
+    <value>Order has been accepted by captain {0} 😍</value>
+  </data>
+  <data name="addedToWalletMessageAr" xml:space="preserve">
+    <value>تم إضافة {0}  {1} إلى محفظتك</value>
+  </data>
+  <data name="addedToWalletMessageEn" xml:space="preserve">
+    <value>{0} {1} has been added to your wallet</value>
+  </data>
+  <data name="applePayAr" xml:space="preserve">
+    <value>Apple Pay</value>
+  </data>
+  <data name="applePayEn" xml:space="preserve">
+    <value>Apple Pay</value>
+  </data>
+  <data name="appName" xml:space="preserve">
+    <value>HumHum | هم هم</value>
+  </data>
+  <data name="captainAccountActiveMessageAr" xml:space="preserve">
+    <value>لقد تم تفعيل حسابك بنجاح وانت الآن جاهز لإستلام الطلبات 😍</value>
+  </data>
+  <data name="captainAccountActiveMessageEn" xml:space="preserve">
+    <value>Your account has been successfully activated and you are now ready to receive orders 😍</value>
+  </data>
+  <data name="captainAccountBlockedMessageAr" xml:space="preserve">
+    <value>تم حظر حسابك. الرجاء التواصل مع الدعم الفني</value>
+  </data>
+  <data name="captainAccountBlockedMessageEn" xml:space="preserve">
+    <value>Your account was blocked. Please contact technical support</value>
+  </data>
+  <data name="captainAccountPendingMessageAr" xml:space="preserve">
+    <value>تم تغيير حالة حسابك إلى قيد الانتظار. الرجاء التواصل مع الدعم الفني</value>
+  </data>
+  <data name="captainAccountPendingMessageEn" xml:space="preserve">
+    <value>Your account status was changed to pending approval. Please contact technical support</value>
+  </data>
+  <data name="captainAvailabilityChangeMessageAr" xml:space="preserve">
+    <value>تم تغيير حالتك إلى غير متصل. لاستقبال الطلبات الرجاء الدخول إلى التطبيق و تغيير الحالة إلى متصل</value>
+  </data>
+  <data name="captainAvailabilityChangeMessageEn" xml:space="preserve">
+    <value>Your status has been changed to offline. To receive order, please open the application and change the status to online</value>
+  </data>
+  <data name="captainPayoutAr" xml:space="preserve">
+    <value>دفع مستحقات للمندوب {0}</value>
+  </data>
+  <data name="captainPayoutEn" xml:space="preserve">
+    <value>Pay dues to captain {0}</value>
+  </data>
+  <data name="captainPayoutFailedAr" xml:space="preserve">
+    <value>تعذر إرسال مستحقاتك المالية إلى حساب STC Pay الخاص بك. الرجاء التأكد من أن لديك حساب STC Pay مفعل على رقم الجوال الخاص بك المسجل لدينا أو تغيير رقم جوالك من إعدادات الحساب ثم قم بالتواصل مع الدعم الفني حتى يتم إعادة إرسال مستحقاتك المالية</value>
+  </data>
+  <data name="captainPayoutFailedEn" xml:space="preserve">
+    <value>Unable to send your dues to your STC Pay account. Please make sure that you have an active STC Pay account on your mobile number registered with us, or change your mobile number from the account settings, then contact technical support so that your dues are resent</value>
+  </data>
+  <data name="captainStcPayPayoutMessageAr" xml:space="preserve">
+    <value>تم إرسال {0}  {1} إلى حساب STC Pay الخاص بك و تم خصم المبلغ من محفظتك</value>
+  </data>
+  <data name="captainStcPayPayoutMessageEn" xml:space="preserve">
+    <value>{0} {1} have been sent to your STC Pay account and the amount has been deducted from your wallet</value>
+  </data>
+  <data name="cashAr" xml:space="preserve">
+    <value>نقداَ</value>
+  </data>
+  <data name="changedOrderCaptainAr" xml:space="preserve">
+    <value>تم تحويل الطلب رقم {0} إلى مندوب آخر</value>
+  </data>
+  <data name="changedOrderCaptainEn" xml:space="preserve">
+    <value>Order number {0} has been transferred to another captain</value>
+  </data>
+  <data name="chashEn" xml:space="preserve">
+    <value>Cash</value>
+  </data>
+  <data name="clientChoseCashAr" xml:space="preserve">
+    <value>قام العميل {0} باختيار الدفع نقداُ</value>
+  </data>
+  <data name="clientChoseCashEn" xml:space="preserve">
+    <value>Client {0} chose to pay in cash</value>
+  </data>
+  <data name="clientPaidMessageAr" xml:space="preserve">
+    <value>قام العميل {0} بالدفع باستخدام {1}</value>
+  </data>
+  <data name="clientPaidMessageEn" xml:space="preserve">
+    <value>Client {0} paid using {1}</value>
+  </data>
+  <data name="creditCardAr" xml:space="preserve">
+    <value>البطاقة الإئتمانية</value>
+  </data>
+  <data name="creditCardEn" xml:space="preserve">
+    <value>Credit card</value>
+  </data>
+  <data name="currencySymbolAr" xml:space="preserve">
+    <value>ر.س</value>
+  </data>
+  <data name="currencySymbolEn" xml:space="preserve">
+    <value>SAR</value>
+  </data>
+  <data name="deductedFromWalletMessageAr" xml:space="preserve">
+    <value>تم خصم {0}  {1} من محفظتك</value>
+  </data>
+  <data name="deductedFromWalletMessageEn" xml:space="preserve">
+    <value>{0} {1} has been deducted from your wallet</value>
+  </data>
+  <data name="finishedOrderAr" xml:space="preserve">
+    <value>تم توصيل الطلب مع هم هم لا تشيل هم</value>
+  </data>
+  <data name="finishedOrderEn" xml:space="preserve">
+    <value>The order has been delivered</value>
+  </data>
+  <data name="issuedInvoiceAr" xml:space="preserve">
+    <value>تم إصدار فاتورة من قبل المندوب {0} و جار توصيل الطلب</value>
+  </data>
+  <data name="issuedInvoiceEn" xml:space="preserve">
+    <value>An invoice has been issued by the captain {0} and the order is being delivered</value>
+  </data>
+  <data name="kilometerAr" xml:space="preserve">
+    <value>كم</value>
+  </data>
+  <data name="kilometerEn" xml:space="preserve">
+    <value>Km</value>
+  </data>
+  <data name="madaAr" xml:space="preserve">
+    <value>مدى</value>
+  </data>
+  <data name="madaEn" xml:space="preserve">
+    <value>Mada</value>
+  </data>
+  <data name="mastercardAr" xml:space="preserve">
+    <value>بطاقة Mastercard</value>
+  </data>
+  <data name="mastercardEn" xml:space="preserve">
+    <value>Mastercard</value>
+  </data>
+  <data name="newCaptainMessageAr" xml:space="preserve">
+    <value>لديك رسالة جديدة من العميل {0}</value>
+  </data>
+  <data name="newCaptainMessageEn" xml:space="preserve">
+    <value>You have a new message from client {0}</value>
+  </data>
+  <data name="newCaptainSupportMessageAr" xml:space="preserve">
+    <value>لديك رسالة جديدة من المندوب {0}</value>
+  </data>
+  <data name="newCaptainSupportMessageEn" xml:space="preserve">
+    <value>You have a new message from captain {0}</value>
+  </data>
+  <data name="newClientMessageAr" xml:space="preserve">
+    <value>لديك رسالة جديدة من المندوب {0}</value>
+  </data>
+  <data name="newClientMessageEn" xml:space="preserve">
+    <value>You have a new message from captain {0}</value>
+  </data>
+  <data name="newClientSupportMessageAr" xml:space="preserve">
+    <value>لديك رسالة جديدة من العميل {0}</value>
+  </data>
+  <data name="newClientSupportMessageEn" xml:space="preserve">
+    <value>You have a new message from client {0}</value>
+  </data>
+  <data name="newEmployeeSupportMessageAr" xml:space="preserve">
+    <value>لديك رسالة جديدة من الموظف {0}</value>
+  </data>
+  <data name="newEmployeeSupportMessageEn" xml:space="preserve">
+    <value>You have a new message from employee {0}</value>
+  </data>
+  <data name="newOrderAr" xml:space="preserve">
+    <value>لديك طلب جديد</value>
+  </data>
+  <data name="newOrderEn" xml:space="preserve">
+    <value>You have new order</value>
+  </data>
+  <data name="newOrderWithDetailsAr" xml:space="preserve">
+    <value>لديك طلب من {0}. سعر التوصيل {1} {2}, المسافة {3} {4}</value>
+  </data>
+  <data name="newOrderWithDetailsEn" xml:space="preserve">
+    <value>You have an order from {0}. Delivery price {1} {2}, distance {3} {4}</value>
+  </data>
+  <data name="newSupportTicketAr" xml:space="preserve">
+    <value>شكراً لتواصلك معنا. تم فتح تذكرة دعم فني جديدة. رقم التذكرة {0}</value>
+  </data>
+  <data name="newSupportTicketEn" xml:space="preserve">
+    <value>Thank you for contacting us. A new technical support ticket has been opened. Ticket number {0}</value>
+  </data>
+  <data name="newTechnicalSupportMessageAr" xml:space="preserve">
+    <value>لديك رسالة جديدة من الدعم الفني</value>
+  </data>
+  <data name="newTechnicalSupportMessageEn" xml:space="preserve">
+    <value>You have new message from technical support</value>
+  </data>
+  <data name="newTransferredOrderAr" xml:space="preserve">
+    <value>لديك طلب جديد محول من الإدارة من {0}. سعر التوصيل {1} {2}, المسافة {3} {4}</value>
+  </data>
+  <data name="newTransferredOrderEn" xml:space="preserve">
+    <value>You have new transferred order from administration from {0}. Delivery price {1} {2}, distance {3} {4}</value>
+  </data>
+  <data name="noCaptainFoundAr" xml:space="preserve">
+    <value>لم يتم العثور على مندوب لتوصيل الطلب</value>
+  </data>
+  <data name="noCaptainFoundEn" xml:space="preserve">
+    <value>No captain was found to delivery the order</value>
+  </data>
+  <data name="noCaptainsFoundAr" xml:space="preserve">
+    <value>لم يتم العثور على سائقين بالقرب من مكان الاستلام. الرجاء المحاولة لاحقاً</value>
+  </data>
+  <data name="noCaptainsFoundEn" xml:space="preserve">
+    <value>Failed to find nearby drivers to pick up location. Please try again later</value>
+  </data>
+  <data name="noCaptainsFoundWithRefundAr" xml:space="preserve">
+    <value>لم يتم العثور على سائقين بالقرب من مكان الاستلام. الرجاء المحاولة لاحقاً. سوف يتم إعادة المبلغ إلى حسابك</value>
+  </data>
+  <data name="noCaptainsFoundWithRefundEn" xml:space="preserve">
+    <value>Failed to find nearby drivers to pick up location. Please try again later. The payment will be refunded to your account</value>
+  </data>
+  <data name="orderRefundedSuccessfullyAr" xml:space="preserve">
+    <value>تم إرسال مبلغ {0:0.00} {1} إلى حسابك بنجاح</value>
+  </data>
+  <data name="orderRefundedSuccessfullyEn" xml:space="preserve">
+    <value>Amount {0:0.00} {1} has been successfully sent to your account</value>
+  </data>
+  <data name="orderWasCancelledAr" xml:space="preserve">
+    <value>تم إلغاء الطلب رقم {0} 🙁</value>
+  </data>
+  <data name="orderWasCancelledEn" xml:space="preserve">
+    <value>Order with number {0} was cancelled 🙁</value>
+  </data>
+  <data name="orderWasCancelledWithRefundAr" xml:space="preserve">
+    <value>تم إلغاء الطلب رقم {0} 🙁. سوف يتم إعادة المبلغ إلى حسابك</value>
+  </data>
+  <data name="orderWasCancelledWithRefundEn" xml:space="preserve">
+    <value>Order with number {0} was cancelled 🙁. The payment will be refunded to your account</value>
+  </data>
+  <data name="outdatedAppMessageAr" xml:space="preserve">
+    <value>هنالك تحديث للتطبيق. الرجاء التحديث إلى آخر إصدار</value>
+  </data>
+  <data name="outdatedAppMessageEn" xml:space="preserve">
+    <value>There is an app update. Please update to the latest version</value>
+  </data>
+  <data name="pickedUpOrderAr" xml:space="preserve">
+    <value>تم استلام الطلب من قبل المندوب {0} و جار توصيله</value>
+  </data>
+  <data name="pickedUpOrderEn" xml:space="preserve">
+    <value>The order has been received by captain {0} and is being delivered</value>
+  </data>
+  <data name="stcPayAr" xml:space="preserve">
+    <value>STC Pay</value>
+  </data>
+  <data name="stcPayEn" xml:space="preserve">
+    <value>STC Pay</value>
+  </data>
+  <data name="storeCancelledOrderAr" xml:space="preserve">
+    <value>تم إلغاء الطلب من قبل المتجر</value>
+  </data>
+  <data name="storeCancelledOrderEn" xml:space="preserve">
+    <value>Order was cancelled by the store</value>
+  </data>
+  <data name="storeCancelledOrderWithRefundAr" xml:space="preserve">
+    <value>تم إلغاء الطلب من قبل المتجر. سوف يتم إعادة المبلغ إلى حسابك</value>
+  </data>
+  <data name="storeCancelledOrderWithRefundEn" xml:space="preserve">
+    <value>Order was cancelled by the store. The payment will be refunded to your account</value>
+  </data>
+  <data name="storeDidNotReceiveGrubtechOrderAr" xml:space="preserve">
+    <value>لم يتم استقبال الطلب من قبل الفرع المسجل لدى Grubtech</value>
+  </data>
+  <data name="storeDidNotReceiveGrubtechOrderEn" xml:space="preserve">
+    <value>Order wasn't received by the branch which is registered at Grubtech</value>
+  </data>
+  <data name="storeRejectedOrderAr" xml:space="preserve">
+    <value>لم يتم قبول الطلب من قبل المتجر. الرجاء المحاولة لاحقاً</value>
+  </data>
+  <data name="storeRejectedOrderEn" xml:space="preserve">
+    <value>Failed to find nearby drivers to pick up location. Please try again later</value>
+  </data>
+  <data name="storeRejectedOrderWithRefundAr" xml:space="preserve">
+    <value>لم يتم قبول الطلب من قبل المتجر. الرجاء المحاولة لاحقاً. سوف يتم إعادة المبلغ إلى حسابك</value>
+  </data>
+  <data name="storeRejectedOrderWithRefundEn" xml:space="preserve">
+    <value>Order wasn't accepted by store. Please try again later. The payment will be refunded to your account</value>
+  </data>
+  <data name="supportTicketWasClosedAr" xml:space="preserve">
+    <value>تم اغلاق تذكرة الدعم الفني و سعدنا بتواصلك معنا ونتمنى أن تنال خدمتنا رضائكم</value>
+  </data>
+  <data name="supportTicketWasClosedEn" xml:space="preserve">
+    <value>The technical support ticket has been closed, and we are pleased to contact you, and we hope that you are satisfied with our service</value>
+  </data>
+  <data name="telegramNewCaptainSupportTicketAr" xml:space="preserve">
+    <value>هنالك تذكر دعم فني جديدة من مندوب:
+رقم التذكرة: {0}
+اسم المندوب: {1}
+رقم المندوب: {2}
+
+رابط التذكرة: {3}
+
+رابط تفاصيل المندوب: {4}</value>
+  </data>
+  <data name="telegramNewClientSupportTicketAr" xml:space="preserve">
+    <value>هنالك تذكر دعم فني جديدة من عميل:
+رقم التذكرة: {0}
+اسم العميل: {1}
+رقم العميل: {2}
+
+رابط التذكرة: {3}
+
+رابط تفاصيل العميل: {4}</value>
+  </data>
+  <data name="telegramNewOrderMessageAr" xml:space="preserve">
+    <value>هنالك طلب جديد (قيد الانتظار):
+رقم الطلب: {0}
+اسم العميل: {1}
+رقم العميل: {2}
+
+رابط تفاصيل الطلب: {3}
+
+رابط تفاصيل العميل: {4}</value>
+  </data>
+  <data name="transferredOrderAr" xml:space="preserve">
+    <value>تم تحويل طلب إليك من قبل الإدارة. الرجاء توصيل الطلب في أقرب وقت ممكن</value>
+  </data>
+  <data name="transferredOrderEn" xml:space="preserve">
+    <value>A order has been transferred to you by the administration. Please deliver the order as soon as possible</value>
+  </data>
+  <data name="visaAr" xml:space="preserve">
+    <value>بطاقة Visa</value>
+  </data>
+  <data name="visaEn" xml:space="preserve">
+    <value>Visa card</value>
+  </data>
+</root>

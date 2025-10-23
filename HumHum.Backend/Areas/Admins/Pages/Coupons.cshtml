@@ -1,0 +1,506 @@
+﻿@page
+@model HumHum.Backend.Areas.Admins.Pages.CouponsModel
+@section Styles {
+    <link href="/lib/select2/css/select2.min.css" rel="stylesheet" type="text/css">
+    <stylesheet area="admins" name="coupons" />
+}
+@section Scripts {
+    <script src="/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script src="/lib/jquery-unobtrusive-ajax/jquery.unobtrusive-ajax.min.js"></script>
+    <script src="/lib/select2/js/select2.full.min.js"></script>
+    <script src="@Html.Raw(Model.IsRightToLeft() ? "/lib/select2/js/i18n/ar.js" : "/lib/select2/js/i18n/en.js")"></script>
+    <script src="/lib/moment-js/moment.min.js"></script>
+
+    <app-script area="admins" name="coupons"></app-script>
+}
+@{
+    ViewData["Title"] = Localizer["coupons"];
+    var adminPanelViwModel = new AdminPanelViewModel() { Admin = Model.Admin };
+}
+<partial name="Shared/_AdminPanel.cshtml" model="adminPanelViwModel" />
+<section class="section is-title-bar">
+    <div class="level">
+        <div class="level-left">
+            <div class="level-item">
+                <ul>
+                    <li><a asp-page="/Index">@Localizer["dashboard"]</a></li>
+                    <li><a asp-page="/Coupons">@Localizer["coupons"]</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="hero is-hero-bar">
+    <div class="hero-body">
+        <div class="level">
+            <div class="level-left">
+                <div class="level-item">
+                    <h1 class="title">
+                        @Localizer["dashboard"]
+                    </h1>
+                </div>
+            </div>
+            @{
+                bool canAdd = Model.Admin.CanAdd(Admin.CouponsPermission);
+            }
+            @if (canAdd)
+            {
+                <div class="level-right">
+                    <div class="level-item">
+                        <div class="buttons is-right">
+                            <a id="new-button" class="button is-medium is-primary">
+                                <span class="icon">
+                                    <i class="mdi mdi-plus"></i>
+                                </span>
+                                <span>@Localizer["new"]</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+<section class="section is-main-section">
+    <div class="card has-table has-mobile-sort-spaced">
+        <form method="get">
+            <div class="level table-header">
+                <div class="level-left">
+                    <div class="level-item">
+                        <div class="select">
+                            <select id="page-size-select" name="pageSize" asp-items="@(new SelectList(new int[] { 10, 25, 50, 100 }, Model.PageSize))">
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="level-right">
+                    <div class="level-item">
+                        <input id="search-field" name="search" class="input" value="@Model.Search" />
+                    </div>
+                    <div class="level-item">
+                        <button id="search-button" type="submit" class="button is-link">
+                            <span aria-hidden="true"></span> @Localizer["search"]
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div class="card-content">
+            <div class="table-container">
+                <table class="table is-fullwidth is-striped is-hoverable is-sortable is-bordered">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>@Localizer["serialNumber"]</th>
+                            <th>@Localizer["status"]</th>
+                            <th>@Localizer["discountType"]</th>
+                            <th>@Localizer["amount"]</th>
+                            <th>@Localizer["type"]</th>
+                            <th>@Localizer["usageLimit"]</th>
+                            <th>@Localizer["purchaseAmount"]</th>
+                            <th>@Localizer["remaining"]</th>
+                            <th>@Localizer["cashback"]</th>
+                            <th>@Localizer["newClients"]</th>
+                            <th>@Localizer["beginningDate"]</th>
+                            <th>@Localizer["expirationDate"]</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            bool canEdit = Model.Admin.CanWrite(Admin.CouponsPermission);
+                            bool canDelete = Model.Admin.CanDelete(Admin.CouponsPermission);
+
+                            for (int i = 0; i < Model.ViewModel.Items.Count; i++)
+                            {
+                                var coupon = Model.ViewModel.Items[i];
+
+                                string statusText, statusTextColorClass;
+
+                                if (coupon.IsActive)
+                                {
+                                    statusText = "active";
+                                    statusTextColorClass = "has-text-success";
+                                }
+                                else
+                                {
+                                    statusText = "inactive";
+                                    statusTextColorClass = "has-text-danger";
+                                }
+
+                                string discountType;
+
+                                switch (coupon.DiscountType)
+                                {
+                                    case DiscountTargetType.DeliveryPrice:
+                                        discountType = "deliveryPriceDiscount";
+                                        break;
+                                    case DiscountTargetType.ProductsPrice:
+                                        discountType = "productsPriceDiscount";
+                                        break;
+                                    case DiscountTargetType.TotalPrice:
+                                        discountType = "totalPriceDiscount";
+                                        break;
+                                    default:
+                                        discountType = "";
+                                        break;
+                                }
+
+                                string discountAmountType;
+
+                                switch (coupon.AmountType)
+                                {
+                                    case DiscountAmountType.Value:
+                                        discountAmountType = "fixedValue";
+                                        break;
+                                    case DiscountAmountType.Percentage:
+                                        discountAmountType = "percentage";
+                                        break;
+                                    case DiscountAmountType.FixedPrice:
+                                        discountAmountType = "fixedPrice";
+                                        break;
+                                    default:
+                                        discountAmountType = "";
+                                        break;
+                                }
+
+                                <tr>
+                                    <td>@(Model.ViewModel.PagedItems.FirstItemOnPage + i)</td>
+                                    <td>@coupon.SerialNumber</td>
+                                    <td class="@statusTextColorClass">@Localizer[statusText]</td>
+                                    <td>@Localizer[discountType]</td>
+                                    <td>@coupon.Amount</td>
+                                    <td>@(Localizer[discountAmountType])</td>
+                                    <td>@coupon.UsageLimit</td>
+                                    <td>@coupon.PurchaseAmount</td>
+                                    <td>@coupon.RemainingUsage</td>
+                                    <td>@(Localizer[coupon.IsCashback ? "yes" : "no"])</td>
+                                    <td>@(Localizer[coupon.IsForNewClients ? "yes" : "no"])</td>
+                                    <td>@(coupon.BeginningDate?.ToString(Const.Formats.Date) ?? "-")</td>
+                                    <td>@(coupon.ExpirationDate?.ToString(Const.Formats.Date) ?? "-")</td>
+                                    <td>
+                                        <div class="buttons is-right">
+                                            @if (canEdit)
+                                            {
+                                                <a class="button is-success edit-coupon-button" data-id="@coupon.Id">
+                                                    @Localizer["edit"]
+                                                </a>
+                                            }
+                                            @if (canDelete)
+                                            {
+                                                <a class="button is-danger delete-coupon-button" data-id="@coupon.Id">
+                                                    @Localizer["delete"]
+                                                </a>
+                                            }
+                                        </div>
+                                    </td>
+                                    <td style="display: none;">
+                                        <div id="@coupon.Id" data-serial-number="@coupon.SerialNumber"
+                                             data-discount-type="@coupon.DiscountType"
+                                             data-amount="@coupon.Amount"
+                                             data-amount-type="@coupon.AmountType" data-usage-limit="@coupon.UsageLimit"
+                                             data-remaining-usage="@coupon.RemainingUsage" data-purchase-amount="@coupon.PurchaseAmount"
+                                             data-is-cashback="@(coupon.IsCashback ? "true" : "false")"
+                                             data-is-for-new-clients="@(coupon.IsForNewClients ? "true" : "false")"
+                                             data-beginning-date="@coupon.BeginningDate?.ToString(Const.Formats.Html5DateTime)"
+                                             data-expiration-date="@coupon.ExpirationDate?.ToString(Const.Formats.Html5DateTime)"
+                                             data-target-stores="@(await JsonConvertUtils.SerializeAsync(coupon.TargetStores))"
+                                             data-is-active="@coupon.IsActive"></div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="container pagination-container">
+                <nav aria-label="pagination">
+                    @{
+                        string pageUrl = Url.PageLink(pageName: "/Coupons", values: new
+                        {
+                            area = "Admins"
+                        });
+
+                        @Html.PagedListPager((IPagedList)Model.ViewModel.PagedItems, (int page) =>
+                    {
+                    string finalUrl = QueryHelpers.AddQueryString(pageUrl, new Dictionary<string, string> {
+                    { "page" , page.ToString(CultureInfo.InvariantCulture)},
+                    { "pageSize" , Model.PageSize.ToString(CultureInfo.InvariantCulture)},
+                    { "filter" , Model.Search ?? "" }
+                    });
+
+                    return finalUrl;
+                    }, PaginationRenderOptions)
+                    }
+                </nav>
+            </div>
+        </div>
+    </div>
+</section>
+@{
+    var discountsTypes = new[] {
+        new { Value = DiscountTargetType.DeliveryPrice, Text = Localizer["deliveryPriceDiscount"] },
+        new { Value = DiscountTargetType.ProductsPrice, Text = Localizer["productsPriceDiscount"] },
+        new { Value = DiscountTargetType.TotalPrice, Text = Localizer["totalPriceDiscount"] },
+    };
+
+    var amountTypes = new[] {
+        new { Value = DiscountAmountType.Value, Text = Localizer["fixedValue"] },
+        new { Value = DiscountAmountType.Percentage, Text = Localizer["percentage"] },
+        new { Value = DiscountAmountType.FixedPrice, Text = Localizer["fixedPrice"] },
+    };
+}
+@if (canAdd)
+{
+    <!-- Add Dialog Start -->
+    <div id="add-coupon-dialog" class="modal">
+        <div class="modal-background jb-modal-close"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">@Localizer["addCoupon"]</p>
+                <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+            </header>
+            <form id="add-coupon-form" method="post" asp-page-handler="Add" data-ajax="true" data-ajax-method="post" data-ajax-begin="onBegin" data-ajax-success="onAddSuccess" data-ajax-failure="onFailure" data-ajax-complete="onComplete">
+                <section class="modal-card-body">
+                    <div class="content has-text-danger validation-summary-errors"></div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["serialNumber"]</label>
+                            <input class="input" type="text" asp-for="AddCouponViewModel.SerialNumber" required autofocus />
+                            <span asp-validation-for="AddCouponViewModel.SerialNumber" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["discountType"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="AddCouponViewModel.DiscountType" asp-items="@(new SelectList(discountsTypes, "Value", "Text"))" required>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["type"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="AddCouponViewModel.AmountType" asp-items="@(new SelectList(amountTypes, "Value", "Text"))" required>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["amount"]</label>
+                            <input class="input" type="number" asp-for="AddCouponViewModel.Amount" min="0" step="1.00" required />
+                            <span asp-validation-for="AddCouponViewModel.Amount" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["usageLimit"]</label>
+                            <input class="input" type="number" asp-for="AddCouponViewModel.UsageLimit" min="1" />
+                            <span asp-validation-for="AddCouponViewModel.UsageLimit" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["purchaseAmount"]</label>
+                            <input class="input" type="number" asp-for="AddCouponViewModel.PurchaseAmount" min="0.01" step="1.00" />
+                            <span asp-validation-for="AddCouponViewModel.PurchaseAmount" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="AddCouponViewModel.IsCashback" checked="@(Model.AddCouponViewModel.IsCashback)" />
+                            <label asp-for="AddCouponViewModel.IsCashback">@Localizer["isCashback"]</label>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="AddCouponViewModel.IsForNewClients" checked="@(Model.AddCouponViewModel.IsForNewClients)" />
+                            <label asp-for="AddCouponViewModel.IsForNewClients">@Localizer["isForNewClients"]</label>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["stores"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="AddCouponViewModel.TargetStores">
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["beginningDate"]</label>
+                            <input class="input" type="datetime-local" asp-for="AddCouponViewModel.BeginningDate" />
+                            <span asp-validation-for="AddCouponViewModel.BeginningDate" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["expirationDate"]</label>
+                            <input class="input" type="datetime-local" asp-for="AddCouponViewModel.ExpirationDate" />
+                            <span asp-validation-for="AddCouponViewModel.ExpirationDate" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control switch-control">
+                            <label class="switch is-rounded">
+                                <input type="checkbox" asp-for="AddCouponViewModel.IsActive">
+                                <span class="check"></span>
+                                <span class="control-label">@Localizer["status"]</span>
+                            </label>
+                        </div>
+                    </div>
+                </section>
+                <footer class="modal-card-foot">
+                    <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                    <button class="button is-primary jb-modal-save" type="submit">@Localizer["save"]</button>
+                </footer>
+            </form>
+        </div>
+        <button class="modal-close is-large" aria-label="close"></button>
+    </div>
+    <!-- Add Dialog End -->
+}
+@if (canEdit)
+{
+    <!-- Edit Dialog Start -->
+    <div id="edit-coupon-dialog" class="modal">
+        <div class="modal-background jb-modal-close"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">@Localizer["editCoupon"]</p>
+                <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+            </header>
+            <form id="edit-coupon-form" method="post" asp-page-handler="Edit" data-ajax="true" data-ajax-method="post" data-ajax-begin="onBegin" data-ajax-success="onEditSuccess" data-ajax-failure="onFailure" data-ajax-complete="onComplete">
+                <section class="modal-card-body">
+                    <div class="content has-text-danger validation-summary-errors"></div>
+                    <input asp-for="EditCouponViewModel.Id" type="hidden" />
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["serialNumber"]</label>
+                            <input class="input" type="text" asp-for="EditCouponViewModel.SerialNumber" required autofocus />
+                            <span asp-validation-for="EditCouponViewModel.SerialNumber" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["discountType"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="EditCouponViewModel.DiscountType" asp-items="@(new SelectList(discountsTypes, "Value", "Text"))" required>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["type"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="EditCouponViewModel.AmountType" asp-items="@(new SelectList(amountTypes, "Value", "Text"))" required>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["amount"]</label>
+                            <input class="input" type="number" asp-for="EditCouponViewModel.Amount" min="0" step="0.01" required />
+                            <span asp-validation-for="EditCouponViewModel.Amount" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["usageLimit"]</label>
+                            <input class="input" type="number" asp-for="EditCouponViewModel.UsageLimit" min="1" />
+                            <span asp-validation-for="EditCouponViewModel.UsageLimit" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["purchaseAmount"]</label>
+                            <input class="input" type="number" asp-for="EditCouponViewModel.PurchaseAmount" min="0.01" step="1.00" />
+                            <span asp-validation-for="EditCouponViewModel.PurchaseAmount" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="EditCouponViewModel.IsCashback" />
+                            <label asp-for="EditCouponViewModel.IsCashback">@Localizer["isCashback"]</label>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="EditCouponViewModel.IsForNewClients" />
+                            <label asp-for="EditCouponViewModel.IsForNewClients">@Localizer["isForNewClients"]</label>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["stores"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="EditCouponViewModel.TargetStores">
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["beginningDate"]</label>
+                            <input class="input" type="datetime-local" asp-for="EditCouponViewModel.BeginningDate" />
+                            <span asp-validation-for="EditCouponViewModel.BeginningDate" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["expirationDate"]</label>
+                            <input class="input" type="datetime-local" asp-for="EditCouponViewModel.ExpirationDate" />
+                            <span asp-validation-for="EditCouponViewModel.ExpirationDate" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control switch-control">
+                            <label class="switch is-rounded">
+                                <input type="checkbox" asp-for="EditCouponViewModel.IsActive">
+                                <span class="check"></span>
+                                <span class="control-label">@Localizer["status"]</span>
+                            </label>
+                        </div>
+                    </div>
+                </section>
+                <footer class="modal-card-foot">
+                    <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                    <button class="button is-primary jb-modal-save" type="submit">@Localizer["save"]</button>
+                </footer>
+            </form>
+        </div>
+        <button class="modal-close is-large jb-modal-close" aria-label="close"></button>
+    </div>
+    <!-- Edit Dialogs End -->
+}
+@if (canDelete)
+{
+    <!-- Delete Dialog Start -->
+    <div id="delete-coupon-dialog" class="modal">
+        <div class="modal-background jb-modal-close"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">@Localizer["confirmDelete"]</p>
+                <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+            </header>
+            <section class="modal-card-body">
+                <p>@Localizer["confirmDeleteCoupon"] <b id="deleted-coupon-serial-number"></b></p>
+            </section>
+            <footer class="modal-card-foot">
+                <form method="post" asp-page-handler="Delete">
+                    <input name="Id" type="hidden" />
+                    <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                    <button class="button is-danger jb-modal-close confirm-delete-coupon-button" type="submit">@Localizer["delete"]</button>
+                </form>
+            </footer>
+        </div>
+        <button class="modal-close is-large jb-modal-close" aria-label="close"></button>
+    </div>
+    <!-- Delete Dialog End -->
+}

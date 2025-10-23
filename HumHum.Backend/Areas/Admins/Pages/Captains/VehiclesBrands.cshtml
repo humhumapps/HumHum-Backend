@@ -1,0 +1,213 @@
+﻿@page
+@model HumHum.Backend.Areas.Admins.Pages.Captains.VehiclesBrandsModel
+@section Styles {
+    <stylesheet area="admins/captains" name="vehicles-brands" />
+}
+@section Scripts {
+    <script src="/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script src="/lib/jquery-unobtrusive-ajax/jquery.unobtrusive-ajax.min.js"></script>
+
+    <app-script area="admins/captains" name="vehicles-brands"></app-script>
+}
+@{
+    ViewData["Title"] = Localizer["vehiclesBrands"];
+    var adminPanelViwModel = new AdminPanelViewModel() { Admin = Model.Admin };
+}
+<partial name="../Shared/_AdminPanel.cshtml" model="adminPanelViwModel" />
+<section class="section is-title-bar">
+    <div class="level">
+        <div class="level-left">
+            <div class="level-item">
+                <ul>
+                    <li><a asp-page="/Captains/VehiclesBrands">@Localizer["vehiclesBrands"]</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="hero is-hero-bar">
+    <div class="hero-body">
+        <div class="level">
+            <div class="level-left">
+                <div class="level-item">
+                    <h1 class="title">
+                        @Localizer["dashboard"]
+                    </h1>
+                </div>
+            </div>
+            @{
+                bool canAdd = Model.Admin.CanAdd(Admin.VehiclesBrandsPermission);
+            }
+            @if (canAdd)
+            {
+                <div class="level-right">
+                    <div class="level-item">
+                        <div class="buttons is-right">
+                            <a id="new-button" class="button is-medium is-primary">
+                                <span class="icon">
+                                    <i class="mdi mdi-plus"></i>
+                                </span>
+                                <span>@Localizer["new"]</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+<section class="section is-main-section">
+    <div class="card has-table has-mobile-sort-spaced">
+        <header class="card-header">
+            <p class="card-header-title">
+                <span class="icon"><i class="mdi mdi-account-multiple"></i></span>
+                @Localizer["vehiclesBrands"]
+            </p>
+            <a asp-page="/Captains/VehiclesBrands" class="card-header-icon">
+                <span class="icon"><i class="mdi mdi-reload"></i></span>
+            </a>
+        </header>
+        <div class="card-content">
+            <div class="table-container">
+
+                <table class="table is-fullwidth is-striped is-hoverable is-sortable is-bordered">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>@Localizer["name"]</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            bool canEdit = Model.Admin.CanWrite(Admin.VehiclesBrandsPermission);
+                            bool canDelete = Model.Admin.CanDelete(Admin.VehiclesBrandsPermission);
+
+                            for (int i = 0; i < Model.ViewModel.Count; i++)
+                            {
+                                var vehicleBrand = Model.ViewModel[i];
+
+                                <tr>
+                                    <td>@(i + 1)</td>
+                                    <td>@vehicleBrand.Name</td>
+                                    <td>
+                                        <div class="buttons is-right">
+                                            <div class="level-item">
+                                                <a class="button is-link show-models-button" asp-page="/Captains/VehiclesModels" asp-route-id="@vehicleBrand.Id" target="_blank">
+                                                    @Localizer["vehicleBrandModels"]
+                                                </a>
+                                            </div>
+                                            @if (canEdit)
+                                            {
+                                                <a class="button is-success edit-vehicle-brand-button" data-id="@vehicleBrand.Id">
+                                                    @Localizer["edit"]
+                                                </a>
+                                            }
+                                            @if (canDelete)
+                                            {
+                                                <a class="button is-danger delete-vehicle-brand-button" data-id="@vehicleBrand.Id">
+                                                    @Localizer["delete"]
+                                                </a>
+                                            }
+                                        </div>
+                                    </td>
+                                    <td style="display: none;">
+                                        <div id="@vehicleBrand.Id" data-name="@vehicleBrand.Name"></div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+@if (canAdd)
+{
+    <!-- Add Dialog Start -->
+    <div id="add-vehicle-brand-dialog" class="modal">
+        <div class="modal-background jb-modal-close"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">@Localizer["addVehicleBrand"]</p>
+                <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+            </header>
+            <form id="add-vehicle-brand-form" method="post" asp-page-handler="Add" data-ajax="true" data-ajax-method="post" data-ajax-begin="onBegin" data-ajax-success="onAddSuccess" data-ajax-failure="onFailure" data-ajax-complete="onComplete">
+                <section class="modal-card-body">
+                    <div class="content has-text-danger validation-summary-errors"></div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["name"]</label>
+                            <input class="input" type="text" asp-for="AddVehicleBrandViewModel.Name" required />
+                            <span asp-validation-for="AddVehicleBrandViewModel.Name" class="help is-danger"></span>
+                        </div>
+                    </div>
+                </section>
+                <footer class="modal-card-foot">
+                    <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                    <button class="button is-primary jb-modal-save" type="submit">@Localizer["save"]</button>
+                </footer>
+            </form>
+        </div>
+        <button class="modal-close is-large" aria-label="close"></button>
+    </div>
+    <!-- Add Dialog End -->
+}
+@if (canEdit)
+{
+    <!-- Edit Dialog Start -->
+    <div id="edit-vehicle-brand-dialog" class="modal">
+        <div class="modal-background jb-modal-close"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">@Localizer["editVehicleBrand"]</p>
+                <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+            </header>
+            <form id="edit-vehicle-brand-form" method="post" asp-page-handler="Edit" data-ajax="true" data-ajax-method="post" data-ajax-begin="onBegin" data-ajax-success="onEditSuccess" data-ajax-failure="onFailure" data-ajax-complete="onComplete">
+                <section class="modal-card-body">
+                    <div class="content has-text-danger validation-summary-errors"></div>
+                    <input asp-for="EditVehicleBrandViewModel.Id" type="hidden" />
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["name"]</label>
+                            <input class="input" type="text" asp-for="EditVehicleBrandViewModel.Name" required />
+                            <span asp-validation-for="EditVehicleBrandViewModel.Name" class="help is-danger"></span>
+                        </div>
+                    </div>
+                </section>
+                <footer class="modal-card-foot">
+                    <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                    <button class="button is-primary jb-modal-save" type="submit">@Localizer["save"]</button>
+                </footer>
+            </form>
+        </div>
+        <button class="modal-close is-large jb-modal-close" aria-label="close"></button>
+    </div>
+    <!-- Edit Dialogs End -->
+}
+@if (canDelete)
+{
+    <!-- Delete Dialog Start -->
+    <div id="delete-vehicle-brand-dialog" class="modal">
+        <div class="modal-background jb-modal-close"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">@Localizer["confirmDelete"]</p>
+                <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+            </header>
+            <section class="modal-card-body">
+                <p>@Localizer["confirmDeleteVehicleBrand"] <b id="deleted-vehicle-brand-name"></b></p>
+            </section>
+            <footer class="modal-card-foot">
+                <form method="post" asp-page-handler="Delete">
+                    <input name="Id" type="hidden" />
+                    <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                    <button class="button is-danger jb-modal-close confirm-delete-vehicle-brand-button" type="submit">@Localizer["delete"]</button>
+                </form>
+            </footer>
+        </div>
+        <button class="modal-close is-large jb-modal-close" aria-label="close"></button>
+    </div>
+    <!-- Delete Dialog End -->
+}

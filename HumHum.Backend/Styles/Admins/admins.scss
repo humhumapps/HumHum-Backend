@@ -1,0 +1,23 @@
+﻿@import "_common.scss";
+@import "bulma-checkradio/dist/css/bulma-checkradio";
+
+table th, table td {
+    text-align: center !important;
+    vertical-align: middle !important;
+}
+
+table td img {
+    width: 72px !important;
+    height: 72px !important;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.add-admin-profile-photo, .edit-admin-profile-photo {
+    width: 96px !important;
+    height: 96px !important;
+    border-radius: 50%;
+    object-fit: cover;
+    cursor: pointer;
+    margin: 0 auto 3rem auto;
+}

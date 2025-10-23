@@ -1,0 +1,15 @@
+﻿@import "../_common.scss";
+@import "bulma-checkradio/dist/css/bulma-checkradio";
+
+.hero-head {
+    background-color: $primary;
+}
+
+.wpwl-wrapper-cardNumber {
+    direction: unset;
+}
+
+.wpwl-control-cardNumber, .wpwl-control-cvv {
+    color: black;
+    direction: unset;
+}

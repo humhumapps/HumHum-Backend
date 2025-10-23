@@ -1,0 +1,1369 @@
+﻿@page
+@model HumHum.Backend.Areas.Admins.Pages.Stores.BranchesModel
+@section Styles {
+    <link href="/lib/select2/css/select2.min.css" rel="stylesheet" type="text/css">
+    <stylesheet area="admins/stores" name="branches" />
+}
+@section Scripts {
+    <script src="/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script src="/lib/jquery-unobtrusive-ajax/jquery.unobtrusive-ajax.min.js"></script>
+    <script src=@Html.Raw($"https://maps.google.com/maps/api/js?libraries=places&language=ar&key={Model.GeoConfiguration.GoogleMapsApiKey}") type="text/javascript"></script>
+    <script src="/lib/jquery-locationpicker/locationpicker.jquery.min.js"></script>
+    <script src="/lib/select2/js/select2.full.min.js"></script>
+    <script src="@Html.Raw(Model.IsRightToLeft() ? "/lib/select2/js/i18n/ar.js" : "/lib/select2/js/i18n/en.js")"></script>
+    <script src="/lib/moment-js/moment.min.js"></script>
+}
+@{
+    ViewData["Title"] = Localizer["branches"];
+    var adminPanelViwModel = new AdminPanelViewModel() { Admin = Model.Admin };
+}
+<partial name="../Shared/_AdminPanel.cshtml" model="adminPanelViwModel" />
+<section class="section is-title-bar">
+    <div class="level">
+        <div class="level-left">
+            <div class="level-item">
+                <ul>
+                    <li><a asp-page="/Stores/Index">@Localizer["stores"]</a></li>
+                    <li><a asp-page="/Stores/Branches" asp-route-id="@Model.Id">@Localizer["branches"]</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="hero is-hero-bar">
+    <div class="hero-body">
+        <div class="level">
+            <div class="level-left">
+                <div class="level-item">
+                    <h1 class="title">
+                        @(Model.IsRightToLeft() ? Model.ViewModel.Store.ArabicName : Model.ViewModel.Store.EnglishName)
+                    </h1>
+                </div>
+            </div>
+            @{
+                bool canAdd = Model.Admin.CanAdd(Admin.BranchesPermission);
+            }
+            @if (canAdd)
+            {
+                <div class="level-right">
+                    <div class="level-item">
+                        <div class="buttons is-right">
+                            <a id="new-button" class="button is-medium is-primary">
+                                <span class="icon">
+                                    <i class="mdi mdi-plus"></i>
+                                </span>
+                                <span>@Localizer["new"]</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+<section class="section is-main-section">
+    <div class="card has-table has-mobile-sort-spaced">
+        <header class="card-header">
+            <p class="card-header-title">
+                <span class="icon"><i class="mdi mdi-account-multiple"></i></span>
+                @Localizer["branches"]
+            </p>
+            <a asp-page="/Stores/Branches" asp-route-id="@Model.Id" class="card-header-icon">
+                <span class="icon"><i class="mdi mdi-reload"></i></span>
+            </a>
+        </header>
+        @{
+            bool isArabic = Model.IsCurrentLanguage(Const.Application.ArabicLanguage);
+            string fieldName = isArabic ? "ArabicName" : "EnglishName";
+        }
+        <form method="get">
+            <input type="hidden" asp-for="@Model.Id" />
+            <div class="level table-header">
+                <div class="level-left">
+                    <div class="level-item">
+                        <div class="select">
+                            <select id="city-select" asp-for="@Model.City" asp-items="@(new SelectList(Model.Cities, "Id", fieldName))">
+                                <option label=" "></option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div class="card-content">
+            <div class="table-container">
+                <table class="table is-fullwidth is-striped is-hoverable is-sortable is-bordered">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>@Localizer["city"]</th>
+                            <th>@Localizer["employee"]</th>
+                            <th>@Localizer["status"]</th>
+                            <th>@Localizer["address"]</th>
+                            <th>@Localizer["longitude"]</th>
+                            <th>@Localizer["latitude"]</th>
+                            <th>@Localizer["ordersCount"]</th>
+                            <th>@Localizer["additionDate"]</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            bool canEdit = Model.Admin.CanWrite(Admin.BranchesPermission);
+                            bool canDelete = Model.Admin.CanDelete(Admin.BranchesPermission);
+                            bool branchProductsAccess = Model.Admin.IsAuthorizedInAll(Admin.BranchesPermission, Admin.StoresProductsPermission);
+
+                            for (int i = 0; i < Model.ViewModel.Branches.Count; i++)
+                            {
+                                var branch = Model.ViewModel.Branches[i];
+
+                                string cityName = branch.City != null ? (isArabic ? branch.City.ArabicName : branch.City.EnglishName) : "-";
+
+                                string statusText, statusTextColorClass;
+
+                                if (branch.IsAvailable)
+                                {
+                                    statusText = "available";
+                                    statusTextColorClass = "has-text-success";
+                                }
+                                else
+                                {
+                                    statusText = "busy";
+                                    statusTextColorClass = "has-text-danger";
+                                }
+
+                                <tr>
+                                    <td>@(i + 1)</td>
+                                    <td>@(cityName)</td>
+                                    <td>@(branch.Employee?.Name ?? "-")</td>
+                                    <td class="@statusTextColorClass">@Localizer[statusText]</td>
+                                    <td>@branch.Address</td>
+                                    <td>@branch.Location.Coordinates.Longitude.ToString("0.######")</td>
+                                    <td>@branch.Location.Coordinates.Latitude.ToString("0.######")</td>
+                                    <td>@(branch.Orders.Count)</td>
+                                    <td data-utc-time="@branch.Id.CreationTime.ToString("o", CultureInfo.InvariantCulture)"></td>
+                                    <td>
+                                        <div class="buttons is-right">
+                                            <a class="button is-info show-branch-button" data-id="@branch.Id">
+                                                @Localizer["show"]
+                                            </a>
+                                            @if (branchProductsAccess)
+                                            {
+                                                <div class="level-item">
+                                                    <a class="button is-link" asp-page="/Stores/ProductsStatus" asp-route-id="@branch.Id">
+                                                        @Localizer["productsStatus"]
+                                                    </a>
+                                                </div>
+                                            }
+                                            @if (canEdit)
+                                            {
+                                                <a class="button is-success edit-branch-button" data-id="@branch.Id">
+                                                    @Localizer["edit"]
+                                                </a>
+                                            }
+                                            @if (canDelete)
+                                            {
+                                                <a class="button is-danger delete-branch-button" data-id="@branch.Id">
+                                                    @Localizer["delete"]
+                                                </a>
+                                            }
+                                        </div>
+                                    </td>
+                                    <td style="display: none;">
+                                        <div id="@branch.Id" data-employee-id="@branch.Employee?.Id" data-employee-name="@branch.Employee?.Name"
+                                             data-essaly-vendor-id="@branch.EssalyVendor?.Id" data-essaly-vendor-english-name="@branch.EssalyVendor?.Name"
+                                             data-essaly-vendor-arabic-name="@branch.EssalyVendor?.NameAr"
+                                             data-branch-address="@branch.Address"
+                                             data-branch-latitude="@branch.Location.Coordinates.Latitude.ToString(CultureInfo.InvariantCulture)"
+                                             data-branch-longitude="@branch.Location.Coordinates.Longitude.ToString(CultureInfo.InvariantCulture)"
+                                             data-work-schedule="@(await JsonConvertUtils.SerializeAsync(branch.WorkSchedule))"
+                                             data-is-available="@branch.IsAvailable" data-orders-receiving-platform="@branch.OrdersReceivingPlatform"
+                                             data-external-branch-id="@branch.ExternalBranchId"></div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+@{
+    var shiftsTypes = new[] {
+        new { Value = HumHum.Backend.DataModels.ScheduleType.OneShift, Text = Localizer["oneShift"] },
+        new { Value = HumHum.Backend.DataModels.ScheduleType.TwoShifts, Text = Localizer["twoShifts"] },
+        new { Value = HumHum.Backend.DataModels.ScheduleType.TwentyFourHours, Text = Localizer["twentyFourHours"] },
+    };
+
+    var ordersReceivingPlatforms = new[]
+    {
+        new { Value = HumHum.Backend.DataModels.BranchOrdersReceivingPlatform.HumHumPartnersApp, Text = Localizer["humhumPartnersApp"] },
+        new { Value = HumHum.Backend.DataModels.BranchOrdersReceivingPlatform.Grubtech, Text = Localizer["grubtech"] },
+        new { Value = HumHum.Backend.DataModels.BranchOrdersReceivingPlatform.Foodics, Text = Localizer["foodics"] }
+    };
+}
+<!-- Show Dialog Start -->
+<div id="show-branch-dialog" class="modal">
+    <div class="modal-background jb-modal-close"></div>
+    <div class="modal-card">
+        <header class="modal-card-head">
+            <p class="modal-card-title">@Localizer["branchDetails"]</p>
+            <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+        </header>
+        <form id="show-branch-form" method="dialog">
+            <section class="modal-card-body">
+                <div class="content has-text-danger validation-summary-errors"></div>
+                <div class="field">
+                    <div class="control">
+                        <input class="is-checkradio" type="checkbox" asp-for="ShowViewModel.IsAvailable" disabled>
+                        <label class="label" asp-for="ShowViewModel.IsAvailable">@Localizer["isBranchAvailable"]</label>
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["employee"]</label>
+                        <input class="input" type="text" asp-for="ShowViewModel.Employee.Name" disabled />
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["essalyVendor"]</label>
+                        <input class="input" type="text" name="EssalyVendorName" disabled />
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["address"]</label>
+                        <input class="input" type="text" asp-for="ShowViewModel.Address" disabled />
+                        <span asp-validation-for="ShowViewModel.Address" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="label">@Localizer["ordersReceivingPlatform"]</label>
+                    <div class="control">
+                        <div class="select">
+                            <select asp-for="ShowViewModel.OrdersReceivingPlatform" asp-items="@(new SelectList(ordersReceivingPlatforms, "Value", "Text"))" disabled>
+                            </select>
+                        </div>
+                        <span asp-validation-for="ShowViewModel.OrdersReceivingPlatform" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field is-hidden">
+                    <label class="label">@Localizer["grubtechBranchId"]</label>
+                    <input class="input" type="text" asp-for="ShowViewModel.ExternalBranchId" disabled />
+                </div>
+                <!-- Saturday Start -->
+                <div class="field">
+                    <label class="label">@Localizer["saturday"]</label>
+                    <div class="control">
+                        <div class="select">
+                            <select asp-for="ShowViewModel.WorkSchedule.Saturday.ScheduleType" asp-items="@(new SelectList(shiftsTypes, "Value", "Text"))" data-day-of-week="Saturday" disabled>
+                                <option label=" "></option>
+                            </select>
+                        </div>
+                        <span asp-validation-for="ShowViewModel.WorkSchedule.Saturday.ScheduleType" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field is-hidden">
+                    <div class="control">
+                        <label class="label">@Localizer["firstShiftStart"]</label>
+                        <input class="input" type="time" asp-for="ShowViewModel.WorkSchedule.Saturday.FirstShiftStart" disabled />
+                        <span asp-validation-for="ShowViewModel.WorkSchedule.Saturday.FirstShiftStart" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field is-hidden">
+                    <div class="control">
+                        <label class="label">@Localizer["firstShiftEnd"]</label>
+                        <input class="input" type="time" asp-for="ShowViewModel.WorkSchedule.Saturday.FirstShiftEnd" disabled />
+                        <span asp-validation-for="ShowViewModel.WorkSchedule.Saturday.FirstShiftEnd" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field is-hidden">
+                    <div class="control">
+                        <label class="label">@Localizer["secondShiftStart"]</label>
+                        <input class="input" type="time" asp-for="ShowViewModel.WorkSchedule.Saturday.SecondShiftStart" disabled />
+                        <span asp-validation-for="ShowViewModel.WorkSchedule.Saturday.SecondShiftStart" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field is-hidden">
+                    <div class="control">
+                        <label class="label">@Localizer["secondShiftEnd"]</label>
+                        <input class="input" type="time" asp-for="ShowViewModel.WorkSchedule.Saturday.SecondShiftEnd" disabled />
+                        <span asp-validation-for="ShowViewModel.WorkSchedule.Saturday.SecondShiftEnd" class="help is-danger"></span>
+                    </div>
+                </div>
+                <!-- Saturday End -->
+                <!-- Sunday Start -->
+                <div class="field">
+                    <label class="label">@Localizer["sunday"]</label>
+                    <div class="control">
+                        <div class="select">
+                            <select asp-for="ShowViewModel.WorkSchedule.Sunday.ScheduleType" asp-items="@(new SelectList(shiftsTypes, "Value", "Text"))" data-day-of-week="Sunday" disabled>
+                                <option label=" "></option>
+                            </select>
+                        </div>
+                        <span asp-validation-for="ShowViewModel.WorkSchedule.Sunday.ScheduleType" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field is-hidden">
+                    <div class="control">
+                        <label class="label">@Localizer["firstShiftStart"]</label>
+                        <input class="input" type="time" asp-for="ShowViewModel.WorkSchedule.Sunday.FirstShiftStart" disabled />
+                        <span asp-validation-for="ShowViewModel.WorkSchedule.Sunday.FirstShiftStart" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field is-hidden">
+                    <div class="control">
+                        <label class="label">@Localizer["firstShiftEnd"]</label>
+                        <input class="input" type="time" asp-for="ShowViewModel.WorkSchedule.Sunday.FirstShiftEnd" disabled />
+                        <span asp-validation-for="ShowViewModel.WorkSchedule.Sunday.FirstShiftEnd" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field is-hidden">
+                    <div class="control">
+                        <label class="label">@Localizer["secondShiftStart"]</label>
+                        <input class="input" type="time" asp-for="ShowViewModel.WorkSchedule.Sunday.SecondShiftStart" disabled />
+                        <span asp-validation-for="ShowViewModel.WorkSchedule.Sunday.SecondShiftStart" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field is-hidden">
+                    <div class="control">
+                        <label class="label">@Localizer["secondShiftEnd"]</label>
+                        <input class="input" type="time" asp-for="ShowViewModel.WorkSchedule.Sunday.SecondShiftEnd" disabled />
+                        <span asp-validation-for="ShowViewModel.WorkSchedule.Sunday.SecondShiftEnd" class="help is-danger"></span>
+                    </div>
+                </div>
+                <!-- Sunday End -->
+                <!-- Monday Start -->
+                <div class="field">
+                    <label class="label">@Localizer["monday"]</label>
+                    <div class="control">
+                        <div class="select">
+                            <select asp-for="ShowViewModel.WorkSchedule.Monday.ScheduleType" asp-items="@(new SelectList(shiftsTypes, "Value", "Text"))" data-day-of-week="Monday" disabled>
+                                <option label=" "></option>
+                            </select>
+                        </div>
+                        <span asp-validation-for="ShowViewModel.WorkSchedule.Monday.ScheduleType" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field is-hidden">
+                    <div class="control">
+                        <label class="label">@Localizer["firstShiftStart"]</label>
+                        <input class="input" type="time" asp-for="ShowViewModel.WorkSchedule.Monday.FirstShiftStart" disabled />
+                        <span asp-validation-for="ShowViewModel.WorkSchedule.Monday.FirstShiftStart" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field is-hidden">
+                    <div class="control">
+                        <label class="label">@Localizer["firstShiftEnd"]</label>
+                        <input class="input" type="time" asp-for="ShowViewModel.WorkSchedule.Monday.FirstShiftEnd" disabled />
+                        <span asp-validation-for="ShowViewModel.WorkSchedule.Monday.FirstShiftEnd" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field is-hidden">
+                    <div class="control">
+                        <label class="label">@Localizer["secondShiftStart"]</label>
+                        <input class="input" type="time" asp-for="ShowViewModel.WorkSchedule.Monday.SecondShiftStart" disabled />
+                        <span asp-validation-for="ShowViewModel.WorkSchedule.Monday.SecondShiftStart" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field is-hidden">
+                    <div class="control">
+                        <label class="label">@Localizer["secondShiftEnd"]</label>
+                        <input class="input" type="time" asp-for="ShowViewModel.WorkSchedule.Monday.SecondShiftEnd" disabled />
+                        <span asp-validation-for="ShowViewModel.WorkSchedule.Monday.SecondShiftEnd" class="help is-danger"></span>
+                    </div>
+                </div>
+                <!-- Monday End -->
+                <!-- Tuesday Start -->
+                <div class="field">
+                    <label class="label">@Localizer["tuesday"]</label>
+                    <div class="control">
+                        <div class="select">
+                            <select asp-for="ShowViewModel.WorkSchedule.Tuesday.ScheduleType" asp-items="@(new SelectList(shiftsTypes, "Value", "Text"))" data-day-of-week="Tuesday" disabled>
+                                <option label=" "></option>
+                            </select>
+                        </div>
+                        <span asp-validation-for="ShowViewModel.WorkSchedule.Tuesday.ScheduleType" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field is-hidden">
+                    <div class="control">
+                        <label class="label">@Localizer["firstShiftStart"]</label>
+                        <input class="input" type="time" asp-for="ShowViewModel.WorkSchedule.Tuesday.FirstShiftStart" disabled />
+                        <span asp-validation-for="ShowViewModel.WorkSchedule.Tuesday.FirstShiftStart" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field is-hidden">
+                    <div class="control">
+                        <label class="label">@Localizer["firstShiftEnd"]</label>
+                        <input class="input" type="time" asp-for="ShowViewModel.WorkSchedule.Tuesday.FirstShiftEnd" disabled />
+                        <span asp-validation-for="ShowViewModel.WorkSchedule.Tuesday.FirstShiftEnd" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field is-hidden">
+                    <div class="control">
+                        <label class="label">@Localizer["secondShiftStart"]</label>
+                        <input class="input" type="time" asp-for="ShowViewModel.WorkSchedule.Tuesday.SecondShiftStart" disabled />
+                        <span asp-validation-for="ShowViewModel.WorkSchedule.Tuesday.SecondShiftStart" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field is-hidden">
+                    <div class="control">
+                        <label class="label">@Localizer["secondShiftEnd"]</label>
+                        <input class="input" type="time" asp-for="ShowViewModel.WorkSchedule.Tuesday.SecondShiftEnd" disabled />
+                        <span asp-validation-for="ShowViewModel.WorkSchedule.Tuesday.SecondShiftEnd" class="help is-danger"></span>
+                    </div>
+                </div>
+                <!-- Tuesday End -->
+                <!-- Wednesday Start -->
+                <div class="field">
+                    <label class="label">@Localizer["wednesday"]</label>
+                    <div class="control">
+                        <div class="select">
+                            <select asp-for="ShowViewModel.WorkSchedule.Wednesday.ScheduleType" asp-items="@(new SelectList(shiftsTypes, "Value", "Text"))" data-day-of-week="Wednesday" disabled>
+                                <option label=" "></option>
+                            </select>
+                        </div>
+                        <span asp-validation-for="ShowViewModel.WorkSchedule.Wednesday.ScheduleType" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field is-hidden">
+                    <div class="control">
+                        <label class="label">@Localizer["firstShiftStart"]</label>
+                        <input class="input" type="time" asp-for="ShowViewModel.WorkSchedule.Wednesday.FirstShiftStart" disabled />
+                        <span asp-validation-for="ShowViewModel.WorkSchedule.Wednesday.FirstShiftStart" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field is-hidden">
+                    <div class="control">
+                        <label class="label">@Localizer["firstShiftEnd"]</label>
+                        <input class="input" type="time" asp-for="ShowViewModel.WorkSchedule.Wednesday.FirstShiftEnd" disabled />
+                        <span asp-validation-for="ShowViewModel.WorkSchedule.Wednesday.FirstShiftEnd" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field is-hidden">
+                    <div class="control">
+                        <label class="label">@Localizer["secondShiftStart"]</label>
+                        <input class="input" type="time" asp-for="ShowViewModel.WorkSchedule.Wednesday.SecondShiftStart" disabled />
+                        <span asp-validation-for="ShowViewModel.WorkSchedule.Wednesday.SecondShiftStart" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field is-hidden">
+                    <div class="control">
+                        <label class="label">@Localizer["secondShiftEnd"]</label>
+                        <input class="input" type="time" asp-for="ShowViewModel.WorkSchedule.Wednesday.SecondShiftEnd" disabled />
+                        <span asp-validation-for="ShowViewModel.WorkSchedule.Wednesday.SecondShiftEnd" class="help is-danger"></span>
+                    </div>
+                </div>
+                <!-- Wednesday End -->
+                <!-- Thursday Start -->
+                <div class="field">
+                    <label class="label">@Localizer["thursday"]</label>
+                    <div class="control">
+                        <div class="select">
+                            <select asp-for="ShowViewModel.WorkSchedule.Thursday.ScheduleType" asp-items="@(new SelectList(shiftsTypes, "Value", "Text"))" data-day-of-week="Thursday" disabled>
+                                <option label=" "></option>
+                            </select>
+                        </div>
+                        <span asp-validation-for="ShowViewModel.WorkSchedule.Thursday.ScheduleType" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field is-hidden">
+                    <div class="control">
+                        <label class="label">@Localizer["firstShiftStart"]</label>
+                        <input class="input" type="time" asp-for="ShowViewModel.WorkSchedule.Thursday.FirstShiftStart" disabled />
+                        <span asp-validation-for="ShowViewModel.WorkSchedule.Thursday.FirstShiftStart" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field is-hidden">
+                    <div class="control">
+                        <label class="label">@Localizer["firstShiftEnd"]</label>
+                        <input class="input" type="time" asp-for="ShowViewModel.WorkSchedule.Thursday.FirstShiftEnd" disabled />
+                        <span asp-validation-for="ShowViewModel.WorkSchedule.Thursday.FirstShiftEnd" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field is-hidden">
+                    <div class="control">
+                        <label class="label">@Localizer["secondShiftStart"]</label>
+                        <input class="input" type="time" asp-for="ShowViewModel.WorkSchedule.Thursday.SecondShiftStart" disabled />
+                        <span asp-validation-for="ShowViewModel.WorkSchedule.Thursday.SecondShiftStart" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field is-hidden">
+                    <div class="control">
+                        <label class="label">@Localizer["secondShiftEnd"]</label>
+                        <input class="input" type="time" asp-for="ShowViewModel.WorkSchedule.Thursday.SecondShiftEnd" disabled />
+                        <span asp-validation-for="ShowViewModel.WorkSchedule.Thursday.SecondShiftEnd" class="help is-danger"></span>
+                    </div>
+                </div>
+                <!-- Thursday End -->
+                <!-- Friday Start -->
+                <div class="field">
+                    <label class="label">@Localizer["friday"]</label>
+                    <div class="control">
+                        <div class="select">
+                            <select asp-for="ShowViewModel.WorkSchedule.Friday.ScheduleType" asp-items="@(new SelectList(shiftsTypes, "Value", "Text"))" data-day-of-week="Friday" disabled>
+                                <option label=" "></option>
+                            </select>
+                        </div>
+                        <span asp-validation-for="ShowViewModel.WorkSchedule.Friday.ScheduleType" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field is-hidden">
+                    <div class="control">
+                        <label class="label">@Localizer["firstShiftStart"]</label>
+                        <input class="input" type="time" asp-for="ShowViewModel.WorkSchedule.Friday.FirstShiftStart" disabled />
+                        <span asp-validation-for="ShowViewModel.WorkSchedule.Friday.FirstShiftStart" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field is-hidden">
+                    <div class="control">
+                        <label class="label">@Localizer["firstShiftEnd"]</label>
+                        <input class="input" type="time" asp-for="ShowViewModel.WorkSchedule.Friday.FirstShiftEnd" disabled />
+                        <span asp-validation-for="ShowViewModel.WorkSchedule.Friday.FirstShiftEnd" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field is-hidden">
+                    <div class="control">
+                        <label class="label">@Localizer["secondShiftStart"]</label>
+                        <input class="input" type="time" asp-for="ShowViewModel.WorkSchedule.Friday.SecondShiftStart" disabled />
+                        <span asp-validation-for="ShowViewModel.WorkSchedule.Friday.SecondShiftStart" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field is-hidden">
+                    <div class="control">
+                        <label class="label">@Localizer["secondShiftEnd"]</label>
+                        <input class="input" type="time" asp-for="ShowViewModel.WorkSchedule.Friday.SecondShiftEnd" disabled />
+                        <span asp-validation-for="ShowViewModel.WorkSchedule.Friday.SecondShiftEnd" class="help is-danger"></span>
+                    </div>
+                </div>
+                <!-- Friday End -->
+                <div class="field">
+                    <label class="label">@Localizer["location"]</label>
+                    <div id="show-branch-location-container" style="height: 400px;">
+                    </div>
+                </div>
+                <div class="field is-grouped">
+                    <div class="control is-expanded">
+                        <input id="show-branch-latitude" name="show-branch-latitude" class="input" type="text" required disabled />
+                    </div>
+                    <div class="control is-expanded">
+                        <input id="show-branch-longitude" name="show-branch-longitude" class="input" type="text" required disabled />
+                    </div>
+                </div>
+            </section>
+            <footer class="modal-card-foot">
+                <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                <button class="button is-primary jb-modal-save" type="submit">@Localizer["save"]</button>
+            </footer>
+        </form>
+    </div>
+    <button class="modal-close is-large" aria-label="close"></button>
+</div>
+<!-- Show Dialog End -->
+@if (canAdd)
+{
+    <!-- Add Dialog Start -->
+    <div id="add-branch-dialog" class="modal">
+        <div class="modal-background jb-modal-close"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">@Localizer["addBranch"]</p>
+                <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+            </header>
+            <form id="add-branch-form" method="post" asp-page-handler="Add" data-ajax="true" data-ajax-method="post" data-ajax-begin="onBegin" data-ajax-success="onAddSuccess" data-ajax-failure="onFailure" data-ajax-complete="onComplete">
+                <section class="modal-card-body">
+                    <div class="content has-text-danger validation-summary-errors"></div>
+                    <input asp-for="AddBranchViewModel.StoreId" value="@Model.Id" type="hidden" />
+                    <div class="field">
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="AddBranchViewModel.IsAvailable" checked>
+                            <label class="label" asp-for="AddBranchViewModel.IsAvailable">@Localizer["isBranchAvailable"]</label>
+                        </div>
+                    </div>
+                    <div class=" field">
+                        <label class="label">@Localizer["employee"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="AddBranchViewModel.EmployeeId" asp-items="@(new SelectList(Model.Employees, "Id", "Name"))">
+                                    <option label=" "></option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["essalyVendor"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="AddBranchViewModel.EssalyVendorId">
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <input type="hidden" asp-for="AddBranchViewModel.EssalyVendorName" />
+                    <input type="hidden" asp-for="AddBranchViewModel.EssalyVendorNameAr" />
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["address"]</label>
+                            <input class="input" type="text" asp-for="AddBranchViewModel.Address" required autofocus />
+                            <span asp-validation-for="AddBranchViewModel.Address" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["ordersReceivingPlatform"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="AddBranchViewModel.OrdersReceivingPlatform" asp-items="@(new SelectList(ordersReceivingPlatforms, "Value", "Text"))">
+                                </select>
+                            </div>
+                            <span asp-validation-for="AddBranchViewModel.OrdersReceivingPlatform" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <label class="label">@Localizer["grubtechBranchId"]</label>
+                        <input class="input" type="text" asp-for="AddBranchViewModel.ExternalBranchId" />
+                        <span asp-validation-for="AddBranchViewModel.ExternalBranchId" class="help is-danger"></span>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["workSchedules"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select id="add-work-schedules" asp-items="@(new SelectList(Model.WorkSchedulesCategories, "Id", fieldName));">
+                                    <option label=" "></option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Saturday Start -->
+                    <div class="field">
+                        <label class="label">@Localizer["saturday"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="AddBranchViewModel.Saturday.ScheduleType" asp-items="@(new SelectList(shiftsTypes, "Value", "Text"))" data-day-of-week="Saturday">
+                                    <option label=" "></option>
+                                </select>
+                            </div>
+                            <span asp-validation-for="AddBranchViewModel.Saturday.ScheduleType" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["firstShiftStart"]</label>
+                            <input class="input" type="time" asp-for="AddBranchViewModel.Saturday.FirstShiftStart" />
+                            <span asp-validation-for="AddBranchViewModel.Saturday.FirstShiftStart" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["firstShiftEnd"]</label>
+                            <input class="input" type="time" asp-for="AddBranchViewModel.Saturday.FirstShiftEnd" />
+                            <span asp-validation-for="AddBranchViewModel.Saturday.FirstShiftEnd" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["secondShiftStart"]</label>
+                            <input class="input" type="time" asp-for="AddBranchViewModel.Saturday.SecondShiftStart" />
+                            <span asp-validation-for="AddBranchViewModel.Saturday.SecondShiftStart" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["secondShiftEnd"]</label>
+                            <input class="input" type="time" asp-for="AddBranchViewModel.Saturday.SecondShiftEnd" />
+                            <span asp-validation-for="AddBranchViewModel.Saturday.SecondShiftEnd" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <!-- Saturday End -->
+                    <!-- Sunday Start -->
+                    <div class="field">
+                        <label class="label">@Localizer["sunday"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="AddBranchViewModel.Sunday.ScheduleType" asp-items="@(new SelectList(shiftsTypes, "Value", "Text"))" data-day-of-week="Sunday">
+                                    <option label=" "></option>
+                                </select>
+                            </div>
+                            <span asp-validation-for="AddBranchViewModel.Sunday.ScheduleType" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["firstShiftStart"]</label>
+                            <input class="input" type="time" asp-for="AddBranchViewModel.Sunday.FirstShiftStart" />
+                            <span asp-validation-for="AddBranchViewModel.Sunday.FirstShiftStart" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["firstShiftEnd"]</label>
+                            <input class="input" type="time" asp-for="AddBranchViewModel.Sunday.FirstShiftEnd" />
+                            <span asp-validation-for="AddBranchViewModel.Sunday.FirstShiftEnd" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["secondShiftStart"]</label>
+                            <input class="input" type="time" asp-for="AddBranchViewModel.Sunday.SecondShiftStart" />
+                            <span asp-validation-for="AddBranchViewModel.Sunday.SecondShiftStart" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["secondShiftEnd"]</label>
+                            <input class="input" type="time" asp-for="AddBranchViewModel.Sunday.SecondShiftEnd" />
+                            <span asp-validation-for="AddBranchViewModel.Sunday.SecondShiftEnd" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <!-- Sunday End -->
+                    <!-- Monday Start -->
+                    <div class="field">
+                        <label class="label">@Localizer["monday"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="AddBranchViewModel.Monday.ScheduleType" asp-items="@(new SelectList(shiftsTypes, "Value", "Text"))" data-day-of-week="Monday">
+                                    <option label=" "></option>
+                                </select>
+                            </div>
+                            <span asp-validation-for="AddBranchViewModel.Monday.ScheduleType" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["firstShiftStart"]</label>
+                            <input class="input" type="time" asp-for="AddBranchViewModel.Monday.FirstShiftStart" />
+                            <span asp-validation-for="AddBranchViewModel.Monday.FirstShiftStart" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["firstShiftEnd"]</label>
+                            <input class="input" type="time" asp-for="AddBranchViewModel.Monday.FirstShiftEnd" />
+                            <span asp-validation-for="AddBranchViewModel.Monday.FirstShiftEnd" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["secondShiftStart"]</label>
+                            <input class="input" type="time" asp-for="AddBranchViewModel.Monday.SecondShiftStart" />
+                            <span asp-validation-for="AddBranchViewModel.Monday.SecondShiftStart" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["secondShiftEnd"]</label>
+                            <input class="input" type="time" asp-for="AddBranchViewModel.Monday.SecondShiftEnd" />
+                            <span asp-validation-for="AddBranchViewModel.Monday.SecondShiftEnd" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <!-- Monday End -->
+                    <!-- Tuesday Start -->
+                    <div class="field">
+                        <label class="label">@Localizer["tuesday"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="AddBranchViewModel.Tuesday.ScheduleType" asp-items="@(new SelectList(shiftsTypes, "Value", "Text"))" data-day-of-week="Tuesday">
+                                    <option label=" "></option>
+                                </select>
+                            </div>
+                            <span asp-validation-for="AddBranchViewModel.Tuesday.ScheduleType" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["firstShiftStart"]</label>
+                            <input class="input" type="time" asp-for="AddBranchViewModel.Tuesday.FirstShiftStart" />
+                            <span asp-validation-for="AddBranchViewModel.Tuesday.FirstShiftStart" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["firstShiftEnd"]</label>
+                            <input class="input" type="time" asp-for="AddBranchViewModel.Tuesday.FirstShiftEnd" />
+                            <span asp-validation-for="AddBranchViewModel.Tuesday.FirstShiftEnd" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["secondShiftStart"]</label>
+                            <input class="input" type="time" asp-for="AddBranchViewModel.Tuesday.SecondShiftStart" />
+                            <span asp-validation-for="AddBranchViewModel.Tuesday.SecondShiftStart" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["secondShiftEnd"]</label>
+                            <input class="input" type="time" asp-for="AddBranchViewModel.Tuesday.SecondShiftEnd" />
+                            <span asp-validation-for="AddBranchViewModel.Tuesday.SecondShiftEnd" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <!-- Tuesday End -->
+                    <!-- Wednesday Start -->
+                    <div class="field">
+                        <label class="label">@Localizer["wednesday"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="AddBranchViewModel.Wednesday.ScheduleType" asp-items="@(new SelectList(shiftsTypes, "Value", "Text"))" data-day-of-week="Wednesday">
+                                    <option label=" "></option>
+                                </select>
+                            </div>
+                            <span asp-validation-for="AddBranchViewModel.Wednesday.ScheduleType" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["firstShiftStart"]</label>
+                            <input class="input" type="time" asp-for="AddBranchViewModel.Wednesday.FirstShiftStart" />
+                            <span asp-validation-for="AddBranchViewModel.Wednesday.FirstShiftStart" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["firstShiftEnd"]</label>
+                            <input class="input" type="time" asp-for="AddBranchViewModel.Wednesday.FirstShiftEnd" />
+                            <span asp-validation-for="AddBranchViewModel.Wednesday.FirstShiftEnd" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["secondShiftStart"]</label>
+                            <input class="input" type="time" asp-for="AddBranchViewModel.Wednesday.SecondShiftStart" />
+                            <span asp-validation-for="AddBranchViewModel.Wednesday.SecondShiftStart" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["secondShiftEnd"]</label>
+                            <input class="input" type="time" asp-for="AddBranchViewModel.Wednesday.SecondShiftEnd" />
+                            <span asp-validation-for="AddBranchViewModel.Wednesday.SecondShiftEnd" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <!-- Wednesday End -->
+                    <!-- Thursday Start -->
+                    <div class="field">
+                        <label class="label">@Localizer["thursday"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="AddBranchViewModel.Thursday.ScheduleType" asp-items="@(new SelectList(shiftsTypes, "Value", "Text"))" data-day-of-week="Thursday">
+                                    <option label=" "></option>
+                                </select>
+                            </div>
+                            <span asp-validation-for="AddBranchViewModel.Thursday.ScheduleType" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["firstShiftStart"]</label>
+                            <input class="input" type="time" asp-for="AddBranchViewModel.Thursday.FirstShiftStart" />
+                            <span asp-validation-for="AddBranchViewModel.Thursday.FirstShiftStart" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["firstShiftEnd"]</label>
+                            <input class="input" type="time" asp-for="AddBranchViewModel.Thursday.FirstShiftEnd" />
+                            <span asp-validation-for="AddBranchViewModel.Thursday.FirstShiftEnd" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["secondShiftStart"]</label>
+                            <input class="input" type="time" asp-for="AddBranchViewModel.Thursday.SecondShiftStart" />
+                            <span asp-validation-for="AddBranchViewModel.Thursday.SecondShiftStart" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["secondShiftEnd"]</label>
+                            <input class="input" type="time" asp-for="AddBranchViewModel.Thursday.SecondShiftEnd" />
+                            <span asp-validation-for="AddBranchViewModel.Thursday.SecondShiftEnd" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <!-- Thursday End -->
+                    <!-- Friday Start -->
+                    <div class="field">
+                        <label class="label">@Localizer["friday"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="AddBranchViewModel.Friday.ScheduleType" asp-items="@(new SelectList(shiftsTypes, "Value", "Text"))" data-day-of-week="Friday">
+                                    <option label=" "></option>
+                                </select>
+                            </div>
+                            <span asp-validation-for="AddBranchViewModel.Friday.ScheduleType" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["firstShiftStart"]</label>
+                            <input class="input" type="time" asp-for="AddBranchViewModel.Friday.FirstShiftStart" />
+                            <span asp-validation-for="AddBranchViewModel.Friday.FirstShiftStart" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["firstShiftEnd"]</label>
+                            <input class="input" type="time" asp-for="AddBranchViewModel.Friday.FirstShiftEnd" />
+                            <span asp-validation-for="AddBranchViewModel.Friday.FirstShiftEnd" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["secondShiftStart"]</label>
+                            <input class="input" type="time" asp-for="AddBranchViewModel.Friday.SecondShiftStart" />
+                            <span asp-validation-for="AddBranchViewModel.Friday.SecondShiftStart" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["secondShiftEnd"]</label>
+                            <input class="input" type="time" asp-for="AddBranchViewModel.Friday.SecondShiftEnd" />
+                            <span asp-validation-for="AddBranchViewModel.Friday.SecondShiftEnd" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["location"]</label>
+                        <div id="add-branch-location-container" style="height: 400px;">
+                        </div>
+                    </div>
+                    <div class="field is-grouped">
+                        <div class="control is-expanded">
+                            <input id="add-branch-latitude" name="add-branch-latitude" class="input" type="text" required disabled />
+                            <input type="hidden" asp-for="AddBranchViewModel.Latitude" value="24.7135517" />
+                        </div>
+                        <div class="control is-expanded">
+                            <input id="add-branch-longitude" name="add-branch-longitude" class="input" type="text" required disabled />
+                            <input type="hidden" asp-for="AddBranchViewModel.Longitude" value="46.6752957" />
+                        </div>
+                    </div>
+                </section>
+                <footer class="modal-card-foot">
+                    <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                    <button class="button is-primary jb-modal-save" type="submit">@Localizer["save"]</button>
+                </footer>
+            </form>
+        </div>
+        <button class="modal-close is-large" aria-label="close"></button>
+    </div>
+    <!-- Add Dialog End -->
+}
+@if (canEdit)
+{
+    <!-- Edit Dialog Start -->
+    <div id="edit-branch-dialog" class="modal">
+        <div class="modal-background jb-modal-close"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">@Localizer["editBranch"]</p>
+                <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+            </header>
+            <form id="edit-branch-form" method="post" asp-page-handler="Edit" data-ajax="true" data-ajax-method="post" data-ajax-begin="onBegin" data-ajax-success="onEditSuccess" data-ajax-failure="onFailure" data-ajax-complete="onComplete">
+                <section class="modal-card-body">
+                    <div class="content has-text-danger validation-summary-errors"></div>
+                    <input asp-for="EditBranchViewModel.Id" type="hidden" />
+                    <input asp-for="EditBranchViewModel.StoreId" value="@Model.Id" type="hidden" />
+                    <div class="field">
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="EditBranchViewModel.IsAvailable">
+                            <label class="label" asp-for="EditBranchViewModel.IsAvailable">@Localizer["isBranchAvailable"]</label>
+                        </div>
+                    </div>
+                    <div class=" field">
+                        <label class="label">@Localizer["employee"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="EditBranchViewModel.EmployeeId" asp-items="@(new SelectList(Model.Employees, "Id", "Name"))">
+                                    <option label=" "></option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["essalyVendor"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="EditBranchViewModel.EssalyVendorId">
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <input type="hidden" asp-for="EditBranchViewModel.EssalyVendorName" />
+                    <input type="hidden" asp-for="EditBranchViewModel.EssalyVendorNameAr" />
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["address"]</label>
+                            <input class="input" type="text" asp-for="EditBranchViewModel.Address" required autofocus />
+                            <span asp-validation-for="EditBranchViewModel.Address" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["ordersReceivingPlatform"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="EditBranchViewModel.OrdersReceivingPlatform" asp-items="@(new SelectList(ordersReceivingPlatforms, "Value", "Text"))">
+                                </select>
+                            </div>
+                            <span asp-validation-for="EditBranchViewModel.OrdersReceivingPlatform" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <label class="label">@Localizer["grubtechBranchId"]</label>
+                        <input class="input" type="text" asp-for="EditBranchViewModel.ExternalBranchId" />
+                        <span asp-validation-for="EditBranchViewModel.ExternalBranchId" class="help is-danger"></span>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["workSchedules"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select id="edit-work-schedules" asp-items="@(new SelectList(Model.WorkSchedulesCategories, "Id", fieldName));">
+                                    <option label=" "></option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Saturday Start -->
+                    <div class="field">
+                        <label class="label">@Localizer["saturday"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="EditBranchViewModel.Saturday.ScheduleType" asp-items="@(new SelectList(shiftsTypes, "Value", "Text"))" data-day-of-week="Saturday">
+                                    <option label=" "></option>
+                                </select>
+                            </div>
+                            <span asp-validation-for="EditBranchViewModel.Saturday.ScheduleType" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["firstShiftStart"]</label>
+                            <input class="input" type="time" asp-for="EditBranchViewModel.Saturday.FirstShiftStart" />
+                            <span asp-validation-for="EditBranchViewModel.Saturday.FirstShiftStart" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["firstShiftEnd"]</label>
+                            <input class="input" type="time" asp-for="EditBranchViewModel.Saturday.FirstShiftEnd" />
+                            <span asp-validation-for="EditBranchViewModel.Saturday.FirstShiftEnd" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["secondShiftStart"]</label>
+                            <input class="input" type="time" asp-for="EditBranchViewModel.Saturday.SecondShiftStart" />
+                            <span asp-validation-for="EditBranchViewModel.Saturday.SecondShiftStart" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["secondShiftEnd"]</label>
+                            <input class="input" type="time" asp-for="EditBranchViewModel.Saturday.SecondShiftEnd" />
+                            <span asp-validation-for="EditBranchViewModel.Saturday.SecondShiftEnd" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <!-- Saturday End -->
+                    <!-- Sunday Start -->
+                    <div class="field">
+                        <label class="label">@Localizer["sunday"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="EditBranchViewModel.Sunday.ScheduleType" asp-items="@(new SelectList(shiftsTypes, "Value", "Text"))" data-day-of-week="Sunday">
+                                    <option label=" "></option>
+                                </select>
+                            </div>
+                            <span asp-validation-for="EditBranchViewModel.Sunday.ScheduleType" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["firstShiftStart"]</label>
+                            <input class="input" type="time" asp-for="EditBranchViewModel.Sunday.FirstShiftStart" />
+                            <span asp-validation-for="EditBranchViewModel.Sunday.FirstShiftStart" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["firstShiftEnd"]</label>
+                            <input class="input" type="time" asp-for="EditBranchViewModel.Sunday.FirstShiftEnd" />
+                            <span asp-validation-for="EditBranchViewModel.Sunday.FirstShiftEnd" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["secondShiftStart"]</label>
+                            <input class="input" type="time" asp-for="EditBranchViewModel.Sunday.SecondShiftStart" />
+                            <span asp-validation-for="EditBranchViewModel.Sunday.SecondShiftStart" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["secondShiftEnd"]</label>
+                            <input class="input" type="time" asp-for="EditBranchViewModel.Sunday.SecondShiftEnd" />
+                            <span asp-validation-for="EditBranchViewModel.Sunday.SecondShiftEnd" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <!-- Sunday End -->
+                    <!-- Monday Start -->
+                    <div class="field">
+                        <label class="label">@Localizer["monday"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="EditBranchViewModel.Monday.ScheduleType" asp-items="@(new SelectList(shiftsTypes, "Value", "Text"))" data-day-of-week="Monday">
+                                    <option label=" "></option>
+                                </select>
+                            </div>
+                            <span asp-validation-for="EditBranchViewModel.Monday.ScheduleType" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["firstShiftStart"]</label>
+                            <input class="input" type="time" asp-for="EditBranchViewModel.Monday.FirstShiftStart" />
+                            <span asp-validation-for="EditBranchViewModel.Monday.FirstShiftStart" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["firstShiftEnd"]</label>
+                            <input class="input" type="time" asp-for="EditBranchViewModel.Monday.FirstShiftEnd" />
+                            <span asp-validation-for="EditBranchViewModel.Monday.FirstShiftEnd" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["secondShiftStart"]</label>
+                            <input class="input" type="time" asp-for="EditBranchViewModel.Monday.SecondShiftStart" />
+                            <span asp-validation-for="EditBranchViewModel.Monday.SecondShiftStart" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["secondShiftEnd"]</label>
+                            <input class="input" type="time" asp-for="EditBranchViewModel.Monday.SecondShiftEnd" />
+                            <span asp-validation-for="EditBranchViewModel.Monday.SecondShiftEnd" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <!-- Monday End -->
+                    <!-- Tuesday Start -->
+                    <div class="field">
+                        <label class="label">@Localizer["tuesday"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="EditBranchViewModel.Tuesday.ScheduleType" asp-items="@(new SelectList(shiftsTypes, "Value", "Text"))" data-day-of-week="Tuesday">
+                                    <option label=" "></option>
+                                </select>
+                            </div>
+                            <span asp-validation-for="EditBranchViewModel.Tuesday.ScheduleType" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["firstShiftStart"]</label>
+                            <input class="input" type="time" asp-for="EditBranchViewModel.Tuesday.FirstShiftStart" />
+                            <span asp-validation-for="EditBranchViewModel.Tuesday.FirstShiftStart" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["firstShiftEnd"]</label>
+                            <input class="input" type="time" asp-for="EditBranchViewModel.Tuesday.FirstShiftEnd" />
+                            <span asp-validation-for="EditBranchViewModel.Tuesday.FirstShiftEnd" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["secondShiftStart"]</label>
+                            <input class="input" type="time" asp-for="EditBranchViewModel.Tuesday.SecondShiftStart" />
+                            <span asp-validation-for="EditBranchViewModel.Tuesday.SecondShiftStart" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["secondShiftEnd"]</label>
+                            <input class="input" type="time" asp-for="EditBranchViewModel.Tuesday.SecondShiftEnd" />
+                            <span asp-validation-for="EditBranchViewModel.Tuesday.SecondShiftEnd" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <!-- Tuesday End -->
+                    <!-- Wednesday Start -->
+                    <div class="field">
+                        <label class="label">@Localizer["wednesday"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="EditBranchViewModel.Wednesday.ScheduleType" asp-items="@(new SelectList(shiftsTypes, "Value", "Text"))" data-day-of-week="Wednesday">
+                                    <option label=" "></option>
+                                </select>
+                            </div>
+                            <span asp-validation-for="EditBranchViewModel.Wednesday.ScheduleType" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["firstShiftStart"]</label>
+                            <input class="input" type="time" asp-for="EditBranchViewModel.Wednesday.FirstShiftStart" />
+                            <span asp-validation-for="EditBranchViewModel.Wednesday.FirstShiftStart" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["firstShiftEnd"]</label>
+                            <input class="input" type="time" asp-for="EditBranchViewModel.Wednesday.FirstShiftEnd" />
+                            <span asp-validation-for="EditBranchViewModel.Wednesday.FirstShiftEnd" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["secondShiftStart"]</label>
+                            <input class="input" type="time" asp-for="EditBranchViewModel.Wednesday.SecondShiftStart" />
+                            <span asp-validation-for="EditBranchViewModel.Wednesday.SecondShiftStart" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["secondShiftEnd"]</label>
+                            <input class="input" type="time" asp-for="EditBranchViewModel.Wednesday.SecondShiftEnd" />
+                            <span asp-validation-for="EditBranchViewModel.Wednesday.SecondShiftEnd" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <!-- Wednesday End -->
+                    <!-- Thursday Start -->
+                    <div class="field">
+                        <label class="label">@Localizer["thursday"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="EditBranchViewModel.Thursday.ScheduleType" asp-items="@(new SelectList(shiftsTypes, "Value", "Text"))" data-day-of-week="Thursday">
+                                    <option label=" "></option>
+                                </select>
+                            </div>
+                            <span asp-validation-for="EditBranchViewModel.Thursday.ScheduleType" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["firstShiftStart"]</label>
+                            <input class="input" type="time" asp-for="EditBranchViewModel.Thursday.FirstShiftStart" />
+                            <span asp-validation-for="EditBranchViewModel.Thursday.FirstShiftStart" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["firstShiftEnd"]</label>
+                            <input class="input" type="time" asp-for="EditBranchViewModel.Thursday.FirstShiftEnd" />
+                            <span asp-validation-for="EditBranchViewModel.Thursday.FirstShiftEnd" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["secondShiftStart"]</label>
+                            <input class="input" type="time" asp-for="EditBranchViewModel.Thursday.SecondShiftStart" />
+                            <span asp-validation-for="EditBranchViewModel.Thursday.SecondShiftStart" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["secondShiftEnd"]</label>
+                            <input class="input" type="time" asp-for="EditBranchViewModel.Thursday.SecondShiftEnd" />
+                            <span asp-validation-for="EditBranchViewModel.Thursday.SecondShiftEnd" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <!-- Thursday End -->
+                    <!-- Friday Start -->
+                    <div class="field">
+                        <label class="label">@Localizer["friday"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="EditBranchViewModel.Friday.ScheduleType" asp-items="@(new SelectList(shiftsTypes, "Value", "Text"))" data-day-of-week="Friday">
+                                    <option label=" "></option>
+                                </select>
+                            </div>
+                            <span asp-validation-for="EditBranchViewModel.Friday.ScheduleType" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["firstShiftStart"]</label>
+                            <input class="input" type="time" asp-for="EditBranchViewModel.Friday.FirstShiftStart" />
+                            <span asp-validation-for="EditBranchViewModel.Friday.FirstShiftStart" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["firstShiftEnd"]</label>
+                            <input class="input" type="time" asp-for="EditBranchViewModel.Friday.FirstShiftEnd" />
+                            <span asp-validation-for="EditBranchViewModel.Friday.FirstShiftEnd" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["secondShiftStart"]</label>
+                            <input class="input" type="time" asp-for="EditBranchViewModel.Friday.SecondShiftStart" />
+                            <span asp-validation-for="EditBranchViewModel.Friday.SecondShiftStart" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["secondShiftEnd"]</label>
+                            <input class="input" type="time" asp-for="EditBranchViewModel.Friday.SecondShiftEnd" />
+                            <span asp-validation-for="EditBranchViewModel.Friday.SecondShiftEnd" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <!-- Friday End -->
+                    <div class="field">
+                        <label class="label">@Localizer["location"]</label>
+                        <div id="edit-branch-location-container" style="height: 400px;">
+                        </div>
+                    </div>
+                    <div class="field is-grouped">
+                        <div class="control is-expanded">
+                            <input id="edit-branch-latitude" name="edit-branch-latitude" class="input" type="text" required disabled />
+                            <input type="hidden" asp-for="EditBranchViewModel.Latitude" />
+                        </div>
+                        <div class="control is-expanded">
+                            <input id="edit-branch-longitude" name="edit-branch-longitude" class="input" type="text" required disabled />
+                            <input type="hidden" asp-for="EditBranchViewModel.Longitude" />
+                        </div>
+                    </div>
+                </section>
+                <footer class="modal-card-foot">
+                    <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                    <button class="button is-primary jb-modal-save" type="submit">@Localizer["save"]</button>
+                </footer>
+            </form>
+        </div>
+        <button class="modal-close is-large jb-modal-close" aria-label="close"></button>
+    </div>
+    <!-- Edit Dialogs End -->
+}
+@if (canDelete)
+{
+    <!-- Delete Dialog Start -->
+    <div id="delete-branch-dialog" class="modal">
+        <div class="modal-background jb-modal-close"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">@Localizer["confirmDelete"]</p>
+                <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+            </header>
+            <section class="modal-card-body">
+                <p>@Localizer["confirmDeleteBranch"] <b id="deleted-branch-name"></b></p>
+            </section>
+            <footer class="modal-card-foot">
+                <form method="post" asp-page-handler="Delete">
+                    <input name="Id" type="hidden" />
+                    <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                    <button class="button is-danger jb-modal-close confirm-delete-branch-button" type="submit">@Localizer["delete"]</button>
+                </form>
+            </footer>
+        </div>
+        <button class="modal-close is-large jb-modal-close" aria-label="close"></button>
+    </div>
+}
+
+@section FooterScripts {
+    <script>
+        var workScheduleCategories = JSON.parse('@Html.Raw(await JsonConvertUtils.SerializeAsync(Model.WorkSchedulesCategories))');
+    </script>
+
+    <app-script area="admins/stores" name="branches"></app-script>
+}

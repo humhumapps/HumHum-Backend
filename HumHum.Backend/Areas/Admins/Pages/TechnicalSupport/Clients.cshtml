@@ -1,0 +1,289 @@
+﻿@page
+@model HumHum.Backend.Areas.Admins.Pages.TechnicalSupport.ClientsModel
+@section Styles {
+    <link href="/lib/select2/css/select2.min.css" rel="stylesheet" type="text/css">
+    <stylesheet area="admins/technical-support" name="clients" />
+}
+@section Scripts {
+    <script src="/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script src="/lib/jquery-unobtrusive-ajax/jquery.unobtrusive-ajax.min.js"></script>
+    <script src="/lib/moment-js/moment.min.js"></script>
+    <script src="/lib/select2/js/select2.full.min.js"></script>
+    <script src="@Html.Raw(Model.IsRightToLeft() ? "/lib/select2/js/i18n/ar.js" : "/lib/select2/js/i18n/en.js")"></script>
+}
+@{
+    ViewData["Title"] = Localizer["clientsTechnicalSupport"];
+    var adminPanelViwModel = new AdminPanelViewModel() { Admin = Model.Admin };
+}
+<partial name="../Shared/_AdminPanel.cshtml" model="adminPanelViwModel" />
+<section class="section is-title-bar">
+    <div class="level">
+        <div class="level-left">
+            <div class="level-item">
+                <ul>
+                    <li><a asp-page="/Index">@Localizer["dashboard"]</a></li>
+                    <li><a asp-page="/TechnicalSupport/Clients">@Localizer["clientsTechnicalSupport"]</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="hero is-hero-bar">
+    <div class="hero-body">
+        <div class="level">
+            <div class="level-left">
+                <div class="level-item">
+                    <h1 class="title">
+                        @Localizer["dashboard"]
+                    </h1>
+                </div>
+            </div>
+            <div class="level-right">
+                @if (Model.Admin.CanAdd(Admin.ClientsTechnicalSupportPermission))
+                {
+                    <div class="level-item">
+                        <div class="buttons is-right">
+                            <a id="new-button" class="button is-medium is-primary">
+                                <span class="icon">
+                                    <i class="mdi mdi-plus"></i>
+                                </span>
+                                <span>@Localizer["new"]</span>
+                            </a>
+                        </div>
+                    </div>
+                }
+                @if (Model.Admin.AccountType == AdminAccountType.SystemManager)
+                {
+                    <div class="level-item">
+                        <div class="buttons is-right">
+                            <a class="button is-medium is-link" asp-page="/TechnicalSupport/ClientsSupportTicketsCategories">
+                                <span class="icon">
+                                    <i class="mdi mdi-plus"></i>
+                                </span>
+                                <span>@Localizer["supportTicketsCategories"]</span>
+                            </a>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+<section class="section is-main-section">
+    <div class="card has-table has-mobile-sort-spaced">
+        <form method="get">
+            <div class="level table-header">
+                <div class="level-left">
+                    <div class="level-item">
+                        <div class="select">
+                            <select id="page-size-select" name="pageSize" asp-items="@(new SelectList(new int[] { 10, 25, 50, 100 }, Model.PageSize))">
+                            </select>
+                        </div>
+                    </div>
+                    <div class="level-item">
+                        <div class="select">
+                            @{
+                                var ticketsStatuesValues = new[] {
+                            new { Value = "all", Text =  Localizer["all"]},
+                            new { Value = "processing", Text =  Localizer["processing"]},
+                            new { Value = "processed", Text =  Localizer["processed"]},
+                                                };
+                            }
+                            <select id="tickets-status-select" asp-for="@Model.TicketsStatus" asp-items="@(new SelectList(ticketsStatuesValues, "Value", "Text"))">
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="level-right">
+                    <div class="level-item">
+                        <input id="search-field" name="search" class="input" value="@Model.Search" />
+                    </div>
+                    <div class="level-item">
+                        <button id="search-button" type="submit" class="button is-link">
+                            <span aria-hidden="true"></span> @Localizer["search"]
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div class="card-content">
+            <div class="table-container">
+                <table class="table is-fullwidth is-striped is-hoverable is-sortable is-bordered">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th></th>
+                            <th>@Localizer["name"]</th>
+                            <th>@Localizer["mobileNumber"]</th>
+                            <th>@Localizer["title"]</th>
+                            <th>@Localizer["subtitle"]</th>
+                            <th>@Localizer["serialNumber"]</th>
+                            <th>@Localizer["status"]</th>
+                            <th>@Localizer["dateCreated"]</th>
+                            <th>@Localizer["lastUpdate"]</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            bool isArabic = Model.IsCurrentLanguage(Const.Application.ArabicLanguage);
+
+                            for (int i = 0; i < Model.ViewModel.Items.Count; i++)
+                            {
+                                var supportChat = Model.ViewModel.Items[i];
+                                var ticketStatus = supportChat.Status == SupportTicketStatus.Processing ? "processing" : "processed";
+
+                                var lastMessage = supportChat.Messages?.LastOrDefault();
+                                string rowClass = supportChat.Status == SupportTicketStatus.Processing && lastMessage != null && lastMessage.AccountType != SupportChatAccountType.Admin ? "class=\"has-background-danger has-text-white\"" : "";
+
+                                <tr @Html.Raw(rowClass)>
+                                    <td>@(Model.ViewModel.PagedItems.FirstItemOnPage + i)</td>
+                                    <td>
+                                        <figure class="image">
+                                            <img src="@(supportChat.User?.ProfilePhoto ?? "/images/user.png")" width="96" height="96" />
+                                        </figure>
+                                    </td>
+                                    <td>@supportChat.User?.Name</td>
+                                    <td dir="ltr">@supportChat.User?.MobileNumber</td>
+                                    <td>@(isArabic ? supportChat.Category.ArabicName : supportChat.Category.EnglishName)</td>
+                                    <td>@(isArabic ? supportChat.Subcategory.ArabicName : supportChat.Subcategory.EnglishName)</td>
+                                    <td>@supportChat.SerialNumber</td>
+                                    <td>@Localizer[ticketStatus]</td>
+                                    <td data-utc-time="@supportChat.CreatedAt.ToLocalTime().ToString("o", CultureInfo.InvariantCulture)"></td>
+                                    <td data-utc-time="@supportChat.UpdatedAt.ToLocalTime().ToString("o", CultureInfo.InvariantCulture)"></td>
+                                    <td>
+                                        <div class="level">
+                                            <div class="level-right">
+                                                <div class="level-item">
+                                                    <a class="button is-info" asp-page="/TechnicalSupport/ClientSupportChat" asp-route-id="@supportChat.Id">
+                                                        @Localizer["chat"]
+                                                    </a>
+                                                </div>
+                                                @if (Model.Admin.IsAuthorized(Admin.ClientsPermission))
+                                                {
+                                                    <div class="level-item">
+                                                        <a class="button is-success" asp-page="/Clients/ClientDetails" asp-route-id="@supportChat.User?.Id">
+                                                            @Localizer["clientDetails"]
+                                                        </a>
+                                                    </div>
+                                                }
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="container pagination-container">
+                <nav aria-label="pagination">
+                    @{
+                        string pageUrl = Url.PageLink(pageName: "/TechnicalSupport/Clients", values: new
+                        {
+                            area = "Admins"
+                        });
+
+                        @Html.PagedListPager((IPagedList)Model.ViewModel.PagedItems, (int page) =>
+                    {
+                    string finalUrl = QueryHelpers.AddQueryString(pageUrl, new Dictionary<string, string> {
+                    { "page" , page.ToString(CultureInfo.InvariantCulture)},
+                    { "pageSize" , Model.PageSize.ToString(CultureInfo.InvariantCulture)},
+                    { "filter" , Model.Search ?? "" },
+                    { "ticketsStatus" , Model.TicketsStatus ?? "" },
+                    });
+
+                    return finalUrl;
+                    }, PaginationRenderOptions)
+                    }
+                </nav>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Add Dialog Start -->
+<div id="add-support-ticket-dialog" class="modal">
+    <div class="modal-background jb-modal-close"></div>
+    <div class="modal-card">
+        <header class="modal-card-head">
+            <p class="modal-card-title">@Localizer["addSupportTicket"]</p>
+            <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+        </header>
+        <form id="add-support-ticket-form" method="post" data-ajax="true" data-ajax-method="post" data-ajax-begin="onBegin" data-ajax-success="onSuccess" data-ajax-failure="onFailure" data-ajax-complete="onComplete">
+            <section class="modal-card-body">
+                <div class="content has-text-danger validation-summary-errors"></div>
+                <div class="field">
+                    <label class="label">@Localizer["client"]</label>
+                    <div class="control">
+                        <div class="select">
+                            <select asp-for="AddSupportTicketViewModel.UserId" required>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="label">@Localizer["title"]</label>
+                    <div class="control">
+                        <div class="select">
+                            @{
+                                string fieldName = Model.IsRightToLeft() ? "ArabicName" : "EnglishName";
+                            }
+                            <select asp-for="AddSupportTicketViewModel.SupportTicketCategoryId" asp-items="@(new SelectList(Model.Categories, "Id", fieldName))" required>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="label">@Localizer["subtitle"]</label>
+                    <div class="control">
+                        <div class="select">
+                            <select asp-for="AddSupportTicketViewModel.SupportTicketSubcategoryId" required>
+                                <option value=" "></option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <footer class="modal-card-foot">
+                <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                <button class="button is-primary jb-modal-save" type="submit">@Localizer["save"]</button>
+            </footer>
+        </form>
+    </div>
+</div>
+<!-- Add Dialog End -->
+@section FooterScripts{
+    @*    <script type="module">
+        importScripts('https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js');
+        importScripts('https://www.gstatic.com/firebasejs/8.10.0/firebase-messaging.js');
+        // TODO: Add SDKs for Firebase products that you want to use
+        // https://firebase.google.com/docs/web/setup#available-libraries
+
+        // Your web app's Firebase configuration
+        // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+        const firebaseConfig = {
+        apiKey: "AIzaSyAivE72hp-q3IqPZ2HdfCeJtojJzjCP3N8",
+        authDomain: "chrome-lambda-312411.firebaseapp.com",
+        projectId: "chrome-lambda-312411",
+        storageBucket: "chrome-lambda-312411.appspot.com",
+        messagingSenderId: "506177422876",
+        appId: "1:506177422876:web:2bfc2a89ae70d1f5dfc1d9",
+        measurementId: "G-GWKP1XLH08"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        </script>*@
+    <script>
+        const newSupportTicketTitle = '@Html.Raw(Localizer["appName"])';
+        const newSupportTicketMessage = '@Html.Raw(Localizer["clientSupportTicketWasOpened"])';
+
+        const newMessageTitle = '@Html.Raw(Localizer["appName"])';
+        const newMessageNotificationMessage = '@Html.Raw(Localizer["newClientMessage"])';
+
+        const supportTicketsCategoris = JSON.parse('@Html.Raw(await JsonConvertUtils.SerializeAsync(Model.Categories))');
+    </script>
+    <script src="/lib/signalr/signalr.min.js"></script>
+
+    <app-script area="admins/technical-support" name="clients"></app-script>
+}

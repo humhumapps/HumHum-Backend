@@ -1,0 +1,335 @@
+﻿@page
+@model HumHum.Backend.Areas.Admins.Pages.Stores.CategoriesModel
+@section Styles {
+    <link href="/lib/select2/css/select2.min.css" rel="stylesheet" type="text/css">
+    <stylesheet area="admins/stores" name="categories" />
+}
+@section Scripts {
+    <script src="/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script src="/lib/jquery-unobtrusive-ajax/jquery.unobtrusive-ajax.min.js"></script>
+    <script src="/lib/select2/js/select2.full.min.js"></script>
+    <script src="@Html.Raw(Model.IsRightToLeft() ? "/lib/select2/js/i18n/ar.js" : "/lib/select2/js/i18n/en.js")"></script>
+
+    <app-script area="admins/stores" name="categories"></app-script>
+}
+@{
+    ViewData["Title"] = Localizer["storesCategories"];
+    var adminPanelViwModel = new AdminPanelViewModel() { Admin = Model.Admin };
+}
+<partial name="../Shared/_AdminPanel.cshtml" model="adminPanelViwModel" />
+<section class="section is-title-bar">
+    <div class="level">
+        <div class="level-left">
+            <div class="level-item">
+                <ul>
+                    <li><a asp-page="/Stores/Index">@Localizer["stores"]</a></li>
+                    <li><a asp-page="/Stores/Categories">@Localizer["storesCategories"]</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="hero is-hero-bar">
+    <div class="hero-body">
+        <div class="level">
+            <div class="level-left">
+                <div class="level-item">
+                    <h1 class="title">
+                        @Localizer["dashboard"]
+                    </h1>
+                </div>
+            </div>
+            @{
+                bool canAdd = Model.Admin.CanAdd(Admin.StoresCategoriesPermission);
+            }
+            @if (canAdd)
+            {
+                <div class="level-right">
+                    <div class="level-item">
+                        <div class="buttons is-right">
+                            <a id="new-button" class="button is-medium is-primary">
+                                <span class="icon">
+                                    <i class="mdi mdi-plus"></i>
+                                </span>
+                                <span>@Localizer["new"]</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+<section class="section is-main-section">
+    <div class="card has-table has-mobile-sort-spaced">
+        <header class="card-header">
+            <p class="card-header-title">
+                <span class="icon"><i class="mdi mdi-account-multiple"></i></span>
+                @Localizer["storesCategories"]
+            </p>
+            <a asp-page="/Stores/Categories" class="card-header-icon">
+                <span class="icon"><i class="mdi mdi-reload"></i></span>
+            </a>
+        </header>
+        <div class="card-content">
+            <div class="table-container">
+
+                <table class="table is-fullwidth is-striped is-hoverable is-sortable is-bordered">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>@Localizer["arabicName"]</th>
+                            <th>@Localizer["englishName"]</th>
+                            <th>@Localizer["status"]</th>
+                            <th>@Localizer["image"]</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            bool canEdit = Model.Admin.CanWrite(Admin.StoresCategoriesPermission);
+                            bool canDelete = Model.Admin.CanDelete(Admin.StoresCategoriesPermission);
+
+                            for (int i = 0; i < Model.StoresCategories.Count; i++)
+                            {
+                                var category = Model.StoresCategories[i];
+
+                                string statusText, statusTextColorClass;
+
+                                if (category.IsActive)
+                                {
+                                    statusText = "active";
+                                    statusTextColorClass = "has-text-success";
+                                }
+                                else
+                                {
+                                    statusText = "inactive";
+                                    statusTextColorClass = "has-text-danger";
+                                }
+
+                                <tr>
+                                    <td>@category.Position</td>
+                                    <td>@category.ArabicName</td>
+                                    <td>@category.EnglishName</td>
+                                    <td class="@statusTextColorClass">@Localizer[statusText]</td>
+                                    <td>
+                                        <img src="@category.Image" width="96" height="96" />
+                                    </td>
+                                    <td>
+                                        <div class="buttons is-right">
+                                            @if (canEdit)
+                                            {
+                                                <a class="button is-success edit-store-category-button" data-id="@category.Id">
+                                                    @Localizer["edit"]
+                                                </a>
+                                            }
+                                            @if (canDelete)
+                                            {
+                                                <a class="button is-danger delete-store-category-button" data-id="@category.Id">
+                                                    @Localizer["delete"]
+                                                </a>
+                                            }
+                                        </div>
+                                    </td>
+                                    <td style="display: none;">
+                                        <div id="@category.Id" data-arabic-name="@category.ArabicName" data-english-name="@category.EnglishName"
+                                             data-position="@category.Position" data-image="@category.Image" data-is-active="@category.IsActive"
+                                             data-citc-authority-id="@category.CITCAuthorityId" data-citc-category-id="@category.CITCCategoryId"></div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+@if (canAdd)
+{
+    <!-- Add Dialog Start -->
+    <div id="add-store-category-dialog" class="modal">
+        <div class="modal-background jb-modal-close"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">@Localizer["addStoreCategory"]</p>
+                <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+            </header>
+            <form id="add-store-category-form" method="post" enctype="multipart/form-data" asp-page-handler="Add" data-ajax="true" data-ajax-method="post" data-ajax-begin="onBegin" data-ajax-success="onAddSuccess" data-ajax-failure="onFailure" data-ajax-complete="onComplete">
+                <section class="modal-card-body">
+                    <div class="content has-text-danger validation-summary-errors"></div>
+                    <div class="field">
+                        <div class="control mb-5">
+                            <figure class="image">
+                                <img class="add-store-category-image" width="96" height="96" src="/images/black-logo.png" />
+                            </figure>
+                            <input id="add-store-category-image-input" asp-for="AddStoreCategoryViewModel.Image" type="file" style="display: none;" accept=".png, .jpg, .jpeg, .svg" />
+                            <span asp-validation-for="AddStoreCategoryViewModel.Image" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["arabicName"]</label>
+                            <input class="input" type="text" asp-for="AddStoreCategoryViewModel.ArabicName" required />
+                            <span asp-validation-for="AddStoreCategoryViewModel.ArabicName" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["englishName"]</label>
+                            <input class="input" type="text" asp-for="AddStoreCategoryViewModel.EnglishName" required />
+                            <span asp-validation-for="AddStoreCategoryViewModel.EnglishName" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["position"]</label>
+                            <input class="input" type="number" asp-for="AddStoreCategoryViewModel.Position" required min="1" />
+                            <span asp-validation-for="AddStoreCategoryViewModel.Position" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control switch-control">
+                            <label class="switch is-rounded">
+                                <input type="checkbox" asp-for="AddStoreCategoryViewModel.IsActive">
+                                <span class="check"></span>
+                                <span class="control-label">@Localizer["status"]</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["citcAuthority"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="AddStoreCategoryViewModel.CITCAuthorityId">
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["citcCategory"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="AddStoreCategoryViewModel.CITCCategoryId">
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <footer class="modal-card-foot">
+                    <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                    <button class="button is-primary jb-modal-save" type="submit">@Localizer["save"]</button>
+                </footer>
+            </form>
+        </div>
+        <button class="modal-close is-large" aria-label="close"></button>
+    </div>
+    <!-- Add Dialog End -->
+}
+@if (canEdit)
+{
+    <!-- Edit Dialog Start -->
+    <div id="edit-store-category-dialog" class="modal">
+        <div class="modal-background jb-modal-close"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">@Localizer["editStoreCategory"]</p>
+                <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+            </header>
+            <form id="edit-store-category-form" method="post" enctype="multipart/form-data" asp-page-handler="Edit" data-ajax="true" data-ajax-method="post" data-ajax-begin="onBegin" data-ajax-success="onEditSuccess" data-ajax-failure="onFailure" data-ajax-complete="onComplete">
+                <section class="modal-card-body">
+                    <div class="content has-text-danger validation-summary-errors"></div>
+                    <input asp-for="EditStoreCategoryViewModel.Id" type="hidden" />
+                    <input asp-for="EditStoreCategoryViewModel.ImageUrl" type="hidden" />
+                    <div class="field">
+                        <div class="control mb-5">
+                            <figure class="image">
+                                <img class="edit-store-category-image" width="96" height="96" src="/images/black-logo.png" />
+                            </figure>
+                            <input id="edit-store-category-image-input" asp-for="EditStoreCategoryViewModel.Image" type="file" style="display: none;" accept=".png, .jpg, .jpeg, .svg" />
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["arabicName"]</label>
+                            <input class="input" type="text" asp-for="EditStoreCategoryViewModel.ArabicName" required />
+                            <span asp-validation-for="EditStoreCategoryViewModel.ArabicName" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["englishName"]</label>
+                            <input class="input" type="tel" asp-for="EditStoreCategoryViewModel.EnglishName" required />
+                            <span asp-validation-for="EditStoreCategoryViewModel.EnglishName" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["position"]</label>
+                            <input class="input" type="number" asp-for="EditStoreCategoryViewModel.Position" required min="1" />
+                            <span asp-validation-for="EditStoreCategoryViewModel.Position" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control switch-control">
+                            <label class="switch is-rounded">
+                                <input type="checkbox" asp-for="EditStoreCategoryViewModel.IsActive">
+                                <span class="check"></span>
+                                <span class="control-label">@Localizer["status"]</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["citcAuthority"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="EditStoreCategoryViewModel.CITCAuthorityId">
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["citcCategory"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="EditStoreCategoryViewModel.CITCCategoryId">
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <footer class="modal-card-foot">
+                    <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                    <button class="button is-primary jb-modal-save" type="submit">@Localizer["save"]</button>
+                </footer>
+            </form>
+        </div>
+        <button class="modal-close is-large jb-modal-close" aria-label="close"></button>
+    </div>
+    <!-- Edit Dialogs End -->
+}
+@if (canDelete)
+{
+    <!-- Delete Dialog Start -->
+    <div id="delete-store-category-dialog" class="modal">
+        <div class="modal-background jb-modal-close"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">@Localizer["confirmDelete"]</p>
+                <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+            </header>
+            <section class="modal-card-body">
+                <p>@Localizer["confirmDeleteStoreCategory"] <b id="deleted-store-category-name"></b></p>
+            </section>
+            <footer class="modal-card-foot">
+                <form method="post" asp-page-handler="Delete">
+                    <input name="Id" type="hidden" />
+                    <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                    <button class="button is-danger jb-modal-close confirm-delete-store-category-button" type="submit">@Localizer["delete"]</button>
+                </form>
+            </footer>
+        </div>
+        <button class="modal-close is-large jb-modal-close" aria-label="close"></button>
+    </div>
+    <!-- Delete Dialog End -->
+}

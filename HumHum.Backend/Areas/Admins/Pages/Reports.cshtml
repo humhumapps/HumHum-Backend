@@ -1,0 +1,251 @@
+﻿@page
+@model HumHum.Backend.Areas.Admins.Pages.ReportsModel
+@section Styles {
+    <link href="/lib/select2/css/select2.min.css" rel="stylesheet" type="text/css">
+    <link href="/lib/tagify/tagify.css" rel="stylesheet" type="text/css">
+    <stylesheet area="admins" name="reports" />
+}
+@section Scripts {
+    <script src="/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script src="/lib/tagify/tagify.min.js"></script>
+    <script src="/lib/tagify/tagify.polyfills.min.js"></script>
+    <script src="/lib/select2/js/select2.full.min.js"></script>
+    <script src="@Html.Raw(Model.IsRightToLeft() ? "/lib/select2/js/i18n/ar.js" : "/lib/select2/js/i18n/en.js")"></script>
+    <script src="/lib/moment-js/moment.min.js"></script>
+
+}
+@{
+    ViewData["Title"] = Localizer["reports"];
+    var adminPanelViwModel = new AdminPanelViewModel() { Admin = Model.Admin };
+}
+<partial name="Shared/_AdminPanel.cshtml" model="adminPanelViwModel" />
+<section class="section is-title-bar">
+    <div class="level">
+        <div class="level-left">
+            <div class="level-item">
+                <ul>
+                    <li><a asp-page="/Reports">@Localizer["reports"]</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="hero is-hero-bar">
+    <div class="hero-body">
+        <div class="level">
+            <div class="level-left">
+                <div class="level-item">
+                    <h1 class="title">
+                        @Localizer["reports"]
+                    </h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="section is-main-section">
+    <div class="card has-table has-mobile-sort-spaced">
+        <header class="card-header">
+            <p class="card-header-title">
+                <span class="icon"><i class="mdi mdi-account-multiple"></i></span>
+                @Localizer["exportReport"]
+            </p>
+        </header>
+        <div class="card-content">
+            <form id="export-report-form" method="post">
+                <div class="content has-text-danger validation-summary-errors" asp-validation-summary="ModelOnly"></div>
+                @{
+                    var reportTypes = new[] {
+                        new { Value = HumHum.Backend.ViewModels.Admins.Reports.ReportType.OrdersReport, Text = Localizer["ordersReport"] },
+                        new { Value = HumHum.Backend.ViewModels.Admins.Reports.ReportType.ContractedStoresAccountingReport, Text = Localizer["contractedStoresAccountingReport"] },
+                        new { Value = HumHum.Backend.ViewModels.Admins.Reports.ReportType.RevenuesReport, Text = Localizer["revenuesReport"] },
+                        new { Value = HumHum.Backend.ViewModels.Admins.Reports.ReportType.CaptainsAccountingReport, Text = Localizer["captainsAccountingReport"] },
+                        new { Value = HumHum.Backend.ViewModels.Admins.Reports.ReportType.StoresAccountingReport, Text = Localizer["storesAccountingReport"] },
+                        new { Value = HumHum.Backend.ViewModels.Admins.Reports.ReportType.OneCaptainAccountingReport, Text = Localizer["oneCaptainAccountingReport"] },
+                        new { Value = HumHum.Backend.ViewModels.Admins.Reports.ReportType.OneStoreAccountingReport, Text = Localizer["oneStoreAccountingReport"] },
+                    };
+                }
+                <div class="field">
+                    <div class="control">
+                        <div class="field">
+                            <label class="label">@Localizer["reportType"]</label>
+                            <div class="control">
+                                <div class="select">
+                                    <select asp-for="ViewModel.ReportType" asp-items="@(new SelectList(reportTypes, "Value", "Text"))">
+                                    </select>
+                                </div>
+                                <span asp-validation-for="ViewModel.ReportType" class="help is-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                @{
+                    var contractedStoresTargets = new[]
+                    {
+                        new { Value = HumHum.Backend.ViewModels.Admins.Reports.ContractedStoresReportTarget.All, Text = Localizer["all"] },
+                        new { Value = HumHum.Backend.ViewModels.Admins.Reports.ContractedStoresReportTarget.MultipleStores, Text = Localizer["multipleStores"] },
+                        new { Value = HumHum.Backend.ViewModels.Admins.Reports.ContractedStoresReportTarget.SpecificStore, Text = Localizer["specificStore"] },
+                    };
+                }
+                <div class="field is-hidden">
+                    <label class="label">@Localizer["contractedStoresReportType"]</label>
+                    <div class="control mb-5">
+                        <div class="select">
+                            <select asp-for="ViewModel.ContractedStoresReportTarget" asp-items="@(new SelectList(contractedStoresTargets, "Value", "Text"))">
+                                <option label=" "></option>
+                            </select>
+                        </div>
+                        <span asp-validation-for="ViewModel.ContractedStoresReportTarget" class="help is-danger"></span>
+                    </div>
+                </div>
+                @{
+                    var orderStatuses = new[] {
+                        new { Value = OrderStatus.UnConfirmed, Text = Localizer["unconfirmedOrder"] },
+                        new { Value = OrderStatus.Confirmed, Text = Localizer["orderConfirmed"] },
+                        new { Value = OrderStatus.AcceptedByCaptain, Text = Localizer["acceptedByCaptain"] },
+                        new { Value = OrderStatus.CaptainPickedUp, Text = Localizer["captainPickedUp"] },
+                        new { Value = OrderStatus.CaptainDroppedOff, Text = Localizer["captainDroppedOff"] },
+                        new { Value = OrderStatus.CanceledByClient, Text = Localizer["canceledByClient"] },
+                        new { Value = OrderStatus.CanceledByCaptain, Text = Localizer["canceledByCaptain"] },
+                        new { Value = OrderStatus.NoCaptainsFound, Text = Localizer["noCaptainsFound"] },
+                    };
+                }
+                <div class="field is-hidden">
+                    <label class="label">@Localizer["orderStatus"]</label>
+                    <div class="control mb-5">
+                        <div class="select">
+                            <select asp-for="ViewModel.OrderStatus" asp-items="@(new SelectList(orderStatuses, "Value", "Text"))">
+                                <option label=" "></option>
+                            </select>
+                        </div>
+                        <span asp-validation-for="ViewModel.OrderStatus" class="help is-danger"></span>
+                    </div>
+                </div>
+                @{
+                    var paymentMethods = new[] {
+                        new { Value = "all", Text = Localizer["all"] },
+                        new { Value = "cash", Text = Localizer["cash"] },
+                        new { Value = "electronicPayment", Text = Localizer["electronicPayment"] }
+                    };
+                }
+                <div class="field is-hidden">
+                    <label class="label">@Localizer["paymentMethod"]</label>
+                    <div class="control mb-5">
+                        <div class="select">
+                            <select asp-for="ViewModel.PaymentMethod" asp-items="@(new SelectList(paymentMethods, "Value", "Text"))">
+                            </select>
+                        </div>
+                        <span asp-validation-for="ViewModel.PaymentMethod" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field is-hidden">
+                    <label class="label">@Localizer["captain"]</label>
+                    <div class="control mb-5">
+                        <div class="select">
+                            <select asp-for="ViewModel.TargetCaptain">
+                            </select>
+                        </div>
+                        <span asp-validation-for="ViewModel.TargetCaptain" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field is-hidden">
+                    <label class="label">@Localizer["store"]</label>
+                    <div class="control">
+                        <div class="select">
+                            <select asp-for="ViewModel.TargetStore">
+                            </select>
+                        </div>
+                        <span asp-validation-for="ViewModel.TargetStore" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field is-hidden">
+                    <label class="label">@Localizer["stores"]</label>
+                    <div class="control">
+                        <div class="select">
+                            <select asp-for="ViewModel.TargetStores">
+                            </select>
+                        </div>
+                        <span asp-validation-for="ViewModel.TargetStores" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <input class="is-checkradio" type="checkbox" asp-for="ViewModel.HasTimeRange">
+                        <label class="label" asp-for="ViewModel.HasTimeRange">@Localizer["setTimeRange"]</label>
+                        <span asp-validation-for="ViewModel.HasTimeRange" class="help is-danger"></span>
+                    </div>
+                </div>
+                @{
+                    var orderTimes = new[] {
+                        new { Value = OrderStatus.UnConfirmed, Text = Localizer["orderStartTime"] },
+                        new { Value = OrderStatus.Confirmed, Text = Localizer["confirmationTime"] },
+                        new { Value = OrderStatus.AcceptedByCaptain, Text = Localizer["acceptanceTime"] },
+                        new { Value = OrderStatus.CaptainPickedUp, Text = Localizer["pickUpTime"] },
+                        new { Value = OrderStatus.CaptainDroppedOff, Text = Localizer["dropOffTime"] },
+                        new { Value = OrderStatus.CanceledByClient, Text = Localizer["cancellationTime"] },
+                    };
+                }
+                <div class="field is-hidden">
+                    <label class="label">@Localizer["orderTimeField"]</label>
+                    <div class="control mb-5">
+                        <div class="select">
+                            <select asp-for="ViewModel.TimeFieldOrderStatus" asp-items="@(new SelectList(orderTimes, "Value", "Text"))">
+                                <option label=" "></option>
+                            </select>
+                        </div>
+                        <span asp-validation-for="ViewModel.TimeFieldOrderStatus" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field is-hidden">
+                    <div class="control">
+                        <label class="label">@Localizer["startDate"]</label>
+                        <input class="input" type="datetime-local" asp-for="ViewModel.From" />
+                        <span asp-validation-for="ViewModel.From" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field is-hidden">
+                    <div class="control">
+                        <label class="label">@Localizer["endDate"]</label>
+                        <input class="input" type="datetime-local" asp-for="ViewModel.To" />
+                        <span asp-validation-for="ViewModel.To" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <input class="is-checkradio" type="checkbox" asp-for="ViewModel.DownloadReport" checked>
+                        <label class="label" asp-for="ViewModel.DownloadReport">@Localizer["downloadReport"]</label>
+                        <span asp-validation-for="ViewModel.DownloadReport" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <input class="is-checkradio" type="checkbox" asp-for="ViewModel.EmailReport">
+                        <label class="label" asp-for="ViewModel.EmailReport">@Localizer["emailReport"]</label>
+                        <span asp-validation-for="ViewModel.EmailReport" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field is-hidden">
+                    <div class="control">
+                        <label class="label">@Localizer["emailsAddresses"]</label>
+                        @{
+                            string emails = Model.ViewModel?.Emails != null ? string.Join(",", Model.ViewModel.Emails) : "";
+                        }
+                        <input class="input" type="text" asp-for="ViewModel.Emails" value="@emails" />
+                        <span asp-validation-for="ViewModel.Emails" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field is-grouped is-grouped-right">
+                    <div class="control">
+                        <button class="button is-primary is-rounded" type="submit">@Localizer["export"]</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+@section FooterScripts {
+    <script>
+        var errorDuplicateEmail = '@Html.Raw(Localizer["errorDuplicateEmail"])';
+    </script>
+    <app-script area="admins" name="reports"></app-script>
+}

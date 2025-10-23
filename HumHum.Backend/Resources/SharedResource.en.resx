@@ -1,0 +1,3526 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="absence" xml:space="preserve">
+    <value>Absence</value>
+  </data>
+  <data name="acceptanceTime" xml:space="preserve">
+    <value>Acceptance time</value>
+  </data>
+  <data name="acceptedByCaptain" xml:space="preserve">
+    <value>Accepted by captain</value>
+  </data>
+  <data name="acceptedByCaptainOrderStatus" xml:space="preserve">
+    <value>The order was accepted by the captain, and the preparation of the request and the issuance of the invoice have not yet been completed</value>
+  </data>
+  <data name="accountAndSettings" xml:space="preserve">
+    <value>Account and settings</value>
+  </data>
+  <data name="accountsDeletion" xml:space="preserve">
+    <value>Accounts deletion</value>
+  </data>
+  <data name="accountStatus" xml:space="preserve">
+    <value>Account status</value>
+  </data>
+  <data name="accountType" xml:space="preserve">
+    <value>Account type</value>
+  </data>
+  <data name="activateAddon" xml:space="preserve">
+    <value>Activate this addon automatically</value>
+  </data>
+  <data name="activateAddonChoice" xml:space="preserve">
+    <value>Activate this choice automatically</value>
+  </data>
+  <data name="activateAutomaticCaptainsAccountsClosing" xml:space="preserve">
+    <value>Activate the automatic closing day for captains whose wallet balance is negative</value>
+  </data>
+  <data name="activateComingSoonMode" xml:space="preserve">
+    <value>Activate coming soon mode</value>
+  </data>
+  <data name="activateFreeCaptainsDay" xml:space="preserve">
+    <value>Activate the free day for captains (which is the day where no commission is taken from captains)</value>
+  </data>
+  <data name="active" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="addAccess" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="addAccountDeletionReason" xml:space="preserve">
+    <value>Add account deletion reason</value>
+  </data>
+  <data name="addAdmin" xml:space="preserve">
+    <value>Add admin</value>
+  </data>
+  <data name="addAdvertisement" xml:space="preserve">
+    <value>Add advertisement</value>
+  </data>
+  <data name="addApiKey" xml:space="preserve">
+    <value>Add api key</value>
+  </data>
+  <data name="addBranch" xml:space="preserve">
+    <value>Add branch</value>
+  </data>
+  <data name="addCancellationReason" xml:space="preserve">
+    <value>Add cancellation reason</value>
+  </data>
+  <data name="addCategory" xml:space="preserve">
+    <value>Add category</value>
+  </data>
+  <data name="addCity" xml:space="preserve">
+    <value>Add city</value>
+  </data>
+  <data name="addCoupon" xml:space="preserve">
+    <value>Add coupon</value>
+  </data>
+  <data name="addDocumentCategory" xml:space="preserve">
+    <value>Add document category</value>
+  </data>
+  <data name="addDue" xml:space="preserve">
+    <value>Add due</value>
+  </data>
+  <data name="addEmployee" xml:space="preserve">
+    <value>Add employee</value>
+  </data>
+  <data name="addIncomeTax" xml:space="preserve">
+    <value>Add Income tax</value>
+  </data>
+  <data name="addOffer" xml:space="preserve">
+    <value>Add offer</value>
+  </data>
+  <data name="addonIsPaid" xml:space="preserve">
+    <value>Addon is paid</value>
+  </data>
+  <data name="addonIsRequired" xml:space="preserve">
+    <value>Addon is required</value>
+  </data>
+  <data name="addPayment" xml:space="preserve">
+    <value>Add payment</value>
+  </data>
+  <data name="addPoint" xml:space="preserve">
+    <value>Add point</value>
+  </data>
+  <data name="addProduct" xml:space="preserve">
+    <value>Add product</value>
+  </data>
+  <data name="addProductAddon" xml:space="preserve">
+    <value>Add product addon</value>
+  </data>
+  <data name="addProductAddonChoice" xml:space="preserve">
+    <value>Add product addon choice</value>
+  </data>
+  <data name="addProductCategory" xml:space="preserve">
+    <value>Add product category</value>
+  </data>
+  <data name="address" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="addresses" xml:space="preserve">
+    <value>Addresses</value>
+  </data>
+  <data name="addressPickerTimeLimit" xml:space="preserve">
+    <value>In minutes the time after last app usgae the address picker dialog will be shown to the clients</value>
+  </data>
+  <data name="addStore" xml:space="preserve">
+    <value>Add store</value>
+  </data>
+  <data name="addStoreCategory" xml:space="preserve">
+    <value>Add store category</value>
+  </data>
+  <data name="addSubcategory" xml:space="preserve">
+    <value>Add subcategory</value>
+  </data>
+  <data name="addSupportTicket" xml:space="preserve">
+    <value>Add support ticket</value>
+  </data>
+  <data name="addTaxIncome" xml:space="preserve">
+    <value>Add tax income</value>
+  </data>
+  <data name="addWorkSchedule" xml:space="preserve">
+    <value>Add work schedule</value>
+  </data>
+  <data name="admin" xml:space="preserve">
+    <value>Admin</value>
+  </data>
+  <data name="admins" xml:space="preserve">
+    <value>Admins</value>
+  </data>
+  <data name="advertisement" xml:space="preserve">
+    <value>Advertisement</value>
+  </data>
+  <data name="advertisements" xml:space="preserve">
+    <value>Advertisements</value>
+  </data>
+  <data name="advertisementType" xml:space="preserve">
+    <value>Advertisement type</value>
+  </data>
+  <data name="airDistance" xml:space="preserve">
+    <value>Air distance</value>
+  </data>
+  <data name="all" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="allCaptains" xml:space="preserve">
+    <value>All captains</value>
+  </data>
+  <data name="allOrders" xml:space="preserve">
+    <value>All orders</value>
+  </data>
+  <data name="allowMultipleDiscounts" xml:space="preserve">
+    <value>Allow multiple discounts (coupon - offer - wallet credit) in one order</value>
+  </data>
+  <data name="allowSendingOrdersToTga" xml:space="preserve">
+    <value>Allow sending orders to transport general authority</value>
+  </data>
+  <data name="allStores" xml:space="preserve">
+    <value>All stores</value>
+  </data>
+  <data name="allTransactions" xml:space="preserve">
+    <value>All transactions</value>
+  </data>
+  <data name="amount" xml:space="preserve">
+    <value>Amount</value>
+  </data>
+  <data name="amountDeductedFromCaptain" xml:space="preserve">
+    <value>Amount deducted from captain's wallet</value>
+  </data>
+  <data name="amountDeductedFromCaptainForStcPay" xml:space="preserve">
+    <value>Amount deducted from captain's wallet and sent via STC Pay</value>
+  </data>
+  <data name="amountSentToCaptain" xml:space="preserve">
+    <value>Amount credited to the captain's wallet</value>
+  </data>
+  <data name="and" xml:space="preserve">
+    <value>and</value>
+  </data>
+  <data name="android" xml:space="preserve">
+    <value>Android</value>
+  </data>
+  <data name="androidCaptainAppDate" xml:space="preserve">
+    <value>Android captain app date</value>
+  </data>
+  <data name="androidCaptainAppVersion" xml:space="preserve">
+    <value>Android captain app version (Enter 0 to disable check)</value>
+  </data>
+  <data name="androidClientAppDate" xml:space="preserve">
+    <value>Android client app date</value>
+  </data>
+  <data name="androidClientAppVersion" xml:space="preserve">
+    <value>Android client app version (Enter 0 to disable check)</value>
+  </data>
+  <data name="androidEmployeeAppDate" xml:space="preserve">
+    <value>Android partner app date</value>
+  </data>
+  <data name="androidEmployeeAppVersion" xml:space="preserve">
+    <value>Android partner app version (Enter 0 to disable check)</value>
+  </data>
+  <data name="apiKeyRole" xml:space="preserve">
+    <value>Api key role</value>
+  </data>
+  <data name="apiKeys" xml:space="preserve">
+    <value>Api keys</value>
+  </data>
+  <data name="appCheckout" xml:space="preserve">
+    <value>Checkout</value>
+  </data>
+  <data name="appCheckoutPage" xml:space="preserve">
+    <value>HumHum checkout page</value>
+  </data>
+  <data name="applePay" xml:space="preserve">
+    <value>Apple Pay</value>
+  </data>
+  <data name="appName" xml:space="preserve">
+    <value>HumHum | هم هم</value>
+  </data>
+  <data name="april" xml:space="preserve">
+    <value>April</value>
+  </data>
+  <data name="arabic" xml:space="preserve">
+    <value>العربية</value>
+  </data>
+  <data name="arabicDescription" xml:space="preserve">
+    <value>Arabic description</value>
+  </data>
+  <data name="arabicHtmlContent" xml:space="preserve">
+    <value>Arabic html content</value>
+  </data>
+  <data name="arabicMessage" xml:space="preserve">
+    <value>Arabic message</value>
+  </data>
+  <data name="arabicName" xml:space="preserve">
+    <value>Arabic name</value>
+  </data>
+  <data name="arabicPrivacyPolicy" xml:space="preserve">
+    <value>Arabic privacy policy</value>
+  </data>
+  <data name="arabicTermsAndConditions" xml:space="preserve">
+    <value>Arabic terms and conditions</value>
+  </data>
+  <data name="arabicTitle" xml:space="preserve">
+    <value>Arabic title</value>
+  </data>
+  <data name="attendanceRecord" xml:space="preserve">
+    <value>Attendance record</value>
+  </data>
+  <data name="august" xml:space="preserve">
+    <value>August</value>
+  </data>
+  <data name="automaticCaptainsApproval" xml:space="preserve">
+    <value>Automatically approve captains</value>
+  </data>
+  <data name="automaticCaptainsPayouts" xml:space="preserve">
+    <value>Send captains dues automatically using STC Pay payouts</value>
+  </data>
+  <data name="available" xml:space="preserve">
+    <value>Available</value>
+  </data>
+  <data name="availableService" xml:space="preserve">
+    <value>Service is available</value>
+  </data>
+  <data name="backToLogin" xml:space="preserve">
+    <value>Back to login</value>
+  </data>
+  <data name="beginningDate" xml:space="preserve">
+    <value>Beginning date</value>
+  </data>
+  <data name="birthdate" xml:space="preserve">
+    <value>Birthdate</value>
+  </data>
+  <data name="blocked" xml:space="preserve">
+    <value>Blocked</value>
+  </data>
+  <data name="branchDetails" xml:space="preserve">
+    <value>Branch details</value>
+  </data>
+  <data name="branches" xml:space="preserve">
+    <value>Branches</value>
+  </data>
+  <data name="busy" xml:space="preserve">
+    <value>Busy</value>
+  </data>
+  <data name="calories" xml:space="preserve">
+    <value>Calories</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="canceledByCaptain" xml:space="preserve">
+    <value>Cancelled by captain</value>
+  </data>
+  <data name="canceledByCaptainOrderStatus" xml:space="preserve">
+    <value>The request was canceled by the captain</value>
+  </data>
+  <data name="canceledByClient" xml:space="preserve">
+    <value>Cancelled by client</value>
+  </data>
+  <data name="canceledByClientOrderStatus" xml:space="preserve">
+    <value>The order has been canceled by the client</value>
+  </data>
+  <data name="cancellationReason" xml:space="preserve">
+    <value>Cancellation reason</value>
+  </data>
+  <data name="cancellationRequest" xml:space="preserve">
+    <value>The order has been canceled at the request of</value>
+  </data>
+  <data name="cancellationTime" xml:space="preserve">
+    <value>Cancellation time</value>
+  </data>
+  <data name="cancelledOrders" xml:space="preserve">
+    <value>Cancelled orders</value>
+  </data>
+  <data name="cancelling" xml:space="preserve">
+    <value>Cancelling</value>
+  </data>
+  <data name="cancelOrder" xml:space="preserve">
+    <value>Cancel order</value>
+  </data>
+  <data name="cancelOrderConfirmation" xml:space="preserve">
+    <value>Are you sure you want to cancel this order?</value>
+  </data>
+  <data name="candidatesCaptains" xml:space="preserve">
+    <value>Captains whom the request was sent to</value>
+  </data>
+  <data name="captain" xml:space="preserve">
+    <value>Captain</value>
+  </data>
+  <data name="captainCheckoutMessage" xml:space="preserve">
+    <value>Welcome dear captain. Thank you for choosing HumHum. In this page you can complete your payment.</value>
+  </data>
+  <data name="captainDeliveryPrice" xml:space="preserve">
+    <value>Captain delivery price</value>
+  </data>
+  <data name="captainDetails" xml:space="preserve">
+    <value>Captain Details</value>
+  </data>
+  <data name="captainDidRateClient" xml:space="preserve">
+    <value>Captain did rate client</value>
+  </data>
+  <data name="captainDispatchInfo" xml:space="preserve">
+    <value>Attempt number {0} at:</value>
+  </data>
+  <data name="captainDroppedOff" xml:space="preserve">
+    <value>Dropped off</value>
+  </data>
+  <data name="captainDroppedOffOrderStatus" xml:space="preserve">
+    <value>The order was delivered by the captain</value>
+  </data>
+  <data name="captainDues" xml:space="preserve">
+    <value>Captain dues</value>
+  </data>
+  <data name="captainFees" xml:space="preserve">
+    <value>Captain fees</value>
+  </data>
+  <data name="captainFeesLimit" xml:space="preserve">
+    <value>Captain fees limit which after negative wallet balance reaches it he will no longer can accept orders</value>
+  </data>
+  <data name="captainHasDues" xml:space="preserve">
+    <value>Has dues</value>
+  </data>
+  <data name="captainHasNoDues" xml:space="preserve">
+    <value>Has no dues</value>
+  </data>
+  <data name="captainLastLocationUpdateLimit" xml:space="preserve">
+    <value>In minutes, the maximum time for the last update of the captain location, which if exceeded he will be excluded from the distribution of orders and from appearing on the operations page</value>
+  </data>
+  <data name="captainLicenseType" xml:space="preserve">
+    <value>Captain license type</value>
+  </data>
+  <data name="captainLocationUpdateInterval" xml:space="preserve">
+    <value>In seconds, captains location updates rate</value>
+  </data>
+  <data name="captainPaymentId" xml:space="preserve">
+    <value>Payment id</value>
+  </data>
+  <data name="captainPerOrderComission" xml:space="preserve">
+    <value>Commission per order on the captain</value>
+  </data>
+  <data name="captainPickedUp" xml:space="preserve">
+    <value>Picked up</value>
+  </data>
+  <data name="captainPickedUpOrderStatus" xml:space="preserve">
+    <value>The order has been picked up by the representative, is being transported and has not yet been delivered</value>
+  </data>
+  <data name="captainRatingForClient" xml:space="preserve">
+    <value>The rating the captain chose for the client</value>
+  </data>
+  <data name="captainRatings" xml:space="preserve">
+    <value>Captain ratings</value>
+  </data>
+  <data name="captainRegistration" xml:space="preserve">
+    <value>Captain registration</value>
+  </data>
+  <data name="captains" xml:space="preserve">
+    <value>Captains</value>
+  </data>
+  <data name="captainsAccountingReport" xml:space="preserve">
+    <value>Captains accounting report</value>
+  </data>
+  <data name="captainsCancellationReasons" xml:space="preserve">
+    <value>Captains cancellation reasons</value>
+  </data>
+  <data name="captainsDirectPayouts" xml:space="preserve">
+    <value>Captains direct payouts</value>
+  </data>
+  <data name="captainsDispatchingDistance" xml:space="preserve">
+    <value>In meters the search distance between pick up location and captains</value>
+  </data>
+  <data name="captainsDues" xml:space="preserve">
+    <value>Captains dues</value>
+  </data>
+  <data name="captainsPayments" xml:space="preserve">
+    <value>Captains payments</value>
+  </data>
+  <data name="captainsRatingForClients" xml:space="preserve">
+    <value>Ratings whom the captains chose for clients</value>
+  </data>
+  <data name="captainsRatings" xml:space="preserve">
+    <value>Captains ratings</value>
+  </data>
+  <data name="captainsResponseTimeout" xml:space="preserve">
+    <value>In seconds, the time allowed for the captain to accept or reject the order</value>
+  </data>
+  <data name="captainsSearchDistanceIncrease" xml:space="preserve">
+    <value>In metres the increase in the search distance after each search attempt for nshama</value>
+  </data>
+  <data name="captainsTechnicalSupport" xml:space="preserve">
+    <value>Captains technical support</value>
+  </data>
+  <data name="captainsTransactions" xml:space="preserve">
+    <value>Captains transactions</value>
+  </data>
+  <data name="captainSupportTicketWasOpened" xml:space="preserve">
+    <value>A new technical support ticket has been opened by a captian</value>
+  </data>
+  <data name="captainTechnicalSupportWelcomeSubtitle" xml:space="preserve">
+    <value>How can we help you?</value>
+  </data>
+  <data name="captainTechnicalSupportWelcomeTitle" xml:space="preserve">
+    <value>Welcome to captains support service {0}</value>
+  </data>
+  <data name="captainWalletBeforeFinishingOrder" xml:space="preserve">
+    <value>Captain wallet before ending order</value>
+  </data>
+  <data name="cartProducts" xml:space="preserve">
+    <value>Cart products</value>
+  </data>
+  <data name="cash" xml:space="preserve">
+    <value>Cash</value>
+  </data>
+  <data name="cashback" xml:space="preserve">
+    <value>Cashback</value>
+  </data>
+  <data name="cashbackCoupon" xml:space="preserve">
+    <value>Cashback coupon</value>
+  </data>
+  <data name="cashOnlyStore" xml:space="preserve">
+    <value>The store accepts cash only</value>
+  </data>
+  <data name="cashPayment" xml:space="preserve">
+    <value>Cash payment</value>
+  </data>
+  <data name="categories" xml:space="preserve">
+    <value>Categories</value>
+  </data>
+  <data name="category" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="changePassword" xml:space="preserve">
+    <value>Change password</value>
+  </data>
+  <data name="chat" xml:space="preserve">
+    <value>Chat</value>
+  </data>
+  <data name="chatInvoiceMessage" xml:space="preserve">
+    <value>Invoice value: {0}
+Order serial number: {1}</value>
+  </data>
+  <data name="chatWelcomeMessage" xml:space="preserve">
+    <value>Hello, {0} from HumHum | هم هم. I am happy to serve you today</value>
+  </data>
+  <data name="choiceIsPaid" xml:space="preserve">
+    <value>Choice is paid</value>
+  </data>
+  <data name="chooseFile" xml:space="preserve">
+    <value>Choose file</value>
+  </data>
+  <data name="chooseImage" xml:space="preserve">
+    <value>Choose an image</value>
+  </data>
+  <data name="cities" xml:space="preserve">
+    <value>Cities</value>
+  </data>
+  <data name="citizen" xml:space="preserve">
+    <value>Citizen</value>
+  </data>
+  <data name="city" xml:space="preserve">
+    <value>City</value>
+  </data>
+  <data name="client" xml:space="preserve">
+    <value>Client</value>
+  </data>
+  <data name="clientCheckoutMessage" xml:space="preserve">
+    <value>Welcome dear client. Thank you for choosing HumHum. In this page you can complete your purchase.</value>
+  </data>
+  <data name="clientDailyLimit" xml:space="preserve">
+    <value>Client daily limit for applying this offer</value>
+  </data>
+  <data name="clientDetails" xml:space="preserve">
+    <value>Client details</value>
+  </data>
+  <data name="clientDidRate" xml:space="preserve">
+    <value>Client did rate captain and store</value>
+  </data>
+  <data name="clientOngoingOrdersLimit" xml:space="preserve">
+    <value>Maximum number of ongoing orders for client</value>
+  </data>
+  <data name="clientPayments" xml:space="preserve">
+    <value>Client payments</value>
+  </data>
+  <data name="clientRatingForCaptain" xml:space="preserve">
+    <value>The rating the client chose for the captain</value>
+  </data>
+  <data name="clientRatings" xml:space="preserve">
+    <value>Client rating</value>
+  </data>
+  <data name="clientRequestedCancellation" xml:space="preserve">
+    <value>Client contacted captain and requested cancellation</value>
+  </data>
+  <data name="clients" xml:space="preserve">
+    <value>Clients</value>
+  </data>
+  <data name="clientsCancellationReasons" xml:space="preserve">
+    <value>Clients cancellation reasons</value>
+  </data>
+  <data name="clientsRatingForCaptains" xml:space="preserve">
+    <value>Ratings whom the clients chose for captains</value>
+  </data>
+  <data name="clientsRatingForStores" xml:space="preserve">
+    <value>Ratings whom the clients chose for stores</value>
+  </data>
+  <data name="clientsRatings" xml:space="preserve">
+    <value>Clients ratings</value>
+  </data>
+  <data name="clientsTechnicalSupport" xml:space="preserve">
+    <value>Clients technical support</value>
+  </data>
+  <data name="clientsTransactions" xml:space="preserve">
+    <value>Clients transactions</value>
+  </data>
+  <data name="clientSupportTicketWasOpened" xml:space="preserve">
+    <value>A new technical support ticket has been opened by a customer</value>
+  </data>
+  <data name="clientTechnicalSupportWelcomeSubtitle" xml:space="preserve">
+    <value>We will be with you shortly</value>
+  </data>
+  <data name="clientTechnicalSupportWelcomeTitle" xml:space="preserve">
+    <value>Welcome, dear customer {0} to our customers service</value>
+  </data>
+  <data name="clientUsedCashbackCoupon" xml:space="preserve">
+    <value>Client used cashback coupon</value>
+  </data>
+  <data name="clientUsedCoupon" xml:space="preserve">
+    <value>Client used coupon</value>
+  </data>
+  <data name="clientUsedWalletCredit" xml:space="preserve">
+    <value>Client used wallet credit</value>
+  </data>
+  <data name="closePhoto" xml:space="preserve">
+    <value>Close (ESC)</value>
+  </data>
+  <data name="closeTicket" xml:space="preserve">
+    <value>Close ticket</value>
+  </data>
+  <data name="comingSoonArabicMessage" xml:space="preserve">
+    <value>Coming soon arabic message</value>
+  </data>
+  <data name="comingSoonArabicTitle" xml:space="preserve">
+    <value>Coming soon arabic title</value>
+  </data>
+  <data name="comingSoonEnglishMessage" xml:space="preserve">
+    <value>Coming soon english message</value>
+  </data>
+  <data name="comingSoonEnglishTitle" xml:space="preserve">
+    <value>Coming soon english title</value>
+  </data>
+  <data name="comingSoonImage" xml:space="preserve">
+    <value>Coming soon image</value>
+  </data>
+  <data name="comingSoonModeDate" xml:space="preserve">
+    <value>Coming soon date</value>
+  </data>
+  <data name="comment" xml:space="preserve">
+    <value>Comment</value>
+  </data>
+  <data name="companiesCaptains" xml:space="preserve">
+    <value>Captains of operating companies</value>
+  </data>
+  <data name="completedOrders" xml:space="preserve">
+    <value>Completed orders</value>
+  </data>
+  <data name="confirm" xml:space="preserve">
+    <value>Confirm</value>
+  </data>
+  <data name="confirmationTime" xml:space="preserve">
+    <value>Confirmation time</value>
+  </data>
+  <data name="confirmDelete" xml:space="preserve">
+    <value>Confirm Delete</value>
+  </data>
+  <data name="confirmDeleteAccountDeletionReason" xml:space="preserve">
+    <value>Are you sure you want to delete this account deletion reason?</value>
+  </data>
+  <data name="confirmDeleteAdmin" xml:space="preserve">
+    <value>Are you sure you want to delete this admin?</value>
+  </data>
+  <data name="confirmDeleteAdvertisement" xml:space="preserve">
+    <value>Are you sure want to delete this advertisement?</value>
+  </data>
+  <data name="confirmDeleteApiKey" xml:space="preserve">
+    <value>Are you sure you want to delete this api key?</value>
+  </data>
+  <data name="confirmDeleteBranch" xml:space="preserve">
+    <value>Are you sure want to delete this branch?</value>
+  </data>
+  <data name="confirmDeleteCancellationReason" xml:space="preserve">
+    <value>Are you sure you want to delete this cancellation reason?</value>
+  </data>
+  <data name="confirmDeleteCaptain" xml:space="preserve">
+    <value>Are you sure want to delete this captain?</value>
+  </data>
+  <data name="confirmDeleteCategory" xml:space="preserve">
+    <value>Are you sure you want to delete this category?</value>
+  </data>
+  <data name="confirmDeleteCity" xml:space="preserve">
+    <value>Are you sure you want to delete this city?</value>
+  </data>
+  <data name="confirmDeleteClient" xml:space="preserve">
+    <value>Are you sure you want to delete this client?</value>
+  </data>
+  <data name="confirmDeleteCoupon" xml:space="preserve">
+    <value>Are you sure you want to delete this coupon?</value>
+  </data>
+  <data name="confirmDeleteDocumentCategory" xml:space="preserve">
+    <value>Are you sure want to delete this documents category? All captain documents under this category will also be deleted</value>
+  </data>
+  <data name="confirmDeleteEmployee" xml:space="preserve">
+    <value>Are you sure you want to delete this employee?</value>
+  </data>
+  <data name="confirmDeleteOffer" xml:space="preserve">
+    <value>Are you sure you want to delete this offer?</value>
+  </data>
+  <data name="confirmDeleteProduct" xml:space="preserve">
+    <value>Are you sure you want to delete this product? All related product addons will also be deleted</value>
+  </data>
+  <data name="confirmDeleteProductAddon" xml:space="preserve">
+    <value>Are you sure you want to delete this product addon?</value>
+  </data>
+  <data name="confirmDeleteProductAddonChoice" xml:space="preserve">
+    <value>Are you sure you want to delete this product addon choice?</value>
+  </data>
+  <data name="confirmDeleteProductCategory" xml:space="preserve">
+    <value>Are you sure you want to delete this product category? All related products and products addons will also be deleted</value>
+  </data>
+  <data name="confirmDeleteStore" xml:space="preserve">
+    <value>Are you sure want to delete this store? All branches under this store will also be deleted</value>
+  </data>
+  <data name="confirmDeleteStoreCategory" xml:space="preserve">
+    <value>Are you sure want to delete this store category? All stores and branches under this category will also be deleted</value>
+  </data>
+  <data name="confirmDeleteSubcategory" xml:space="preserve">
+    <value>Are you sure you want to delete subcategory?</value>
+  </data>
+  <data name="confirmDeleteWorkSchedule" xml:space="preserve">
+    <value>Are you sure you want to delete this work schedule?</value>
+  </data>
+  <data name="confirmPassword" xml:space="preserve">
+    <value>Confirm password</value>
+  </data>
+  <data name="contracted" xml:space="preserve">
+    <value>Stores which were contracted</value>
+  </data>
+  <data name="contractedWith" xml:space="preserve">
+    <value>Contracted</value>
+  </data>
+  <data name="copiedApiKeyMessage" xml:space="preserve">
+    <value>Copied api key to clipboard</value>
+  </data>
+  <data name="copyToClipboard" xml:space="preserve">
+    <value>Copy to clipboard</value>
+  </data>
+  <data name="coupon" xml:space="preserve">
+    <value>Coupon</value>
+  </data>
+  <data name="coupons" xml:space="preserve">
+    <value>Coupons</value>
+  </data>
+  <data name="couponWalletPaymentPayBack" xml:space="preserve">
+    <value>Coupon or wallet payment payback</value>
+  </data>
+  <data name="creationDate" xml:space="preserve">
+    <value>Creation date</value>
+  </data>
+  <data name="creditCard" xml:space="preserve">
+    <value>Credit card</value>
+  </data>
+  <data name="currencySymbol" xml:space="preserve">
+    <value>SAR</value>
+  </data>
+  <data name="currrencySymbol" xml:space="preserve">
+    <value>SAR</value>
+  </data>
+  <data name="dailySalariesSendingTime" xml:space="preserve">
+    <value>Daily salaries sending time</value>
+  </data>
+  <data name="dashboard" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="date" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="dateCreated" xml:space="preserve">
+    <value>Date created</value>
+  </data>
+  <data name="december" xml:space="preserve">
+    <value>December</value>
+  </data>
+  <data name="deduct" xml:space="preserve">
+    <value>Deduct</value>
+  </data>
+  <data name="delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="deleteAccess" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="deleteApiKey" xml:space="preserve">
+    <value>Delete api key</value>
+  </data>
+  <data name="deleteCaptainFromTga" xml:space="preserve">
+    <value>Delete captain data from transport general authority</value>
+  </data>
+  <data name="deleteCategory" xml:space="preserve">
+    <value>Delete category</value>
+  </data>
+  <data name="deliveryDistance" xml:space="preserve">
+    <value>Delivery distance</value>
+  </data>
+  <data name="deliveryInitialDistance" xml:space="preserve">
+    <value>Delivery initial distance (in meters)</value>
+  </data>
+  <data name="deliveryInitialPrice" xml:space="preserve">
+    <value>Delivery initial price</value>
+  </data>
+  <data name="deliveryPrice" xml:space="preserve">
+    <value>Delivery price</value>
+  </data>
+  <data name="deliveryPriceDiscount" xml:space="preserve">
+    <value>Delivery price</value>
+  </data>
+  <data name="deliveryPricePerKilometer" xml:space="preserve">
+    <value>Delivery price per kilometer</value>
+  </data>
+  <data name="description" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="details" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="deviceType" xml:space="preserve">
+    <value>Device type</value>
+  </data>
+  <data name="dictCancelUpload" xml:space="preserve">
+    <value>Cancel upload</value>
+  </data>
+  <data name="dictCancelUploadConfirmation" xml:space="preserve">
+    <value>Are you sure you want to cancel this upload?</value>
+  </data>
+  <data name="dictDefaultMessage" xml:space="preserve">
+    <value>Drop files here to upload</value>
+  </data>
+  <data name="dictFallbackMessage" xml:space="preserve">
+    <value>Your browser does not support drag'n'drop file uploads.</value>
+  </data>
+  <data name="dictFallbackText" xml:space="preserve">
+    <value>Please use the fallback form below to upload your files like in the olden days.</value>
+  </data>
+  <data name="dictFileTooBig" xml:space="preserve">
+    <value>File is too big ({{filesize}}MiB). Max filesize: {{maxFilesize}}MiB.</value>
+  </data>
+  <data name="dictInvalidFileType" xml:space="preserve">
+    <value>You can't upload files of this type.</value>
+  </data>
+  <data name="dictMaxFilesExceeded" xml:space="preserve">
+    <value>You can not upload any more files.</value>
+  </data>
+  <data name="dictRemoveFile" xml:space="preserve">
+    <value>Remove file</value>
+  </data>
+  <data name="dictResponseError" xml:space="preserve">
+    <value>Server responded with {{statusCode}} code.</value>
+  </data>
+  <data name="dictUploadCanceled" xml:space="preserve">
+    <value>Upload canceled.</value>
+  </data>
+  <data name="didNotPay" xml:space="preserve">
+    <value>Didn't pay</value>
+  </data>
+  <data name="diplomatic" xml:space="preserve">
+    <value>Diplomatic</value>
+  </data>
+  <data name="directPayouts" xml:space="preserve">
+    <value>Direct payouts</value>
+  </data>
+  <data name="discount" xml:space="preserve">
+    <value>Discount</value>
+  </data>
+  <data name="discountAmount" xml:space="preserve">
+    <value>Discount amount</value>
+  </data>
+  <data name="discountType" xml:space="preserve">
+    <value>Discount type</value>
+  </data>
+  <data name="dispatchingInterval" xml:space="preserve">
+    <value>In minutes the time between each search attempt for nearby captains</value>
+  </data>
+  <data name="dispatchingRetries" xml:space="preserve">
+    <value>Number of times for searching for nearby captains</value>
+  </data>
+  <data name="distributionMap" xml:space="preserve">
+    <value>Distribution map</value>
+  </data>
+  <data name="documentsCategories" xml:space="preserve">
+    <value>Documents categories</value>
+  </data>
+  <data name="documentsImages" xml:space="preserve">
+    <value>Documents images</value>
+  </data>
+  <data name="doNotNeedOrder" xml:space="preserve">
+    <value>Do not need order</value>
+  </data>
+  <data name="doNotWishOrderDelivery" xml:space="preserve">
+    <value>Do not wish to deliver order</value>
+  </data>
+  <data name="downloadReport" xml:space="preserve">
+    <value>Download report</value>
+  </data>
+  <data name="driverIsLate" xml:space="preserve">
+    <value>Captain is late</value>
+  </data>
+  <data name="dropOffLocation" xml:space="preserve">
+    <value>Drop off location</value>
+  </data>
+  <data name="dropOffTime" xml:space="preserve">
+    <value>Drop off time</value>
+  </data>
+  <data name="duesSendingCancelled" xml:space="preserve">
+    <value>Dues sending cancelled</value>
+  </data>
+  <data name="duesSendingFailed" xml:space="preserve">
+    <value>Dues sending failed</value>
+  </data>
+  <data name="duesSentSuccessfully" xml:space="preserve">
+    <value>Dues sent</value>
+  </data>
+  <data name="edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="editAccountDeletionReason" xml:space="preserve">
+    <value>Edit account deletion reason</value>
+  </data>
+  <data name="editAdmin" xml:space="preserve">
+    <value>Edit admin</value>
+  </data>
+  <data name="editAdvertisement" xml:space="preserve">
+    <value>Edit advertisement</value>
+  </data>
+  <data name="editBranch" xml:space="preserve">
+    <value>Edit branch</value>
+  </data>
+  <data name="editCancellationReason" xml:space="preserve">
+    <value>Edit cancellation reason</value>
+  </data>
+  <data name="editCaptain" xml:space="preserve">
+    <value>Edit captain</value>
+  </data>
+  <data name="editCategory" xml:space="preserve">
+    <value>Edit category</value>
+  </data>
+  <data name="editCity" xml:space="preserve">
+    <value>Edit city</value>
+  </data>
+  <data name="editClient" xml:space="preserve">
+    <value>Edit client</value>
+  </data>
+  <data name="editCoupon" xml:space="preserve">
+    <value>Edit coupon</value>
+  </data>
+  <data name="editDocumentCategory" xml:space="preserve">
+    <value>Edit document category</value>
+  </data>
+  <data name="editEmployee" xml:space="preserve">
+    <value>Edit employee</value>
+  </data>
+  <data name="editOffer" xml:space="preserve">
+    <value>Edit offer</value>
+  </data>
+  <data name="editProduct" xml:space="preserve">
+    <value>Edit product</value>
+  </data>
+  <data name="editProductAddon" xml:space="preserve">
+    <value>Edit product addon</value>
+  </data>
+  <data name="editProductAddonChoice" xml:space="preserve">
+    <value>Edit product addon choice</value>
+  </data>
+  <data name="editProductCategory" xml:space="preserve">
+    <value>Edit product category</value>
+  </data>
+  <data name="editSettings" xml:space="preserve">
+    <value>Edit settings</value>
+  </data>
+  <data name="editStore" xml:space="preserve">
+    <value>Edit store</value>
+  </data>
+  <data name="editStoreCategory" xml:space="preserve">
+    <value>Edit store category</value>
+  </data>
+  <data name="editSubcategory" xml:space="preserve">
+    <value>Edit subcategory</value>
+  </data>
+  <data name="editWorkSchedule" xml:space="preserve">
+    <value>Edit work schedule</value>
+  </data>
+  <data name="electronicPayment" xml:space="preserve">
+    <value>Eelectronic payment</value>
+  </data>
+  <data name="electronicPaymentPayBack" xml:space="preserve">
+    <value>Electronic payment pay back</value>
+  </data>
+  <data name="email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="emailIgnoreMessage" xml:space="preserve">
+    <value>If you didn't make this request, please ignore this email.</value>
+  </data>
+  <data name="emailReport" xml:space="preserve">
+    <value>Email report</value>
+  </data>
+  <data name="emails" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="emailsAddresses" xml:space="preserve">
+    <value>Emails addresses</value>
+  </data>
+  <data name="emailSentMessage" xml:space="preserve">
+    <value>We sent an email with password reset instructions to your email</value>
+  </data>
+  <data name="employee" xml:space="preserve">
+    <value>Employee</value>
+  </data>
+  <data name="employees" xml:space="preserve">
+    <value>Employees</value>
+  </data>
+  <data name="endDate" xml:space="preserve">
+    <value>From date</value>
+  </data>
+  <data name="english" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="englishDescription" xml:space="preserve">
+    <value>English description</value>
+  </data>
+  <data name="englishHtmlContent" xml:space="preserve">
+    <value>English html content</value>
+  </data>
+  <data name="englishMessage" xml:space="preserve">
+    <value>English message</value>
+  </data>
+  <data name="englishName" xml:space="preserve">
+    <value>English name</value>
+  </data>
+  <data name="englishPrivacyPolicy" xml:space="preserve">
+    <value>English privacy policy</value>
+  </data>
+  <data name="englishTermsAndConditions" xml:space="preserve">
+    <value>English terms and conditions</value>
+  </data>
+  <data name="englishTitle" xml:space="preserve">
+    <value>English title</value>
+  </data>
+  <data name="enterLocation" xml:space="preserve">
+    <value>Enter location</value>
+  </data>
+  <data name="enterYourPassword" xml:space="preserve">
+    <value>Enter Your Password For Verification:</value>
+  </data>
+  <data name="errorAccountDeleteOngoingOrders" xml:space="preserve">
+    <value>You have orders in progress. Please finish or cancel all orders in progress first by contacting technical support</value>
+  </data>
+  <data name="errorAccountDeletionNotAvailable" xml:space="preserve">
+    <value>Sorry, the account deletion feature is not available now. Please contact customer support</value>
+  </data>
+  <data name="errorAccountDeletionReasonNotFound" xml:space="preserve">
+    <value>Account deletion reason wasn't found</value>
+  </data>
+  <data name="errorAccountHasDues" xml:space="preserve">
+    <value>You have dues, please pay them or contact technical support first</value>
+  </data>
+  <data name="errorAccountHasWalletCredit" xml:space="preserve">
+    <value>You have a credit in your wallet, please contact technical support first</value>
+  </data>
+  <data name="errorAccountNotFound" xml:space="preserve">
+    <value>Account doesn't exists</value>
+  </data>
+  <data name="errorAddressLocationRequired" xml:space="preserve">
+    <value>Address location is required</value>
+  </data>
+  <data name="errorAddressRequired" xml:space="preserve">
+    <value>Address field is required</value>
+  </data>
+  <data name="errorAddressTypeRequired" xml:space="preserve">
+    <value>Please select address type</value>
+  </data>
+  <data name="errorAdminNotFound" xml:space="preserve">
+    <value>Admin wasn't found</value>
+  </data>
+  <data name="errorAdvertisementImage" xml:space="preserve">
+    <value>Advertisement image is required</value>
+  </data>
+  <data name="errorAdvertisementNotFound" xml:space="preserve">
+    <value>Advertisement wasn't found</value>
+  </data>
+  <data name="errorAdvertisementLink" xml:space="preserve">
+    <value>Please input valid advertisement link</value>
+  </data>
+  <data name="errorAdvertisementStore" xml:space="preserve">
+    <value>Please select advertisement store</value>
+  </data>
+  <data name="errorAlreadyPaidForOrder" xml:space="preserve">
+    <value>Payment was already placed for this order</value>
+  </data>
+  <data name="errorAlreadyProcessedPayment" xml:space="preserve">
+    <value>Payment was already processed</value>
+  </data>
+  <data name="errorAlreadyUsedCouponInOrder" xml:space="preserve">
+    <value>There is a coupon already used for this order</value>
+  </data>
+  <data name="errorAlreadyUsedWalletInOrder" xml:space="preserve">
+    <value>Wallet credit have been already used for this order</value>
+  </data>
+  <data name="errorAndroidCaptainApp" xml:space="preserve">
+    <value>Android captain app date can't be empty if the app version is not 0</value>
+  </data>
+  <data name="errorAndroidClientApp" xml:space="preserve">
+    <value>Android client app date can't be empty if the app version is not 0</value>
+  </data>
+  <data name="errorApiKeyNotFound" xml:space="preserve">
+    <value>Api key was not found</value>
+  </data>
+  <data name="errorApiKeyRole" xml:space="preserve">
+    <value>Invalid api key role</value>
+  </data>
+  <data name="errorArabicChoices" xml:space="preserve">
+    <value>Please add one or more arabic choices</value>
+  </data>
+  <data name="errorArabicChoicesExceedEnglishChoices" xml:space="preserve">
+    <value>Arabic choices are more than english choices. Please make sure both arabic and english choices have the same count</value>
+  </data>
+  <data name="errorBlockedAccount" xml:space="preserve">
+    <value>This account is blocked</value>
+  </data>
+  <data name="errorBranchNotFound" xml:space="preserve">
+    <value>Branch wasn't found</value>
+  </data>
+  <data name="errorCancellationMessageRequired" xml:space="preserve">
+    <value>Please specify cancellation reason</value>
+  </data>
+  <data name="errorCancellationReasonNotFound" xml:space="preserve">
+    <value>Cancellation reason wasn't found</value>
+  </data>
+  <data name="errorCapitalLetterInPassword" xml:space="preserve">
+    <value>Must contain at least one capital letter</value>
+  </data>
+  <data name="errorCaptainDocuments" xml:space="preserve">
+    <value>Please attach all required documents</value>
+  </data>
+  <data name="errorCaptainNotFound" xml:space="preserve">
+    <value>Captain wasn't found</value>
+  </data>
+  <data name="errorCaptainPaymentNotFound" xml:space="preserve">
+    <value>The captain payment was not found for this order</value>
+  </data>
+  <data name="errorCaptainRatingRequired" xml:space="preserve">
+    <value>Please select captain rating</value>
+  </data>
+  <data name="errorCaptainReachedFeesLimit" xml:space="preserve">
+    <value>Sorry, you cannot accept orders. Please pay the fees which it's amount is {0:0.00} SAR in order to accept orders</value>
+  </data>
+  <data name="errorCartCoupon" xml:space="preserve">
+    <value>Sorry, this coupon does not apply to your current order</value>
+  </data>
+  <data name="errorCartIsEmpty" xml:space="preserve">
+    <value>Please add products to the cart</value>
+  </data>
+  <data name="errorCartProductNotFound" xml:space="preserve">
+    <value>This product can't be found in cart</value>
+  </data>
+  <data name="errorCategoryNotFound" xml:space="preserve">
+    <value>Category wasn't found</value>
+  </data>
+  <data name="errorChatMessage" xml:space="preserve">
+    <value>Please write a message</value>
+  </data>
+  <data name="errorChatNotFound" xml:space="preserve">
+    <value>Chat was not found</value>
+  </data>
+  <data name="errorChoicesPrices" xml:space="preserve">
+    <value>Please add prices to all choices or delete all prices to make all choices without a price</value>
+  </data>
+  <data name="errorCityNotFound" xml:space="preserve">
+    <value>City wasn't found</value>
+  </data>
+  <data name="errorCityRequired" xml:space="preserve">
+    <value>City is required</value>
+  </data>
+  <data name="errorClientNotFound" xml:space="preserve">
+    <value>Client wasn't found</value>
+  </data>
+  <data name="errorClientRatingRequired" xml:space="preserve">
+    <value>Please select client rating</value>
+  </data>
+  <data name="errorClientUsedCoupon" xml:space="preserve">
+    <value>You have already used this coupon</value>
+  </data>
+  <data name="errorClosedTicket" xml:space="preserve">
+    <value>This ticket is already closed</value>
+  </data>
+  <data name="errorCommissionAmount" xml:space="preserve">
+    <value>Please specify the amount of commission</value>
+  </data>
+  <data name="errorCommissionType" xml:space="preserve">
+    <value>Please select the type of commission</value>
+  </data>
+  <data name="errorContactSupportToCancelOrder" xml:space="preserve">
+    <value>Please contact technical support to cancel the order</value>
+  </data>
+  <data name="errorCouponBeginningDate" xml:space="preserve">
+    <value>Sorry, the coupon cannot be used before {0}</value>
+  </data>
+  <data name="errorCouponIsRequired" xml:space="preserve">
+    <value>Coupon field is required</value>
+  </data>
+  <data name="errorCouponNotFound" xml:space="preserve">
+    <value>Coupon wan't found</value>
+  </data>
+  <data name="errorCouponPurchaseAmount" xml:space="preserve">
+    <value>Sorry, your total purchases must be more than {0:0.00} {1} in order for the coupon to be valid</value>
+  </data>
+  <data name="errorDateRange" xml:space="preserve">
+    <value>Start date can't be after or equal to end date</value>
+  </data>
+  <data name="errorDeletionReasonIsRequired" xml:space="preserve">
+    <value>Please select account deletion reason</value>
+  </data>
+  <data name="errorDidNotPayOrder" xml:space="preserve">
+    <value>Please complete payment to confirm the order</value>
+  </data>
+  <data name="errorDropOffLocationIsRequired" xml:space="preserve">
+    <value>Please select drop off location</value>
+  </data>
+  <data name="errorDuplicateAccountDeletionArabicName" xml:space="preserve">
+    <value>Deletion reason with the same arabic name already exists</value>
+  </data>
+  <data name="errorDuplicateAccountDeletionEnglishName" xml:space="preserve">
+    <value>Category with the same english name already exists</value>
+  </data>
+  <data name="errorDuplicateAdminEmail" xml:space="preserve">
+    <value>Admin with the same email already exists</value>
+  </data>
+  <data name="errorDuplicateAdminMobileNumber" xml:space="preserve">
+    <value>Sorry, this number is used</value>
+  </data>
+  <data name="errorDuplicateAdminUsername" xml:space="preserve">
+    <value>Admin with the same username already exists</value>
+  </data>
+  <data name="errorDuplicateCaptainEmail" xml:space="preserve">
+    <value>Captain with the same email already exists</value>
+  </data>
+  <data name="errorDuplicateCaptainIdNumber" xml:space="preserve">
+    <value>Sorry, this ID / residency number is used</value>
+  </data>
+  <data name="errorDuplicateCaptainMobileNumber" xml:space="preserve">
+    <value>Sorry, this number is used</value>
+  </data>
+  <data name="errorDuplicateCategoryArabicName" xml:space="preserve">
+    <value>Category with the same arabic name already exists</value>
+  </data>
+  <data name="errorDuplicateCategoryEnglishName" xml:space="preserve">
+    <value>Category with the same english name already exists</value>
+  </data>
+  <data name="errorDuplicateCityArabicName" xml:space="preserve">
+    <value>City with the same arabic name already exists</value>
+  </data>
+  <data name="errorDuplicateCityEnglishName" xml:space="preserve">
+    <value>City with the same english name already exists</value>
+  </data>
+  <data name="errorDuplicateClientEmail" xml:space="preserve">
+    <value>Client with the same email already exists</value>
+  </data>
+  <data name="errorDuplicateClientMobileNumber" xml:space="preserve">
+    <value>Sorry, this number is used</value>
+  </data>
+  <data name="errorDuplicateCouponSerialNumber" xml:space="preserve">
+    <value>Coupon with the same serial number already exists</value>
+  </data>
+  <data name="errorDuplicateEmail" xml:space="preserve">
+    <value>There is a duplicate email</value>
+  </data>
+  <data name="errorDuplicateEmployeeEmail" xml:space="preserve">
+    <value>Employee with the same email already exists</value>
+  </data>
+  <data name="errorDuplicateEmployeeMobileNumber" xml:space="preserve">
+    <value>Sorry, this number is used</value>
+  </data>
+  <data name="errorDuplicateEmployeeUsername" xml:space="preserve">
+    <value>Employee with the same username already exists</value>
+  </data>
+  <data name="errorDuplicateReasonArabicName" xml:space="preserve">
+    <value>Reason with same arabic name does already exist</value>
+  </data>
+  <data name="errorDuplicateReasonEnglishName" xml:space="preserve">
+    <value>Reason with same english name does already exist</value>
+  </data>
+  <data name="errorDuplicateStoreArabicName" xml:space="preserve">
+    <value>Store with the same arabic name already exists</value>
+  </data>
+  <data name="errorDuplicateStoreEnglishName" xml:space="preserve">
+    <value>Store with the same english name already exists</value>
+  </data>
+  <data name="errorDuplicateWorkScheduleArabicName" xml:space="preserve">
+    <value>Work schedule with the same arabic name already exists</value>
+  </data>
+  <data name="errorDuplicateWorkScheduleEnglishName" xml:space="preserve">
+    <value>Work schedule with the same english name already exists</value>
+  </data>
+  <data name="errorEitherSelectRegisterOrDeleteForTGA" xml:space="preserve">
+    <value>Either select sending captain data or deleting captain data from transport general authority. Selecting both options is not allowed</value>
+  </data>
+  <data name="errorEmailRequired" xml:space="preserve">
+    <value>Email field is required</value>
+  </data>
+  <data name="errorEmployeeBranchNotFound" xml:space="preserve">
+    <value>No branch on which this account is listed was found. Please contact technical support</value>
+  </data>
+  <data name="errorEmployeeNotFound" xml:space="preserve">
+    <value>Employee wasn't found</value>
+  </data>
+  <data name="errorEnglishChoices" xml:space="preserve">
+    <value>Please add one or more english choices</value>
+  </data>
+  <data name="errorEnglishChoicesExceedArabicChoices" xml:space="preserve">
+    <value>English choices are more than arabic choices. Please make sure both arabic and english choices have the same count</value>
+  </data>
+  <data name="errorEqualOfferTimeRange" xml:space="preserve">
+    <value>Offer start time can't be equal to offer end time</value>
+  </data>
+  <data name="errorExceededClientOrderLimit" xml:space="preserve">
+    <value>You have orders currently in progress. Please complete it before making a new order</value>
+  </data>
+  <data name="errorExpiredCoupon" xml:space="preserve">
+    <value>This coupon has expired</value>
+  </data>
+  <data name="errorFirstShift" xml:space="preserve">
+    <value>First shift start and end can't be equal</value>
+  </data>
+  <data name="errorFirstShiftEnd" xml:space="preserve">
+    <value>Please select first shift end</value>
+  </data>
+  <data name="errorFirstShiftStart" xml:space="preserve">
+    <value>Please select first shift start</value>
+  </data>
+  <data name="errorFreezedAccount" xml:space="preserve">
+    <value>Sorry, you cannot accept the order. Please pay the fees in order to accept the orders</value>
+  </data>
+  <data name="errorFromTGA" xml:space="preserve">
+    <value>Error occurred from transport general authority, the response data: \n {0}</value>
+  </data>
+  <data name="errorFullName" xml:space="preserve">
+    <value>Name must have at least three words</value>
+  </data>
+  <data name="errorGeneral" xml:space="preserve">
+    <value>An error occurred. Please try again later</value>
+  </data>
+  <data name="errorGoogleReCaptcha" xml:space="preserve">
+    <value>Google ReCaptcha code is invalid. Please try again later</value>
+  </data>
+  <data name="errorImageRequired" xml:space="preserve">
+    <value>Image field is required</value>
+  </data>
+  <data name="errorImportConversionException" xml:space="preserve">
+    <value>Invalid data at row {0} and column {1}</value>
+  </data>
+  <data name="errorImportProductImage" xml:space="preserve">
+    <value>Failed to import product with id {0} image</value>
+  </data>
+  <data name="errorImportProducts" xml:space="preserve">
+    <value>Failed to import products file. Invalid data at row {0} with error {1}</value>
+  </data>
+  <data name="errorImportProductsAddons" xml:space="preserve">
+    <value>Failed to import products addons file. Invalid data at row {0} with error {1}</value>
+  </data>
+  <data name="errorImportProductsAddonsChoices" xml:space="preserve">
+    <value>Failed to import products addons choices file. Invalid data at row {0} with error {1}</value>
+  </data>
+  <data name="errorImportProductsCategories" xml:space="preserve">
+    <value>Failed to import products categories file. Invalid data at row {0} with error {1}</value>
+  </data>
+  <data name="errorInactiveCoupon" xml:space="preserve">
+    <value>Sorry, this coupon is not currently available</value>
+  </data>
+  <data name="errorIncorrectAdminPassword" xml:space="preserve">
+    <value>Admin password is incorrect</value>
+  </data>
+  <data name="errorIncorrectAppCredentials" xml:space="preserve">
+    <value>Incorrect mobile number or password</value>
+  </data>
+  <data name="errorIncorrectCoupon" xml:space="preserve">
+    <value>Coupon is incorrect</value>
+  </data>
+  <data name="errorIncorrectCredentials" xml:space="preserve">
+    <value>Incorrect username or password</value>
+  </data>
+  <data name="errorIncorrectEmail" xml:space="preserve">
+    <value>Incorrect email, please make sure this is the correct email for your user account</value>
+  </data>
+  <data name="errorIncorrectPassword" xml:space="preserve">
+    <value>Incorrect password</value>
+  </data>
+  <data name="errorIncorrectVerificationCode" xml:space="preserve">
+    <value>Verification code is incorrect</value>
+  </data>
+  <data name="errorInsufficientFunds" xml:space="preserve">
+    <value>Sorry, your balance is insufficient</value>
+  </data>
+  <data name="errorInsufficientWalletCredit" xml:space="preserve">
+    <value>Sorry you don't have sufficient wallet credit. Your wallet credit is {0}</value>
+  </data>
+  <data name="errorInvalidAddress" xml:space="preserve">
+    <value>Saved address wasn't found</value>
+  </data>
+  <data name="errorInvalidCancellationReason" xml:space="preserve">
+    <value>The reason for cancellation is incorrect. Please choose a reason from the list</value>
+  </data>
+  <data name="errorInvalidCaptainId" xml:space="preserve">
+    <value>One of the selected captains does not exists</value>
+  </data>
+  <data name="errorInvalidChoicesPrices" xml:space="preserve">
+    <value>Invalid choices prices</value>
+  </data>
+  <data name="errorInvalidCity" xml:space="preserve">
+    <value>City value is invalid</value>
+  </data>
+  <data name="errorInvalidClientId" xml:space="preserve">
+    <value>One of the selected clients does not exists</value>
+  </data>
+  <data name="errorInvalidDatabaseId" xml:space="preserve">
+    <value>Invalid database id</value>
+  </data>
+  <data name="errorInvalidDates" xml:space="preserve">
+    <value>Beginning date can't be after expiration date</value>
+  </data>
+  <data name="errorInvalidDeletionReason" xml:space="preserve">
+    <value>Account deletion reason is invalid</value>
+  </data>
+  <data name="errorInvalidEmail" xml:space="preserve">
+    <value>Please enter a valid email</value>
+  </data>
+  <data name="errorInvalidEmails" xml:space="preserve">
+    <value>One of the entered emails is invalid</value>
+  </data>
+  <data name="errorInvalidIdNumber" xml:space="preserve">
+    <value>Id number must consist of 10 characters</value>
+  </data>
+  <data name="errorInvalidInput" xml:space="preserve">
+    <value>Invalid input data</value>
+  </data>
+  <data name="errorInvalidMobileNumber" xml:space="preserve">
+    <value>Invalid mobile number</value>
+  </data>
+  <data name="errorInvalidPaymentMethod" xml:space="preserve">
+    <value>Payment method is invalid</value>
+  </data>
+  <data name="errorInvalidPercentageValue" xml:space="preserve">
+    <value>Percentage value can't be greater than 100</value>
+  </data>
+  <data name="errorInvalidReportType" xml:space="preserve">
+    <value>Invalid report type</value>
+  </data>
+  <data name="errorInvalidSequenceNumber" xml:space="preserve">
+    <value>Sequence number is incorrect. Sequence number must consist of four to nine numbers only</value>
+  </data>
+  <data name="errorInvalidStoreId" xml:space="preserve">
+    <value>One of the selected stores does not exists</value>
+  </data>
+  <data name="errorInvalidSupportTicketCategory" xml:space="preserve">
+    <value>Invalid support ticket title</value>
+  </data>
+  <data name="errorInvalidSupportTicketSubcategory" xml:space="preserve">
+    <value>Invalid support ticket subtitle</value>
+  </data>
+  <data name="errorInvalidUsageLimit" xml:space="preserve">
+    <value>Usage limit can't be less than remaining times</value>
+  </data>
+  <data name="errorInvalidValue" xml:space="preserve">
+    <value>Error invalid value</value>
+  </data>
+  <data name="errorInvalidVehicleNumberLength" xml:space="preserve">
+    <value>Vehicle plate length is not correct</value>
+  </data>
+  <data name="errorInvalidVehicleNumberLetters" xml:space="preserve">
+    <value>Vehicle plate letters is incorrect. Letters length must be three and consist of the following arabic characters (ا ب ح د ر س ص ط ع ق ك ل م ن ه و ى)</value>
+  </data>
+  <data name="errorInvalidVehicleNumberNumbers" xml:space="preserve">
+    <value>Vehicle plate numbers is incorrect. Numbers length must be four numbers</value>
+  </data>
+  <data name="errorInvoicePhoto" xml:space="preserve">
+    <value>Please select invoice photo</value>
+  </data>
+  <data name="erroriOSCaptainApp" xml:space="preserve">
+    <value>iOS captain app date can't be empty if the app version is not 0</value>
+  </data>
+  <data name="erroriOSClientApp" xml:space="preserve">
+    <value>iOS client app date can't be empty if the app version is not 0</value>
+  </data>
+  <data name="errorLetterInPassword" xml:space="preserve">
+    <value>Must contain at least one letter</value>
+  </data>
+  <data name="errorMadaOnCreditCard" xml:space="preserve">
+    <value>We couldn't process your payment. Mada credit card was used with normal credit card payment method. Please change payment method to Mada</value>
+  </data>
+  <data name="errorMaxPassword" xml:space="preserve">
+    <value>At most {0} characters</value>
+  </data>
+  <data name="errorMinimumOrderAmount" xml:space="preserve">
+    <value>Minimum order price {0} {1}</value>
+  </data>
+  <data name="errorMinimumWords" xml:space="preserve">
+    <value>At least {0} words is required</value>
+  </data>
+  <data name="errorMinPassword" xml:space="preserve">
+    <value>At least {0} characters</value>
+  </data>
+  <data name="errorMinUsername" xml:space="preserve">
+    <value>Username must be at least 3 characters</value>
+  </data>
+  <data name="errorMobileNumber" xml:space="preserve">
+    <value>Mobile number is required</value>
+  </data>
+  <data name="errorMultiChoiceAddonActiveByDefault" xml:space="preserve">
+    <value>This choice belongs to an addon that has other choice enabled. Please disable other choices first</value>
+  </data>
+  <data name="errorNameRequired" xml:space="preserve">
+    <value>Name field is required</value>
+  </data>
+  <data name="errorNewClientsCoupon" xml:space="preserve">
+    <value>This coupon is for new clients only</value>
+  </data>
+  <data name="errorNoNearbyBranchWasFound" xml:space="preserve">
+    <value>No Nearby Branch Was Found</value>
+  </data>
+  <data name="errorNoPermissions" xml:space="preserve">
+    <value>Please select at least one permission</value>
+  </data>
+  <data name="errorNotAuthroizedOrdersEmployee" xml:space="preserve">
+    <value>This account is not authorized to manage orders. Please contact technical support</value>
+  </data>
+  <data name="errorNotAuthroizedTransactionsEmployee" xml:space="preserve">
+    <value>This account is not authorized to view wallet. Please contact technical support</value>
+  </data>
+  <data name="errorNotMultiChoiceAddon" xml:space="preserve">
+    <value>This product add on is not a multi choice add on</value>
+  </data>
+  <data name="errorNumericAddonLimits" xml:space="preserve">
+    <value>Numeric addon minimum count can't be more than maximum count</value>
+  </data>
+  <data name="errorNumericAddonMaximum" xml:space="preserve">
+    <value>Numeric addon maximum count must be at least one</value>
+  </data>
+  <data name="errorNumericAddonMinimum" xml:space="preserve">
+    <value>Numeric addon minimum count must be at least zero</value>
+  </data>
+  <data name="errorNumericMinimum" xml:space="preserve">
+    <value>Value can't be less than {0}</value>
+  </data>
+  <data name="errorOfferNotFound" xml:space="preserve">
+    <value>Offer wasn't found</value>
+  </data>
+  <data name="errorOfferTimeRange" xml:space="preserve">
+    <value>Please select both start time and end time or unselect both</value>
+  </data>
+  <data name="errorOfferWasAppliedOnOrder" xml:space="preserve">
+    <value>Sorry, an offer has already been applied and a discount has already been added to your order</value>
+  </data>
+  <data name="errorOneAdmin" xml:space="preserve">
+    <value>You can't delete all admins, at least one administrator is required to manage the system</value>
+  </data>
+  <data name="errorOngoingOrder" xml:space="preserve">
+    <value>You have an order in progress, please complete it first</value>
+  </data>
+  <data name="errorOpenSupportTicket" xml:space="preserve">
+    <value>You already have an open support ticket. Please contact customer support to close opened ticket before opening new support ticket</value>
+  </data>
+  <data name="errorOrderCancellationNotAvailable" xml:space="preserve">
+    <value>Sorry, order cancellation isn't currently available. Please try again later</value>
+  </data>
+  <data name="errorOrderHasNoCaptain" xml:space="preserve">
+    <value>This order has no captain</value>
+  </data>
+  <data name="errorOrderNotFound" xml:space="preserve">
+    <value>Order not found</value>
+  </data>
+  <data name="errorOrderPaymentMethodRequired" xml:space="preserve">
+    <value>Please select payment method</value>
+  </data>
+  <data name="errorOrderTimeField" xml:space="preserve">
+    <value>Please select order time field</value>
+  </data>
+  <data name="errorOtherAddressTypeTitleRequired" xml:space="preserve">
+    <value>Please enter address type</value>
+  </data>
+  <data name="errorOtherCaptainOrder" xml:space="preserve">
+    <value>This order has been received by another captain</value>
+  </data>
+  <data name="errorOtherClientOrder" xml:space="preserve">
+    <value>This order belongs to another client</value>
+  </data>
+  <data name="errorOtherEmployeeOrder" xml:space="preserve">
+    <value>This order belongs to another employee</value>
+  </data>
+  <data name="errorOutsideServiceZone" xml:space="preserve">
+    <value>Sorry, your location is currently outside our service zone</value>
+  </data>
+  <data name="errorPasswordConfirmation" xml:space="preserve">
+    <value>Passwords don't match</value>
+  </data>
+  <data name="errorPaymentAmountRequired" xml:space="preserve">
+    <value>We couldn't process your payment. Amount field required</value>
+  </data>
+  <data name="errorPaymentAuthenticationFailed" xml:space="preserve">
+    <value>We couldn't process your payment. Authentication failed</value>
+  </data>
+  <data name="errorPaymentClosedAccount" xml:space="preserve">
+    <value>We couldn't process your payment. Closed account</value>
+  </data>
+  <data name="errorPaymentDisabledDebitCard" xml:space="preserve">
+    <value>We couldn't complete your payment. Direct debit not enabled for the specified account or bank</value>
+  </data>
+  <data name="errorPaymentExpiryDate" xml:space="preserve">
+    <value>We couldn't process your payment. Invalid card expiry date</value>
+  </data>
+  <data name="errorPaymentFailedAuthorization" xml:space="preserve">
+    <value>Payment authorization failed</value>
+  </data>
+  <data name="errorPaymentGeneral" xml:space="preserve">
+    <value>We couldn't process your payment. Please try again later</value>
+  </data>
+  <data name="errorPaymentGeneralWithCode" xml:space="preserve">
+    <value>We couldn't process your payment. Error code {0}</value>
+  </data>
+  <data name="errorPaymentInsufficientCredit" xml:space="preserve">
+    <value>Account credit is insufficient to complete the payment</value>
+  </data>
+  <data name="errorPaymentInvalidAccount" xml:space="preserve">
+    <value>We couldn't process your payment. Invalid account</value>
+  </data>
+  <data name="errorPaymentInvalidAccountData" xml:space="preserve">
+    <value>We couldn't process your payment. Invalid account data</value>
+  </data>
+  <data name="errorPaymentInvalidAmount" xml:space="preserve">
+    <value>We couldn't process your payment. Invalid amount</value>
+  </data>
+  <data name="errorPaymentInvalidBankCount" xml:space="preserve">
+    <value>We couldn't complete your payment. Invalid bank account</value>
+  </data>
+  <data name="errorPaymentInvalidCity" xml:space="preserve">
+    <value>We couldn't process your payment. Invalid city</value>
+  </data>
+  <data name="errorPaymentInvalidCurrency" xml:space="preserve">
+    <value>We couldn't process your payment. Payment currency is not supported</value>
+  </data>
+  <data name="errorPaymentInvalidCvv" xml:space="preserve">
+    <value>We couldn't process your payment. Invalid ccv number</value>
+  </data>
+  <data name="errorPaymentInvalidId" xml:space="preserve">
+    <value>We couldn't process your payment. Invalid personal identification number</value>
+  </data>
+  <data name="errorPaymentInvalidStreet" xml:space="preserve">
+    <value>We couldn't complete your payment. Invalid street</value>
+  </data>
+  <data name="errorPaymentInvalidTaxNumber" xml:space="preserve">
+    <value>We couldn't process your payment. Invalid tax number</value>
+  </data>
+  <data name="errorPaymentInvalidZip" xml:space="preserve">
+    <value>We couldn't process your payment. Invalid zip code</value>
+  </data>
+  <data name="errorPaymentLimitExceeded" xml:space="preserve">
+    <value>Payment limit exceeded. Please try again later</value>
+  </data>
+  <data name="errorPaymentLongCompanyName" xml:space="preserve">
+    <value>Company name is too long</value>
+  </data>
+  <data name="errorPaymentLongFamilyName" xml:space="preserve">
+    <value>Family name is too long</value>
+  </data>
+  <data name="errorPaymentLongName" xml:space="preserve">
+    <value>Name is too long</value>
+  </data>
+  <data name="errorPaymentMaxRetries" xml:space="preserve">
+    <value>Maximum number of retries has been exceeded. Please try again later</value>
+  </data>
+  <data name="errorPaymentPendingTransaction" xml:space="preserve">
+    <value>Transaction for the same session is currently being processed. Please try again later</value>
+  </data>
+  <data name="errorPaymentPinExceededTries" xml:space="preserve">
+    <value>Maximum allowed number of incorrect pin retries has been exceeded. Please try again later</value>
+  </data>
+  <data name="errorPaymentRejectedCard" xml:space="preserve">
+    <value>We couldn't process your payment. Credit card was rejected</value>
+  </data>
+  <data name="errorPaymentRejectedGeneral" xml:space="preserve">
+    <value>We couldn't process your payment. Payment was rejected</value>
+  </data>
+  <data name="errorPaymentRejectedInvalidCard" xml:space="preserve">
+    <value>We couldn't process your payment. Invalid credit card</value>
+  </data>
+  <data name="errorPaymentSessionExpired" xml:space="preserve">
+    <value>We couldn't complete your payment. Session has expired</value>
+  </data>
+  <data name="errorPaymentTransactionCancelled" xml:space="preserve">
+    <value>We couldn't complete your payment. Transaction was cancelled</value>
+  </data>
+  <data name="errorPaymentWithdrawalLimit" xml:space="preserve">
+    <value>Maximum allowed withdrawal limit has been exceeded. Please try again later</value>
+  </data>
+  <data name="errorPendingAccount" xml:space="preserve">
+    <value>This account is pending approval</value>
+  </data>
+  <data name="errorPermissionsRequired" xml:space="preserve">
+    <value>Please submit all required permissions</value>
+  </data>
+  <data name="errorPickUpLocation" xml:space="preserve">
+    <value>Please select pick up location</value>
+  </data>
+  <data name="errorPositiveWalletCredit" xml:space="preserve">
+    <value>You do not have a fee registered in your account to be paid</value>
+  </data>
+  <data name="errorProductAddonChoiceNotFound" xml:space="preserve">
+    <value>Product addon choice wasn't found</value>
+  </data>
+  <data name="errorProductAddonChoices" xml:space="preserve">
+    <value>Please add one or more choices to the product addon</value>
+  </data>
+  <data name="errorProductAddonNotFound" xml:space="preserve">
+    <value>Product addon wasn't found</value>
+  </data>
+  <data name="errorProductDescription" xml:space="preserve">
+    <value>Please write the description in Arabic and English or leave the two fields blank</value>
+  </data>
+  <data name="errorProductImage" xml:space="preserve">
+    <value>Product image is required</value>
+  </data>
+  <data name="errorProductNotFound" xml:space="preserve">
+    <value>Product wasn't found</value>
+  </data>
+  <data name="errorProductsIsRequired" xml:space="preserve">
+    <value>Products field is required</value>
+  </data>
+  <data name="errorProfilePhoto" xml:space="preserve">
+    <value>Please select profile photo</value>
+  </data>
+  <data name="errorReachedFeesLimit" xml:space="preserve">
+    <value>Sorry, you cannot accept the order. Please pay the fees which it's amount is {0:0.00} SAR in order to accept orders</value>
+  </data>
+  <data name="errorRequiredEmail" xml:space="preserve">
+    <value>Email is required</value>
+  </data>
+  <data name="errorRequiredField" xml:space="preserve">
+    <value>This field is required</value>
+  </data>
+  <data name="errorRequiredFiles" xml:space="preserve">
+    <value>Please upload all required files</value>
+  </data>
+  <data name="errorRequiredGender" xml:space="preserve">
+    <value>Gender field is required</value>
+  </data>
+  <data name="errorRequiredIdNumber" xml:space="preserve">
+    <value>Id number field is required</value>
+  </data>
+  <data name="errorRequiredMobileNumber" xml:space="preserve">
+    <value>Mobile number field is required</value>
+  </data>
+  <data name="errorRequiredPassword" xml:space="preserve">
+    <value>Password is required</value>
+  </data>
+  <data name="errorRequiredPasswordConfirmation" xml:space="preserve">
+    <value>Password confirmation is required</value>
+  </data>
+  <data name="errorRequiredProfilePhoto" xml:space="preserve">
+    <value>Profile photo is required</value>
+  </data>
+  <data name="errorRequiredVehicleNumber" xml:space="preserve">
+    <value>Vehicle number field is required</value>
+  </data>
+  <data name="errorRequiredVerificationCode" xml:space="preserve">
+    <value>Verification code field is required</value>
+  </data>
+  <data name="errorResetLink" xml:space="preserve">
+    <value>Incorrect reset link, please try again</value>
+  </data>
+  <data name="errorSecondShift" xml:space="preserve">
+    <value>Second shift start and end can't be equal</value>
+  </data>
+  <data name="errorSecondShiftEnd" xml:space="preserve">
+    <value>Please select second shift end</value>
+  </data>
+  <data name="errorSecondShiftStart" xml:space="preserve">
+    <value>Please select second shift start</value>
+  </data>
+  <data name="errorSelectCaptain" xml:space="preserve">
+    <value>Please select captain</value>
+  </data>
+  <data name="errorSelectCaptains" xml:space="preserve">
+    <value>Please select one or more from captains</value>
+  </data>
+  <data name="errorSelectClients" xml:space="preserve">
+    <value>Please select one or more from clients</value>
+  </data>
+  <data name="errorSelectEndDate" xml:space="preserve">
+    <value>Please select end date</value>
+  </data>
+  <data name="errorSelectReportDeliveryMethod" xml:space="preserve">
+    <value>Please select download report option or to email report option or both</value>
+  </data>
+  <data name="errorSelectStartDate" xml:space="preserve">
+    <value>Please select start date</value>
+  </data>
+  <data name="errorSelectStore" xml:space="preserve">
+    <value>Please select store</value>
+  </data>
+  <data name="errorSendReportByEmail" xml:space="preserve">
+    <value>Failed to send report by email</value>
+  </data>
+  <data name="errorServiceZoneMinimumPoints" xml:space="preserve">
+    <value>Please add at least three points to define the service zone</value>
+  </data>
+  <data name="errorServiceZoneRequired" xml:space="preserve">
+    <value>Please select service zone</value>
+  </data>
+  <data name="errorServiceZonesIntersection" xml:space="preserve">
+    <value>The service zone you defined intersects with the following city service zone {0} - {1}</value>
+  </data>
+  <data name="errorServiceZoneStores" xml:space="preserve">
+    <value>Please select service zone stores</value>
+  </data>
+  <data name="errorSmsLimit" xml:space="preserve">
+    <value>You have exceeded SMS verification limit</value>
+  </data>
+  <data name="errorSpecialCharInPassword" xml:space="preserve">
+    <value>Must contain at least one special character</value>
+  </data>
+  <data name="errorStoreCategoryImage" xml:space="preserve">
+    <value>Store category image is required</value>
+  </data>
+  <data name="errorStoreImage" xml:space="preserve">
+    <value>Store image is required</value>
+  </data>
+  <data name="errorStoreNotFound" xml:space="preserve">
+    <value>Store wasn't found</value>
+  </data>
+  <data name="errorStoreProductsNotFound" xml:space="preserve">
+    <value>Store products wasn't found</value>
+  </data>
+  <data name="errorStoreRatingRequired" xml:space="preserve">
+    <value>Please select store rating</value>
+  </data>
+  <data name="errorStoresCategories" xml:space="preserve">
+    <value>Please select at least one store category</value>
+  </data>
+  <data name="errorStringLength" xml:space="preserve">
+    <value>Must consist of {0} characters</value>
+  </data>
+  <data name="errorStringRange" xml:space="preserve">
+    <value>Between {0} and {1} characters</value>
+  </data>
+  <data name="errorSubcategoryNotFound" xml:space="preserve">
+    <value>Subcategory wasn't found</value>
+  </data>
+  <data name="errorSupportTicketNotFound" xml:space="preserve">
+    <value>Support ticket wasn't found</value>
+  </data>
+  <data name="errorSupportTicketSubtitleRequired" xml:space="preserve">
+    <value>Please select support ticket subtitle</value>
+  </data>
+  <data name="errorSupportTicketTitleRequired" xml:space="preserve">
+    <value>Please select support ticket title</value>
+  </data>
+  <data name="errorTechnicalSupportNotAvailable" xml:space="preserve">
+    <value>Sorry, technical support is not available now. Please try again later</value>
+  </data>
+  <data name="errorTransactionType" xml:space="preserve">
+    <value>Please enter transaction type</value>
+  </data>
+  <data name="errorUnauthoraizedProfileEdit" xml:space="preserve">
+    <value>You are not authorized to edit other user's profiles</value>
+  </data>
+  <data name="errorUnAuthorizedAccess" xml:space="preserve">
+    <value>You don't have permission to access this page</value>
+  </data>
+  <data name="errorUnAuthorizedOperation" xml:space="preserve">
+    <value>You don't have permission to perform this operation</value>
+  </data>
+  <data name="errorUnavailableCartProduct" xml:space="preserve">
+    <value>Product {0} is currently not available. This product is available {1}</value>
+  </data>
+  <data name="errorUnsupportedLanguage" xml:space="preserve">
+    <value>The selected language isn't supported</value>
+  </data>
+  <data name="errorUntargetedStoreByCoupon" xml:space="preserve">
+    <value>The store you ordered from is not included by this coupon</value>
+  </data>
+  <data name="errorUpdateInvoiceClientPaidForOrder" xml:space="preserve">
+    <value>Sorry, the client has already paid for this order. You cannot update the invoice</value>
+  </data>
+  <data name="errorUploadAdminPhoto" xml:space="preserve">
+    <value>Failed to upload admin profile photo. Please try again later</value>
+  </data>
+  <data name="errorUploadAdvertisementImage" xml:space="preserve">
+    <value>Failed to upload advertisement image. Please try again later</value>
+  </data>
+  <data name="errorUploadCaptainDocuments" xml:space="preserve">
+    <value>Failed to upload documents. Please try again later</value>
+  </data>
+  <data name="errorUploadComingSoonImage" xml:space="preserve">
+    <value>Failed to upload coming soon image</value>
+  </data>
+  <data name="errorUploadEmployeePhoto" xml:space="preserve">
+    <value>Failed to upload employee profile photo. Please try again later</value>
+  </data>
+  <data name="errorUploadImage" xml:space="preserve">
+    <value>Failed to upload image. Please try again later</value>
+  </data>
+  <data name="errorUploadInvoice" xml:space="preserve">
+    <value>Failed to upload invoice photo. Please try again later</value>
+  </data>
+  <data name="errorUploadMenuImages" xml:space="preserve">
+    <value>Failed to upload menu images. Please try again later</value>
+  </data>
+  <data name="errorUploadProductImage" xml:space="preserve">
+    <value>Failed to upload product image. Please try again later</value>
+  </data>
+  <data name="errorUploadProfilePhoto" xml:space="preserve">
+    <value>Failed to upload profile photo. Please try again later</value>
+  </data>
+  <data name="errorUploadStoreCategoryImage" xml:space="preserve">
+    <value>Failed to upload store category image. Please try again later</value>
+  </data>
+  <data name="errorUploadStoreImage" xml:space="preserve">
+    <value>Failed to upload store image. Please try again later</value>
+  </data>
+  <data name="errorUsedCoupon" xml:space="preserve">
+    <value>This coupon usage has reached the allowed limit</value>
+  </data>
+  <data name="errorWalletAmountIsRequired" xml:space="preserve">
+    <value>Wallet amount is required</value>
+  </data>
+  <data name="errorWalletCreditExceededDeliveryPrice" xml:space="preserve">
+    <value>The amount you entered is greater than delivery price</value>
+  </data>
+  <data name="errorWorkScheduleNotFound" xml:space="preserve">
+    <value>Work schedule wasn't found</value>
+  </data>
+  <data name="expense" xml:space="preserve">
+    <value>Expense</value>
+  </data>
+  <data name="expirationDate" xml:space="preserve">
+    <value>Expiration date</value>
+  </data>
+  <data name="export" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="exportReport" xml:space="preserve">
+    <value>Export report</value>
+  </data>
+  <data name="farAwayDistance" xml:space="preserve">
+    <value>Far away distance</value>
+  </data>
+  <data name="fastShipping" xml:space="preserve">
+    <value>Fash shipping</value>
+  </data>
+  <data name="fastShippingService" xml:space="preserve">
+    <value>Fast shipping service</value>
+  </data>
+  <data name="february" xml:space="preserve">
+    <value>February</value>
+  </data>
+  <data name="female" xml:space="preserve">
+    <value>Female</value>
+  </data>
+  <data name="firstShiftEnd" xml:space="preserve">
+    <value>First shift end</value>
+  </data>
+  <data name="firstShiftStart" xml:space="preserve">
+    <value>First shift start</value>
+  </data>
+  <data name="fixedPrice" xml:space="preserve">
+    <value>Fixed price</value>
+  </data>
+  <data name="fixedValue" xml:space="preserve">
+    <value>Fixed value</value>
+  </data>
+  <data name="forgotPassword" xml:space="preserve">
+    <value>Forgot Password</value>
+  </data>
+  <data name="forgotPasswordMessage" xml:space="preserve">
+    <value>Enter your account email address. We'll send you an email with information to reset your password.</value>
+  </data>
+  <data name="forgotPasswordQuestion" xml:space="preserve">
+    <value>Forgot Password?</value>
+  </data>
+  <data name="forgotYourPassword" xml:space="preserve">
+    <value>Forgot Your Password?</value>
+  </data>
+  <data name="friday" xml:space="preserve">
+    <value>Friday</value>
+  </data>
+  <data name="from" xml:space="preserve">
+    <value>From</value>
+  </data>
+  <data name="fromSupport" xml:space="preserve">
+    <value>From support</value>
+  </data>
+  <data name="fullName" xml:space="preserve">
+    <value>Full name</value>
+  </data>
+  <data name="gender" xml:space="preserve">
+    <value>Gender</value>
+  </data>
+  <data name="generalSettings" xml:space="preserve">
+    <value>General settings</value>
+  </data>
+  <data name="groundDistance" xml:space="preserve">
+    <value>Ground distance</value>
+  </data>
+  <data name="hasSalary" xml:space="preserve">
+    <value>Captain has salary</value>
+  </data>
+  <data name="heatmap" xml:space="preserve">
+    <value>Heatmap</value>
+  </data>
+  <data name="heavyEquipment" xml:space="preserve">
+    <value>Heavy equipment</value>
+  </data>
+  <data name="heavyTransport" xml:space="preserve">
+    <value>Heavy transport</value>
+  </data>
+  <data name="highDeliveryPrice" xml:space="preserve">
+    <value>High delivery price</value>
+  </data>
+  <data name="home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="homeAddress" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="humhumOperations" xml:space="preserve">
+    <value>HumHum Operations</value>
+  </data>
+  <data name="humhumOrdersOperations" xml:space="preserve">
+    <value>HumHum orders operations</value>
+  </data>
+  <data name="idNumber" xml:space="preserve">
+    <value>ID number</value>
+  </data>
+  <data name="image" xml:space="preserve">
+    <value>Image</value>
+  </data>
+  <data name="import" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="importProducts" xml:space="preserve">
+    <value>Import products</value>
+  </data>
+  <data name="inactive" xml:space="preserve">
+    <value>Not active</value>
+  </data>
+  <data name="income" xml:space="preserve">
+    <value>Income</value>
+  </data>
+  <data name="iOS" xml:space="preserve">
+    <value>iOS</value>
+  </data>
+  <data name="iOSCaptainAppDate" xml:space="preserve">
+    <value>iOS captain app date</value>
+  </data>
+  <data name="iOSCaptainAppVersion" xml:space="preserve">
+    <value>iOS captain app version (Enter 0 to disable check)</value>
+  </data>
+  <data name="iOSClientAppDate" xml:space="preserve">
+    <value>iOS client app date</value>
+  </data>
+  <data name="iOSClientAppVersion" xml:space="preserve">
+    <value>iOS client app version (Enter 0 to disable check)</value>
+  </data>
+  <data name="iOSEmployeeAppDate" xml:space="preserve">
+    <value>iOS partner app date</value>
+  </data>
+  <data name="iOSEmployeeAppVersion" xml:space="preserve">
+    <value>iOS partner app version (Enter 0 to disable check)</value>
+  </data>
+  <data name="isBranchAvailable" xml:space="preserve">
+    <value>Is branch available</value>
+  </data>
+  <data name="isCashback" xml:space="preserve">
+    <value>Is cashback to client wallet</value>
+  </data>
+  <data name="isContractedStore" xml:space="preserve">
+    <value>Contracted Store</value>
+  </data>
+  <data name="isForNewClients" xml:space="preserve">
+    <value>Is for new clients</value>
+  </data>
+  <data name="isProductAvailable" xml:space="preserve">
+    <value>Is product available</value>
+  </data>
+  <data name="isProductCategoryAvailable" xml:space="preserve">
+    <value>Is product category available</value>
+  </data>
+  <data name="itemSliceAndTotalFormat" xml:space="preserve">
+    <value>{0} to {1} of {2} entries</value>
+  </data>
+  <data name="january" xml:space="preserve">
+    <value>January</value>
+  </data>
+  <data name="july" xml:space="preserve">
+    <value>July</value>
+  </data>
+  <data name="june" xml:space="preserve">
+    <value>June</value>
+  </data>
+  <data name="kilometers" xml:space="preserve">
+    <value>Km</value>
+  </data>
+  <data name="largeBus" xml:space="preserve">
+    <value>Large bus</value>
+  </data>
+  <data name="lastLocationUpdateAtSend" xml:space="preserve">
+    <value>Last location update when order was sent</value>
+  </data>
+  <data name="lastMonth" xml:space="preserve">
+    <value>Last month</value>
+  </data>
+  <data name="lastOrder" xml:space="preserve">
+    <value>Last order</value>
+  </data>
+  <data name="lastOrders" xml:space="preserve">
+    <value>Last orders</value>
+  </data>
+  <data name="lastUpdate" xml:space="preserve">
+    <value>Last update</value>
+  </data>
+  <data name="lastWeek" xml:space="preserve">
+    <value>Last week</value>
+  </data>
+  <data name="lastYear" xml:space="preserve">
+    <value>Last year</value>
+  </data>
+  <data name="latitude" xml:space="preserve">
+    <value>Latitude</value>
+  </data>
+  <data name="lettersOnly" xml:space="preserve">
+    <value>Letters only</value>
+  </data>
+  <data name="lightTransport" xml:space="preserve">
+    <value>Light transport</value>
+  </data>
+  <data name="link" xml:space="preserve">
+    <value>Link</value>
+  </data>
+  <data name="location" xml:space="preserve">
+    <value>Location</value>
+  </data>
+  <data name="locationWhenOrderWasSent" xml:space="preserve">
+    <value>Location when order was sent</value>
+  </data>
+  <data name="login" xml:space="preserve">
+    <value>Login</value>
+  </data>
+  <data name="logOut" xml:space="preserve">
+    <value>Log out</value>
+  </data>
+  <data name="longitude" xml:space="preserve">
+    <value>Longitude</value>
+  </data>
+  <data name="lowDeliveryPrice" xml:space="preserve">
+    <value>Low delivery price</value>
+  </data>
+  <data name="mada" xml:space="preserve">
+    <value>Mada</value>
+  </data>
+  <data name="mainStores" xml:space="preserve">
+    <value>Main stores</value>
+  </data>
+  <data name="male" xml:space="preserve">
+    <value>Male</value>
+  </data>
+  <data name="map" xml:space="preserve">
+    <value>Map</value>
+  </data>
+  <data name="march" xml:space="preserve">
+    <value>March</value>
+  </data>
+  <data name="mastercard" xml:space="preserve">
+    <value>Mastercard</value>
+  </data>
+  <data name="may" xml:space="preserve">
+    <value>May</value>
+  </data>
+  <data name="menuImages" xml:space="preserve">
+    <value>Menu images</value>
+  </data>
+  <data name="message" xml:space="preserve">
+    <value>Message</value>
+  </data>
+  <data name="minimumOrderAmount" xml:space="preserve">
+    <value>Minimum order amount</value>
+  </data>
+  <data name="mobileNumber" xml:space="preserve">
+    <value>Mobile number</value>
+  </data>
+  <data name="monday" xml:space="preserve">
+    <value>Monday</value>
+  </data>
+  <data name="motorcycle" xml:space="preserve">
+    <value>Motorcycle</value>
+  </data>
+  <data name="multipleChoice" xml:space="preserve">
+    <value>Multiple choice</value>
+  </data>
+  <data name="multipleChoiceArabicTitleNote" xml:space="preserve">
+    <value>Add comma seperated arabic choices (,)</value>
+  </data>
+  <data name="multipleChoiceEnglishTitleNote" xml:space="preserve">
+    <value>Add comma seperated english choices (,)</value>
+  </data>
+  <data name="name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="nearbyDropOffDistance" xml:space="preserve">
+    <value>In meters, the distance that, if it is between the drop off location and the drop off location of another order, the order will be sent to the captain in case that no other captains are found to receive the order</value>
+  </data>
+  <data name="nearbyPickUpDistance" xml:space="preserve">
+    <value>In meters, the distance that, if it is between the pick up location and the pick up location of another order, the order will be sent to the captain in case that no other captains are found to receive the order</value>
+  </data>
+  <data name="netAmount" xml:space="preserve">
+    <value>Net amount</value>
+  </data>
+  <data name="new" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="newCaptainMessage" xml:space="preserve">
+    <value>You have a new message from a captain</value>
+  </data>
+  <data name="newClientMessage" xml:space="preserve">
+    <value>You have a new message from a client</value>
+  </data>
+  <data name="newClients" xml:space="preserve">
+    <value>New clients</value>
+  </data>
+  <data name="newEmployeeMessage" xml:space="preserve">
+    <value>You have a new message from an employee</value>
+  </data>
+  <data name="newestToOldest" xml:space="preserve">
+    <value>Newest to oldest</value>
+  </data>
+  <data name="newNotification" xml:space="preserve">
+    <value>New notification</value>
+  </data>
+  <data name="next" xml:space="preserve">
+    <value>Next (arrow right)</value>
+  </data>
+  <data name="no" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="noCaptainsFound" xml:space="preserve">
+    <value>The request has not been accepted by any captain yet</value>
+  </data>
+  <data name="noDiscount" xml:space="preserve">
+    <value>No discount</value>
+  </data>
+  <data name="normalCaptains" xml:space="preserve">
+    <value>Normal captains</value>
+  </data>
+  <data name="noSelectedFile" xml:space="preserve">
+    <value>No file selected</value>
+  </data>
+  <data name="noSelectedImage" xml:space="preserve">
+    <value>No selected image</value>
+  </data>
+  <data name="notAcceptedOrders" xml:space="preserve">
+    <value>Not accepted orders</value>
+  </data>
+  <data name="notAvailable" xml:space="preserve">
+    <value>Not available</value>
+  </data>
+  <data name="notAvailableService" xml:space="preserve">
+    <value>Service isn't available</value>
+  </data>
+  <data name="notContracted" xml:space="preserve">
+    <value>Stores which weren't contracted</value>
+  </data>
+  <data name="notContractedWith" xml:space="preserve">
+    <value>Not contracted</value>
+  </data>
+  <data name="note" xml:space="preserve">
+    <value>Note</value>
+  </data>
+  <data name="noteForCaptain" xml:space="preserve">
+    <value>Note for captain</value>
+  </data>
+  <data name="notificationExpirationDate" xml:space="preserve">
+    <value>Notification expiration date</value>
+  </data>
+  <data name="notifications" xml:space="preserve">
+    <value>Notifications</value>
+  </data>
+  <data name="notifyAll" xml:space="preserve">
+    <value>Send to all accounts</value>
+  </data>
+  <data name="notifyAllCaptains" xml:space="preserve">
+    <value>Send to all captains</value>
+  </data>
+  <data name="notifyAllClients" xml:space="preserve">
+    <value>Send to all clients</value>
+  </data>
+  <data name="notifySpecificCaptains" xml:space="preserve">
+    <value>Send to specific captains</value>
+  </data>
+  <data name="notifySpecificClients" xml:space="preserve">
+    <value>Send to specific clients</value>
+  </data>
+  <data name="notPaid" xml:space="preserve">
+    <value>Not paid</value>
+  </data>
+  <data name="notReceivedOrder" xml:space="preserve">
+    <value>Not received</value>
+  </data>
+  <data name="notRequired" xml:space="preserve">
+    <value>Not required</value>
+  </data>
+  <data name="november" xml:space="preserve">
+    <value>November</value>
+  </data>
+  <data name="numbersOnly" xml:space="preserve">
+    <value>Numbers only</value>
+  </data>
+  <data name="numeric" xml:space="preserve">
+    <value>Numeric</value>
+  </data>
+  <data name="numericAddonMaximum" xml:space="preserve">
+    <value>Numeric addon maximum count</value>
+  </data>
+  <data name="numericAddonMinimum" xml:space="preserve">
+    <value>Numeric addon minimum count</value>
+  </data>
+  <data name="october" xml:space="preserve">
+    <value>October</value>
+  </data>
+  <data name="offer" xml:space="preserve">
+    <value>Offer</value>
+  </data>
+  <data name="offerEndTime" xml:space="preserve">
+    <value>Offer end time</value>
+  </data>
+  <data name="offers" xml:space="preserve">
+    <value>Offers</value>
+  </data>
+  <data name="offerStartTime" xml:space="preserve">
+    <value>Offer start time</value>
+  </data>
+  <data name="offerWasApplied" xml:space="preserve">
+    <value>Offer was applied</value>
+  </data>
+  <data name="offlineCaptains" xml:space="preserve">
+    <value>Offline captains</value>
+  </data>
+  <data name="ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="oldestToNewest" xml:space="preserve">
+    <value>Oldest to newest</value>
+  </data>
+  <data name="oneCaptainAccountingReport" xml:space="preserve">
+    <value>One captain accounting report</value>
+  </data>
+  <data name="oneShift" xml:space="preserve">
+    <value>One shift</value>
+  </data>
+  <data name="oneStoreAccountingReport" xml:space="preserve">
+    <value>One store accounting report</value>
+  </data>
+  <data name="onlineCaptains" xml:space="preserve">
+    <value>Online captains</value>
+  </data>
+  <data name="operations" xml:space="preserve">
+    <value>Operations</value>
+  </data>
+  <data name="order" xml:space="preserve">
+    <value>Order</value>
+  </data>
+  <data name="orderConfirmed" xml:space="preserve">
+    <value>Send to captains</value>
+  </data>
+  <data name="orderDetails" xml:space="preserve">
+    <value>Order details</value>
+  </data>
+  <data name="orderDispatchingTimeout" xml:space="preserve">
+    <value>In minutes, the time which after elapsed If the order is not accepted by any captain, the status of the order will be changed to no captain found and a notification will be sent to the client</value>
+  </data>
+  <data name="orderRetriesTimeInterval" xml:space="preserve">
+    <value>In seconds, the time between attempts to send the order</value>
+  </data>
+  <data name="orders" xml:space="preserve">
+    <value>Orders</value>
+  </data>
+  <data name="ordersAndStores" xml:space="preserve">
+    <value>Orders and stores</value>
+  </data>
+  <data name="ordersCount" xml:space="preserve">
+    <value>Orders count</value>
+  </data>
+  <data name="orderSendAttemptNumber" xml:space="preserve">
+    <value>Attempt number</value>
+  </data>
+  <data name="orderSendingDetails" xml:space="preserve">
+    <value>Order sending details</value>
+  </data>
+  <data name="orderSendTime" xml:space="preserve">
+    <value>Order send time</value>
+  </data>
+  <data name="ordersReport" xml:space="preserve">
+    <value>Orders report</value>
+  </data>
+  <data name="orderStartTime" xml:space="preserve">
+    <value>Order start time</value>
+  </data>
+  <data name="orderStatus" xml:space="preserve">
+    <value>Order status</value>
+  </data>
+  <data name="orderTime" xml:space="preserve">
+    <value>Order time</value>
+  </data>
+  <data name="orderTimeField" xml:space="preserve">
+    <value>Order time field</value>
+  </data>
+  <data name="orderTransferredSuccessfully" xml:space="preserve">
+    <value>Order was transferred successfully</value>
+  </data>
+  <data name="other" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="otherCancellationReason" xml:space="preserve">
+    <value>Other cancellation reason</value>
+  </data>
+  <data name="paid" xml:space="preserve">
+    <value>Paid</value>
+  </data>
+  <data name="paidDues" xml:space="preserve">
+    <value>Paid dues</value>
+  </data>
+  <data name="partialService" xml:space="preserve">
+    <value>Service is partially available</value>
+  </data>
+  <data name="partners" xml:space="preserve">
+    <value>Partners</value>
+  </data>
+  <data name="partnersTechnicalSupport" xml:space="preserve">
+    <value>Partners technical support</value>
+  </data>
+  <data name="password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="passwordRecoveryTitle" xml:space="preserve">
+    <value>{0} User Account Password Recovery</value>
+  </data>
+  <data name="passwordReseted" xml:space="preserve">
+    <value>Your password had been reset successfully!</value>
+  </data>
+  <data name="paymentCompletedMessage" xml:space="preserve">
+    <value>Payment has completed successfully</value>
+  </data>
+  <data name="paymentMethod" xml:space="preserve">
+    <value>Payment method</value>
+  </data>
+  <data name="pending" xml:space="preserve">
+    <value>Pending</value>
+  </data>
+  <data name="pendingOrders" xml:space="preserve">
+    <value>Pending orders</value>
+  </data>
+  <data name="percentage" xml:space="preserve">
+    <value>Percentage</value>
+  </data>
+  <data name="permissions" xml:space="preserve">
+    <value>Permissions</value>
+  </data>
+  <data name="pickUpLocation" xml:space="preserve">
+    <value>Pickup location</value>
+  </data>
+  <data name="pickupOrPassingCars" xml:space="preserve">
+    <value>Pickup / passing cars</value>
+  </data>
+  <data name="pickUpTime" xml:space="preserve">
+    <value>Pick up time</value>
+  </data>
+  <data name="platformFees" xml:space="preserve">
+    <value>Platform fees</value>
+  </data>
+  <data name="platformFeesPayment" xml:space="preserve">
+    <value>Platform fees payment</value>
+  </data>
+  <data name="position" xml:space="preserve">
+    <value>Position</value>
+  </data>
+  <data name="postpaid" xml:space="preserve">
+    <value>Postpaid</value>
+  </data>
+  <data name="presence" xml:space="preserve">
+    <value>Presence</value>
+  </data>
+  <data name="previous" xml:space="preserve">
+    <value>Previous (arrow left)</value>
+  </data>
+  <data name="price" xml:space="preserve">
+    <value>Price</value>
+  </data>
+  <data name="privacyPolicy" xml:space="preserve">
+    <value>Privacy Policy</value>
+  </data>
+  <data name="private" xml:space="preserve">
+    <value>Private</value>
+  </data>
+  <data name="privateLicense" xml:space="preserve">
+    <value>Private</value>
+  </data>
+  <data name="privateMinibus" xml:space="preserve">
+    <value>Private minibus</value>
+  </data>
+  <data name="privateTransport" xml:space="preserve">
+    <value>Private transport</value>
+  </data>
+  <data name="processed" xml:space="preserve">
+    <value>Processed</value>
+  </data>
+  <data name="processing" xml:space="preserve">
+    <value>Processing</value>
+  </data>
+  <data name="productAddonChoices" xml:space="preserve">
+    <value>Product addon choices</value>
+  </data>
+  <data name="productAddons" xml:space="preserve">
+    <value>Product addons</value>
+  </data>
+  <data name="productAddonType" xml:space="preserve">
+    <value>Product addon type</value>
+  </data>
+  <data name="products" xml:space="preserve">
+    <value>Products</value>
+  </data>
+  <data name="productsAddonsChoicesFile" xml:space="preserve">
+    <value>Products addons choices files (optional)</value>
+  </data>
+  <data name="productsAddonsFile" xml:space="preserve">
+    <value>Products addons file (optional)</value>
+  </data>
+  <data name="productsCategories" xml:space="preserve">
+    <value>Products categories</value>
+  </data>
+  <data name="productsCategoriesFile" xml:space="preserve">
+    <value>Products categories file (required)</value>
+  </data>
+  <data name="productsFile" xml:space="preserve">
+    <value>Products file (required)</value>
+  </data>
+  <data name="productsPrice" xml:space="preserve">
+    <value>Products price</value>
+  </data>
+  <data name="productsPriceDiscount" xml:space="preserve">
+    <value>Products price discount</value>
+  </data>
+  <data name="profile" xml:space="preserve">
+    <value>Profile</value>
+  </data>
+  <data name="profilePhoto" xml:space="preserve">
+    <value>Profile photo</value>
+  </data>
+  <data name="profit" xml:space="preserve">
+    <value>Profit</value>
+  </data>
+  <data name="progress" xml:space="preserve">
+    <value>Progress</value>
+  </data>
+  <data name="publicMinibus" xml:space="preserve">
+    <value>Public minibus</value>
+  </data>
+  <data name="publicPrivate" xml:space="preserve">
+    <value>Public private</value>
+  </data>
+  <data name="publicTaxi" xml:space="preserve">
+    <value>Public taxi</value>
+  </data>
+  <data name="publicTransport" xml:space="preserve">
+    <value>Public transport</value>
+  </data>
+  <data name="publicWorksVehicles" xml:space="preserve">
+    <value>Public works vehicles</value>
+  </data>
+  <data name="purchaseAmount" xml:space="preserve">
+    <value>Purchase amount</value>
+  </data>
+  <data name="rating" xml:space="preserve">
+    <value>Rating</value>
+  </data>
+  <data name="ratings" xml:space="preserve">
+    <value>Ratings</value>
+  </data>
+  <data name="readAccess" xml:space="preserve">
+    <value>Read</value>
+  </data>
+  <data name="receivedOrder" xml:space="preserve">
+    <value>Received</value>
+  </data>
+  <data name="recoverPasswordMessage" xml:space="preserve">
+    <value>It happens. Click the link below to reset your password.</value>
+  </data>
+  <data name="refundedSuccessfully" xml:space="preserve">
+    <value>Refunded successfully</value>
+  </data>
+  <data name="refundFailed" xml:space="preserve">
+    <value>Refunding failed</value>
+  </data>
+  <data name="registrationDate" xml:space="preserve">
+    <value>Registration date</value>
+  </data>
+  <data name="remaining" xml:space="preserve">
+    <value>Remaining</value>
+  </data>
+  <data name="remainingUsage" xml:space="preserve">
+    <value>Remaining usage</value>
+  </data>
+  <data name="rememberMe" xml:space="preserve">
+    <value>Remember Me</value>
+  </data>
+  <data name="removeAll" xml:space="preserve">
+    <value>Remove all</value>
+  </data>
+  <data name="reports" xml:space="preserve">
+    <value>Reports</value>
+  </data>
+  <data name="reportType" xml:space="preserve">
+    <value>Report type</value>
+  </data>
+  <data name="required" xml:space="preserve">
+    <value>Required</value>
+  </data>
+  <data name="resendOrder" xml:space="preserve">
+    <value>Resend order</value>
+  </data>
+  <data name="resendOrderConfirmation" xml:space="preserve">
+    <value>Are you sure you want to resend this order to captains?</value>
+  </data>
+  <data name="resetAccountPassword" xml:space="preserve">
+    <value>Reset your account password</value>
+  </data>
+  <data name="resetMyPassword" xml:space="preserve">
+    <value>Reset my password</value>
+  </data>
+  <data name="resetPassword" xml:space="preserve">
+    <value>Reset Password</value>
+  </data>
+  <data name="resident" xml:space="preserve">
+    <value>Resident</value>
+  </data>
+  <data name="restaurants" xml:space="preserve">
+    <value>Restaurants</value>
+  </data>
+  <data name="salary" xml:space="preserve">
+    <value>Salary</value>
+  </data>
+  <data name="salaryPrompt" xml:space="preserve">
+    <value>Salary (Enter 0 to stop sending salary to this captain)</value>
+  </data>
+  <data name="saturday" xml:space="preserve">
+    <value>Saturday</value>
+  </data>
+  <data name="save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="search" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="searchForCaptains" xml:space="preserve">
+    <value>Search for captains</value>
+  </data>
+  <data name="searchingForCaptains" xml:space="preserve">
+    <value>Searhing</value>
+  </data>
+  <data name="searchMap" xml:space="preserve">
+    <value>Search map</value>
+  </data>
+  <data name="secondShiftEnd" xml:space="preserve">
+    <value>Second shift end</value>
+  </data>
+  <data name="secondShiftStart" xml:space="preserve">
+    <value>Second shift start</value>
+  </data>
+  <data name="selectCaptains" xml:space="preserve">
+    <value>Select captains</value>
+  </data>
+  <data name="selectClients" xml:space="preserve">
+    <value>Select clients</value>
+  </data>
+  <data name="selectedCaptains" xml:space="preserve">
+    <value>Selected captains</value>
+  </data>
+  <data name="selectedClients" xml:space="preserve">
+    <value>Selected clients</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>Send</value>
+  </data>
+  <data name="sendCaptainAccountStatusNotification" xml:space="preserve">
+    <value>Send a notification to the captain about the change in his account status</value>
+  </data>
+  <data name="sendCaptainDataToTga" xml:space="preserve">
+    <value>Send captain data to transport general authority</value>
+  </data>
+  <data name="sendCaptainDues" xml:space="preserve">
+    <value>Send captain dues</value>
+  </data>
+  <data name="sendCaptainDuesConfirmation" xml:space="preserve">
+    <value>Are you sure you want to send captain dues?</value>
+  </data>
+  <data name="sendImage" xml:space="preserve">
+    <value>Image</value>
+  </data>
+  <data name="sendImageMessage" xml:space="preserve">
+    <value>Send image</value>
+  </data>
+  <data name="sendingDues" xml:space="preserve">
+    <value>Sending dues</value>
+  </data>
+  <data name="sendLocation" xml:space="preserve">
+    <value>Location on map</value>
+  </data>
+  <data name="sendLocationMessage" xml:space="preserve">
+    <value>Send location on map</value>
+  </data>
+  <data name="sendTo" xml:space="preserve">
+    <value>Send to</value>
+  </data>
+  <data name="sentTo" xml:space="preserve">
+    <value>Sent to</value>
+  </data>
+  <data name="september" xml:space="preserve">
+    <value>September</value>
+  </data>
+  <data name="sequenceNumber" xml:space="preserve">
+    <value>Sequence number</value>
+  </data>
+  <data name="sequenceNumberPrompt" xml:space="preserve">
+    <value>Sequence number (Number in lower right corner of the vehicle license)</value>
+  </data>
+  <data name="serialNumber" xml:space="preserve">
+    <value>Serial number</value>
+  </data>
+  <data name="serviceFees" xml:space="preserve">
+    <value>Service fees</value>
+  </data>
+  <data name="serviceStatus" xml:space="preserve">
+    <value>Service status</value>
+  </data>
+  <data name="serviceZone" xml:space="preserve">
+    <value>Service zone</value>
+  </data>
+  <data name="setTimeRange" xml:space="preserve">
+    <value>Set time range</value>
+  </data>
+  <data name="settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="show" xml:space="preserve">
+    <value>Show</value>
+  </data>
+  <data name="showBranches" xml:space="preserve">
+    <value>Show branches</value>
+  </data>
+  <data name="showDetails" xml:space="preserve">
+    <value>Show details</value>
+  </data>
+  <data name="signedIn" xml:space="preserve">
+    <value>Signed in</value>
+  </data>
+  <data name="signedOut" xml:space="preserve">
+    <value>Signed out</value>
+  </data>
+  <data name="signedUpSuccess" xml:space="preserve">
+    <value>Your account has been successfully created and activated</value>
+  </data>
+  <data name="signedUpSuccessPending" xml:space="preserve">
+    <value>Your account has been successfully created and waiting approval from administration. We will notify once the account is activated</value>
+  </data>
+  <data name="signInRequest" xml:space="preserve">
+    <value>Please Sign In</value>
+  </data>
+  <data name="signUp" xml:space="preserve">
+    <value>Sign Up</value>
+  </data>
+  <data name="signUpAgreement" xml:space="preserve">
+    <value>By signing up, you agree to our</value>
+  </data>
+  <data name="singleChoice" xml:space="preserve">
+    <value>Single choice</value>
+  </data>
+  <data name="singleMultipleChoice" xml:space="preserve">
+    <value>Multiple choice with final choice</value>
+  </data>
+  <data name="slogan" xml:space="preserve">
+    <value>Your order is done .. Don't worry</value>
+  </data>
+  <data name="smallBus" xml:space="preserve">
+    <value>Small bus</value>
+  </data>
+  <data name="smsVerificationResendTime" xml:space="preserve">
+    <value>In seconds, the time which after the user will be able to request sms verification resend</value>
+  </data>
+  <data name="specificTimeRange" xml:space="preserve">
+    <value>Specific time range</value>
+  </data>
+  <data name="startDate" xml:space="preserve">
+    <value>Start date</value>
+  </data>
+  <data name="startedRefunding" xml:space="preserve">
+    <value>Started refunding</value>
+  </data>
+  <data name="statistics" xml:space="preserve">
+    <value>Statistics</value>
+  </data>
+  <data name="status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="stcPay" xml:space="preserve">
+    <value>STC Pay</value>
+  </data>
+  <data name="stcPayCaptainPaymentId" xml:space="preserve">
+    <value>STC Pay payment id</value>
+  </data>
+  <data name="store" xml:space="preserve">
+    <value>Store</value>
+  </data>
+  <data name="storeAdvertisement" xml:space="preserve">
+    <value>Store advertisement</value>
+  </data>
+  <data name="storePayment" xml:space="preserve">
+    <value>Store payment</value>
+  </data>
+  <data name="storePaymentMessage" xml:space="preserve">
+    <value>Store payment details?</value>
+  </data>
+  <data name="storePerOrderCommission" xml:space="preserve">
+    <value>Commission per order on contracted stores</value>
+  </data>
+  <data name="stores" xml:space="preserve">
+    <value>Stores</value>
+  </data>
+  <data name="storesAccountingReport" xml:space="preserve">
+    <value>Stores accounting report</value>
+  </data>
+  <data name="storesCategories" xml:space="preserve">
+    <value>Stores categories</value>
+  </data>
+  <data name="storesRatings" xml:space="preserve">
+    <value>Stores ratings</value>
+  </data>
+  <data name="storesSearchDistance" xml:space="preserve">
+    <value>Show to clients stores within the specified distance (in meters)</value>
+  </data>
+  <data name="storeStatus" xml:space="preserve">
+    <value>Store status</value>
+  </data>
+  <data name="storesTransactions" xml:space="preserve">
+    <value>Stores transactions</value>
+  </data>
+  <data name="subcategories" xml:space="preserve">
+    <value>Subcategories</value>
+  </data>
+  <data name="subtitle" xml:space="preserve">
+    <value>Subtitle</value>
+  </data>
+  <data name="sunday" xml:space="preserve">
+    <value>Sunday</value>
+  </data>
+  <data name="supportTicketsCategories" xml:space="preserve">
+    <value>Support tickets categories</value>
+  </data>
+  <data name="supportTicketsSubcategories" xml:space="preserve">
+    <value>Support tickets subcategories</value>
+  </data>
+  <data name="systemManager" xml:space="preserve">
+    <value>System manager</value>
+  </data>
+  <data name="targetedStores" xml:space="preserve">
+    <value>Targeted stores</value>
+  </data>
+  <data name="taxes" xml:space="preserve">
+    <value>Taxes</value>
+  </data>
+  <data name="taxi" xml:space="preserve">
+    <value>Taxi</value>
+  </data>
+  <data name="technicalSupport" xml:space="preserve">
+    <value>Technical support</value>
+  </data>
+  <data name="technicalSupportTickets" xml:space="preserve">
+    <value>Technical support tickets</value>
+  </data>
+  <data name="temporary" xml:space="preserve">
+    <value>Temporary</value>
+  </data>
+  <data name="temporaryLicense" xml:space="preserve">
+    <value>Temporary license (Permission)</value>
+  </data>
+  <data name="termsAndConditions" xml:space="preserve">
+    <value>Terms, Conditions</value>
+  </data>
+  <data name="termsAndConditionsTitle" xml:space="preserve">
+    <value>Terms and conditions</value>
+  </data>
+  <data name="thursday" xml:space="preserve">
+    <value>Thursday</value>
+  </data>
+  <data name="time" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="title" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="to" xml:space="preserve">
+    <value>To</value>
+  </data>
+  <data name="toggleFullscreen" xml:space="preserve">
+    <value>Toggle fullscreen</value>
+  </data>
+  <data name="topCaptains" xml:space="preserve">
+    <value>Top captains</value>
+  </data>
+  <data name="totalCaptainDeliveryPrice" xml:space="preserve">
+    <value>Total captain delivery price</value>
+  </data>
+  <data name="totalCaptainsDues" xml:space="preserve">
+    <value>Total captains dues</value>
+  </data>
+  <data name="totalCaptainsFees" xml:space="preserve">
+    <value>Total captains fees</value>
+  </data>
+  <data name="totalDeliveryPrice" xml:space="preserve">
+    <value>Total delivery price</value>
+  </data>
+  <data name="totalDiscounts" xml:space="preserve">
+    <value>Total discount</value>
+  </data>
+  <data name="totalDues" xml:space="preserve">
+    <value>Total dues</value>
+  </data>
+  <data name="totalExpenses" xml:space="preserve">
+    <value>Total expenses</value>
+  </data>
+  <data name="totalIncomes" xml:space="preserve">
+    <value>Total incomes</value>
+  </data>
+  <data name="totalNetAmount" xml:space="preserve">
+    <value>Total net amount</value>
+  </data>
+  <data name="totalPayments" xml:space="preserve">
+    <value>Total payments</value>
+  </data>
+  <data name="totalPlatformFees" xml:space="preserve">
+    <value>Total platform fees</value>
+  </data>
+  <data name="totalPrice" xml:space="preserve">
+    <value>Total price</value>
+  </data>
+  <data name="totalPriceDiscount" xml:space="preserve">
+    <value>Total price discount</value>
+  </data>
+  <data name="totalProducts" xml:space="preserve">
+    <value>Total products</value>
+  </data>
+  <data name="totalServiceFees" xml:space="preserve">
+    <value>Total service fees</value>
+  </data>
+  <data name="totalVat" xml:space="preserve">
+    <value>Total vat</value>
+  </data>
+  <data name="transactionAmount" xml:space="preserve">
+    <value>Amount</value>
+  </data>
+  <data name="transactions" xml:space="preserve">
+    <value>Transactions</value>
+  </data>
+  <data name="transactionsStatistics" xml:space="preserve">
+    <value>Transactions Statistics</value>
+  </data>
+  <data name="transactionTime" xml:space="preserve">
+    <value>Transaction time</value>
+  </data>
+  <data name="transactionType" xml:space="preserve">
+    <value>Transaction type</value>
+  </data>
+  <data name="transferOrder" xml:space="preserve">
+    <value>Transfer order</value>
+  </data>
+  <data name="tuesday" xml:space="preserve">
+    <value>Tuesday</value>
+  </data>
+  <data name="twentyFourHours" xml:space="preserve">
+    <value>24 hours</value>
+  </data>
+  <data name="twoShifts" xml:space="preserve">
+    <value>Two shifts</value>
+  </data>
+  <data name="type" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="unconfirmedOrder" xml:space="preserve">
+    <value>Unconfirmed order</value>
+  </data>
+  <data name="undo" xml:space="preserve">
+    <value>Undo</value>
+  </data>
+  <data name="updateProfile" xml:space="preserve">
+    <value>Update profile</value>
+  </data>
+  <data name="usageLimit" xml:space="preserve">
+    <value>Usage limit</value>
+  </data>
+  <data name="username" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="userWithWalletCredit" xml:space="preserve">
+    <value>{0} / wallet credit: {1}</value>
+  </data>
+  <data name="vat" xml:space="preserve">
+    <value>VAT</value>
+  </data>
+  <data name="vatPercentageValue" xml:space="preserve">
+    <value>VAT percentage value</value>
+  </data>
+  <data name="vehicleLicenseType" xml:space="preserve">
+    <value>Vehicle license type</value>
+  </data>
+  <data name="vehicleNumber" xml:space="preserve">
+    <value>Vehicle number</value>
+  </data>
+  <data name="verificationCode" xml:space="preserve">
+    <value>Verification code</value>
+  </data>
+  <data name="verificationSMS" xml:space="preserve">
+    <value>Your verification code is {0}</value>
+  </data>
+  <data name="viewsCount" xml:space="preserve">
+    <value>Views count</value>
+  </data>
+  <data name="visa" xml:space="preserve">
+    <value>Visa card</value>
+  </data>
+  <data name="wallet" xml:space="preserve">
+    <value>Wallet</value>
+  </data>
+  <data name="walletIsUsedInActiveOrder" xml:space="preserve">
+    <value>Dear Customer, You have used the wallet in another order and it is still in progress. Please use the wallet after completing the previous order</value>
+  </data>
+  <data name="walletWithdrawal" xml:space="preserve">
+    <value>Wallet withdrawal</value>
+  </data>
+  <data name="webPageLink" xml:space="preserve">
+    <value>Web page link</value>
+  </data>
+  <data name="wednesday" xml:space="preserve">
+    <value>Wednesday</value>
+  </data>
+  <data name="welcomeToTeam" xml:space="preserve">
+    <value>Welcome to our team</value>
+  </data>
+  <data name="withLowestBalance" xml:space="preserve">
+    <value>With lowest balance</value>
+  </data>
+  <data name="withMostOrders" xml:space="preserve">
+    <value>With most orders</value>
+  </data>
+  <data name="withMostViews" xml:space="preserve">
+    <value>With most views</value>
+  </data>
+  <data name="work" xml:space="preserve">
+    <value>Work</value>
+  </data>
+  <data name="workingShifts" xml:space="preserve">
+    <value>Working shifts</value>
+  </data>
+  <data name="workSchedule" xml:space="preserve">
+    <value>Work schedule</value>
+  </data>
+  <data name="workSchedules" xml:space="preserve">
+    <value>Work schedules</value>
+  </data>
+  <data name="writeAccess" xml:space="preserve">
+    <value>Write</value>
+  </data>
+  <data name="yes" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="yourOrder" xml:space="preserve">
+    <value>Your order:</value>
+  </data>
+  <data name="zoomInOut" xml:space="preserve">
+    <value>Zoom in/out</value>
+  </data>
+  <data name="addCompany" xml:space="preserve">
+    <value>Add company</value>
+  </data>
+  <data name="captainsCompany" xml:space="preserve">
+    <value>Captains company</value>
+  </data>
+  <data name="captainsCompanyDues" xml:space="preserve">
+    <value>Captains company dues</value>
+  </data>
+  <data name="captainsWithoutSalaries" xml:space="preserve">
+    <value>Captains without salaries</value>
+  </data>
+  <data name="captainsWithSalaries" xml:space="preserve">
+    <value>Captains with salaries</value>
+  </data>
+  <data name="commissionOnDelivery" xml:space="preserve">
+    <value>Commission on delivery</value>
+  </data>
+  <data name="companies" xml:space="preserve">
+    <value>Companies</value>
+  </data>
+  <data name="companiesTransactions" xml:space="preserve">
+    <value>Companies transactions</value>
+  </data>
+  <data name="company" xml:space="preserve">
+    <value>Company</value>
+  </data>
+  <data name="companyIban" xml:space="preserve">
+    <value>Company IBAN</value>
+  </data>
+  <data name="companyPerOrderCommission" xml:space="preserve">
+    <value>Company per order commission</value>
+  </data>
+  <data name="companyType" xml:space="preserve">
+    <value>Company type</value>
+  </data>
+  <data name="confirmDeleteCompany" xml:space="preserve">
+    <value>Are you sure you want to delete this company?</value>
+  </data>
+  <data name="deleteCompany" xml:space="preserve">
+    <value>Delete company</value>
+  </data>
+  <data name="duesSum" xml:space="preserve">
+    <value>Dues sum</value>
+  </data>
+  <data name="editCompany" xml:space="preserve">
+    <value>Edit company</value>
+  </data>
+  <data name="errorCompanyNotFound" xml:space="preserve">
+    <value>Company wasn't found</value>
+  </data>
+  <data name="errorDuplicateCompanyName" xml:space="preserve">
+    <value>Company with the same name already exists</value>
+  </data>
+  <data name="errorDuplicateManagerEmail" xml:space="preserve">
+    <value>Company manager with the same email already exists</value>
+  </data>
+  <data name="errorDuplicateManagerMobileNumber" xml:space="preserve">
+    <value>Company manager with the same mobile number already exists</value>
+  </data>
+  <data name="errorInvalidIban" xml:space="preserve">
+    <value>Please enter a valid IBAN</value>
+  </data>
+  <data name="errorSelectCaptainsCompany" xml:space="preserve">
+    <value>Please select captains company</value>
+  </data>
+  <data name="managerName" xml:space="preserve">
+    <value>Manager name</value>
+  </data>
+  <data name="paymentsSum" xml:space="preserve">
+    <value>Payment sum</value>
+  </data>
+  <data name="selectImagePrompt" xml:space="preserve">
+    <value>Select profile image</value>
+  </data>
+  <data name="signUpLink" xml:space="preserve">
+    <value>Sign up link</value>
+  </data>
+  <data name="stcPayMobileNumberNotice" xml:space="preserve">
+    <value>Your mobile number must be registered in STC PAY in order for your account to be accepted and activated and to be able to collect electronic payments</value>
+  </data>
+  <data name="storesCompany" xml:space="preserve">
+    <value>Stores company</value>
+  </data>
+  <data name="totalCaptainsCompaniesDues" xml:space="preserve">
+    <value>Total captains companies dues</value>
+  </data>
+  <data name="captainCompany" xml:space="preserve">
+    <value>Captain company</value>
+  </data>
+  <data name="couponName" xml:space="preserve">
+    <value>Coupon name</value>
+  </data>
+  <data name="offerName" xml:space="preserve">
+    <value>Offer name</value>
+  </data>
+  <data name="connected" xml:space="preserve">
+    <value>Connected</value>
+  </data>
+  <data name="disconnected" xml:space="preserve">
+    <value>Disconnected</value>
+  </data>
+  <data name="contractedStoresAccountingReport" xml:space="preserve">
+    <value>Contracted stores accounting report</value>
+  </data>
+  <data name="contractedStoresReportType" xml:space="preserve">
+    <value>Contracted stores report type</value>
+  </data>
+  <data name="electronicPaymentRevenue" xml:space="preserve">
+    <value>Electronic payment revenue</value>
+  </data>
+  <data name="errorSelectContractedStoresReportTarget" xml:space="preserve">
+    <value>Please select contracted stores report type</value>
+  </data>
+  <data name="errorSelectOneStore" xml:space="preserve">
+    <value>Please select at least one store</value>
+  </data>
+  <data name="multipleStores" xml:space="preserve">
+    <value>Multiple stores</value>
+  </data>
+  <data name="specificStore" xml:space="preserve">
+    <value>Specific store</value>
+  </data>
+  <data name="totalElectronicPaymentRevenue" xml:space="preserve">
+    <value>Total of electronic payment revenue</value>
+  </data>
+  <data name="citcCity" xml:space="preserve">
+    <value>City at the Communications Authority</value>
+  </data>
+  <data name="citcRegion" xml:space="preserve">
+    <value>Region at the Communications Authority</value>
+  </data>
+  <data name="errorCashIsNotAvailable" xml:space="preserve">
+    <value>Sorry, cash is not available for this order. Please use electronic payment</value>
+  </data>
+  <data name="essalyVendor" xml:space="preserve">
+    <value>Essaly vendor</value>
+  </data>
+  <data name="citcAuthority" xml:space="preserve">
+    <value>Activity type at the Communications Authority</value>
+  </data>
+  <data name="citcCarTypeId" xml:space="preserve">
+    <value>Car type at the Communications Authority</value>
+  </data>
+  <data name="citcCategory" xml:space="preserve">
+    <value>Category at the Communications Authority</value>
+  </data>
+  <data name="citcIdentityTypeId" xml:space="preserve">
+    <value>Identity type at the Communications Authority</value>
+  </data>
+  <data name="deletedCaptainFromTga" xml:space="preserve">
+    <value>Deleted captain data from transport general authority</value>
+  </data>
+  <data name="deletedVehicleFromTga" xml:space="preserve">
+    <value>Deleted cehicle data from transport general authority</value>
+  </data>
+  <data name="orderAcceptedAtCITC" xml:space="preserve">
+    <value>Order accepted at communication authority</value>
+  </data>
+  <data name="orderAssignedToCaptainAtCITC" xml:space="preserve">
+    <value>Order assigned to driver at communication authority</value>
+  </data>
+  <data name="orderCancelledAtCITC" xml:space="preserve">
+    <value>Order was canelled at communication authority</value>
+  </data>
+  <data name="orderCreatedAtCITC" xml:space="preserve">
+    <value>Order created at communication authority</value>
+  </data>
+  <data name="orderFinishedAtCITC" xml:space="preserve">
+    <value>Order was finished at communication authority</value>
+  </data>
+  <data name="sendCaptainDataToCitc" xml:space="preserve">
+    <value>Send captain data to Communications Authority</value>
+  </data>
+  <data name="sentCaptainToCITC" xml:space="preserve">
+    <value>Sent captain data to communication authority</value>
+  </data>
+  <data name="sentCaptainToTga" xml:space="preserve">
+    <value>Sent captain data to transport general authority</value>
+  </data>
+  <data name="sentOrderToTga" xml:space="preserve">
+    <value>Sent order to transport general authority</value>
+  </data>
+  <data name="sentVehicleToTga" xml:space="preserve">
+    <value>Sent vehicle data to transport general authority</value>
+  </data>
+  <data name="updatedCaptainAtCITC" xml:space="preserve">
+    <value>Updated captain data at communication authority</value>
+  </data>
+  <data name="updatedOrderAtTga" xml:space="preserve">
+    <value>Order was updated at transport general authority</value>
+  </data>
+  <data name="wasNotSent" xml:space="preserve">
+    <value>Wasn't sent</value>
+  </data>
+  <data name="electronicPaymentCost" xml:space="preserve">
+    <value>Electronic payment cost</value>
+  </data>
+  <data name="revenuesReport" xml:space="preserve">
+    <value>Revenues report</value>
+  </data>
+  <data name="totalElectronicPaymentCost" xml:space="preserve">
+    <value>Total electronic payment cost</value>
+  </data>
+  <data name="addedClientToCouponSuccessfully" xml:space="preserve">
+    <value>Client was added to coupon successfully</value>
+  </data>
+  <data name="errorClientAlreadyAddedToCoupon" xml:space="preserve">
+    <value>This client was already added to coupon</value>
+  </data>
+  <data name="errorCouponUnavailable" xml:space="preserve">
+    <value>Sorry, this coupon isn't available</value>
+  </data>
+  <data name="errorRequiredCouponName" xml:space="preserve">
+    <value>Coupon field is required</value>
+  </data>
+  <data name="accountVerificationSubtitle" xml:space="preserve">
+    <value>Your verification code is {0}</value>
+  </data>
+  <data name="accountVerificationTitle" xml:space="preserve">
+    <value>{0} Account Verification</value>
+  </data>
+  <data name="errorVerificationLimit" xml:space="preserve">
+    <value>You have exceeded email verification limit</value>
+  </data>
+  <data name="captainsRegistration" xml:space="preserve">
+    <value>Captains registration</value>
+  </data>
+  <data name="car" xml:space="preserve">
+    <value>Car</value>
+  </data>
+  <data name="errorInvalidLicensePlateLetters" xml:space="preserve">
+    <value>Vehicle plate letters are incorrect. Letters length must be between one and three. And consist of the following arabic characters (ا ب ح د ر س ص ط ع ق ك ل م ن ه و ى)</value>
+  </data>
+  <data name="errorInvalidLicensePlateNumbers" xml:space="preserve">
+    <value />
+  </data>
+  <data name="vehicleType" xml:space="preserve">
+    <value>Vehicle type</value>
+  </data>
+  <data name="storesReport" xml:space="preserve">
+    <value>Stores report</value>
+  </data>
+  <data name="activationStatus" xml:space="preserve">
+    <value>Activation status</value>
+  </data>
+  <data name="additionDate" xml:space="preserve">
+    <value>Addition date</value>
+  </data>
+  <data name="errorDuplicateGrubtechBranchId" xml:space="preserve">
+    <value>Branch with the same Grubtech id already exists</value>
+  </data>
+  <data name="errorGrubtechBranchIdIsRequired" xml:space="preserve">
+    <value>Grubtech branch id is required</value>
+  </data>
+  <data name="exportStores" xml:space="preserve">
+    <value>Export Stores</value>
+  </data>
+  <data name="grubtechBranchId" xml:space="preserve">
+    <value>Grubtech branch id</value>
+  </data>
+  <data name="ordersReceivingPlatform" xml:space="preserve">
+    <value>Orders receiving platform</value>
+  </data>
+  <data name="productsStatus" xml:space="preserve">
+    <value>Products status</value>
+  </data>
+  <data name="searchStore" xml:space="preserve">
+    <value>Search a store</value>
+  </data>
+  <data name="sortStoresBy" xml:space="preserve">
+    <value>Sort stores by</value>
+  </data>
+  <data name="grubtech" xml:space="preserve">
+    <value>Grubtech</value>
+  </data>
+  <data name="errorTopListPosition" xml:space="preserve">
+    <value>Please enter store position at special stores list</value>
+  </data>
+  <data name="humhumPartnersApp" xml:space="preserve">
+    <value>HumHum partners app</value>
+  </data>
+  <data name="pinStoreAtTopList" xml:space="preserve">
+    <value>Pin the store to the list of special stores</value>
+  </data>
+  <data name="storeTopListPosition" xml:space="preserve">
+    <value>Store position at special stores list (The higher the number the higher the store is on the list)</value>
+  </data>
+  <data name="addVehicleBrand" xml:space="preserve">
+    <value>Add vehicle brand</value>
+  </data>
+  <data name="addVehicleModel" xml:space="preserve">
+    <value>Add vehicle model</value>
+  </data>
+  <data name="confirmDeleteVehicleBrand" xml:space="preserve">
+    <value>Are you sure you want to delete this vehicle brand? All registered vehicles info under this model will be removed from captains accounts</value>
+  </data>
+  <data name="confirmDeleteVehicleModel" xml:space="preserve">
+    <value>Are you sure you want to delete this vehicle model? All registered vehicles info under this model will be removed from captains accounts</value>
+  </data>
+  <data name="editVehicleBrand" xml:space="preserve">
+    <value>Edit vehicle brand</value>
+  </data>
+  <data name="editVehicleModel" xml:space="preserve">
+    <value>Edit vehicle model</value>
+  </data>
+  <data name="employeesReport" xml:space="preserve">
+    <value>Employees report</value>
+  </data>
+  <data name="errorDuplicateVehicleBrandName" xml:space="preserve">
+    <value>Vehicle brand with the same name already exists</value>
+  </data>
+  <data name="errorVehicleBrand" xml:space="preserve">
+    <value>Please select vehicle brand</value>
+  </data>
+  <data name="errorVehicleBrandNotFound" xml:space="preserve">
+    <value>Vehicle brand wasn't found</value>
+  </data>
+  <data name="errorVehicleModel" xml:space="preserve">
+    <value>Please select vehicle model</value>
+  </data>
+  <data name="errorVehicleModelNotFound" xml:space="preserve">
+    <value>Vehicle brand model wasn't found</value>
+  </data>
+  <data name="otherVehicleBrand" xml:space="preserve">
+    <value>Other vehicle brand</value>
+  </data>
+  <data name="otherVehicleModel" xml:space="preserve">
+    <value>Other vehicle model</value>
+  </data>
+  <data name="vehicleBrandModels" xml:space="preserve">
+    <value>Vehicle brand models</value>
+  </data>
+  <data name="vehiclesBrands" xml:space="preserve">
+    <value>Vehicles brands</value>
+  </data>
+  <data name="vehiclesModels" xml:space="preserve">
+    <value>Vehicles models</value>
+  </data>
+  <data name="errorDuplicateVehicleModelName" xml:space="preserve">
+    <value>Vehicle model with the same name already exists</value>
+  </data>
+  <data name="vehicleBrand" xml:space="preserve">
+    <value>Vehicle brand</value>
+  </data>
+  <data name="vehicleModel" xml:space="preserve">
+    <value>Vehicle model</value>
+  </data>
+  <data name="foodics" xml:space="preserve">
+    <value>Foodics</value>
+  </data>
+</root>

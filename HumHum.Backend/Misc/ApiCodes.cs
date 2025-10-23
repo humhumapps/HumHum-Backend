@@ -1,0 +1,86 @@
+﻿namespace HumHum.Backend.Misc
+{
+    public class ApiCodes
+    {
+        public const int Success = 1;
+        public const int ConnectionFailed = -1;
+        public const int InvalidFile = -2;
+        public const int ExceededMaxSize = -3;
+        public const int IncorrectParameters = -4;
+        public const int AccountDoesNotExist = -5;
+        public const int IncorrectCredentials = -6;
+        public const int OutdatedAppVersion = -7;
+        public const int AccountIsBlocked = -8;
+        public const int AccountIsPending = -9;
+        public const int InvalidMobileNumber = -11;
+        public const int DuplicateAccount = -12;
+        public const int ExceededSmsLimit = -13;
+        public const int IncorrectVerificationCode = -14;
+        public const int UnVerifiedMobileNumber = -15;
+        public const int IncompleteCaptainDocuments = -16;
+        public const int UploadError = -17;
+        public const int StoreNotFound = -18;
+        public const int CouponNotFound = -19;
+        public const int ClientUsedCoupon = -20;
+        public const int CouponExceededUsageLimit = -21;
+        public const int CouponForNewClients = -22;
+        public const int CouponUsedBeforeBeginningDate = -23;
+        public const int ExpiredCoupon = -24;
+        public const int UnTargetedStoreByCoupon = -25;
+        public const int AlreadyUsedCouponForOrder = -26;
+        public const int OrderNotFound = -27;
+        public const int OtherClientOrder = -28;
+        public const int InvalidOrderStatus = -29;
+        public const int OtherCaptainOrder = -30;
+        public const int OngoingOrder = -31;
+        public const int AlreadyPaidForOrder = -32;
+        public const int InsufficientWalletCredit = -33;
+        public const int AlreadyUsedWalletCredit = -34;
+        public const int NotAuthorizedEmployee = -35;
+        public const int OtherEmployeeOrder = -36;
+        public const int PositiveWalletCredit = -37;
+        public const int PaymentNotFound = -38;
+        public const int WalletIsUsedInActiveOrder = -39;
+        public const int SupportTicketNotFound = -40;
+        public const int OpenSupportTicket = -41;
+        public const int AlreadyClosedSupportTicket = -42;
+        public const int CartProductNotFound = -43;
+        public const int CartIsEmpty = -44;
+        public const int NoNearbyBranchWasFound = -45;
+        public const int WalletAmountExceededDeliveryPrice = -46;
+        public const int UnsupportedLanguage = -47;
+        public const int FreezedCaptainAccount = -48;
+        public const int CaptainReachedWalletLimit = -49;
+        public const int LocationOutsideServiceZone = -50;
+        public const int OfferWasAppliedOnOrder = -51;
+        public const int ClientNotFound = -52;
+        public const int CouponMustUsedWithCartOrder = -53;
+        public const int CartIsLessThanCouponPurchaseAmount = -54;
+        public const int MinimumOrderAmount = -55;
+        public const int DidNotPayOrder = -56;
+        public const int ContactSupportToCancelOrder = -57;
+        public const int UnavailableCartProduct = -58;
+        public const int AccountDeletionNotAvailable = -59;
+        public const int AccountDeletionReasonNotFound = -60;
+        public const int AccountHasDues = -61;
+        public const int AccountHasWalletCredit = -62;
+        public const int SupportTicketCategoryNotFound = -63;
+        public const int SupportTicketSubcategoryNotFound = -64;
+        public const int OrderCancellationReasonNotFound = -65;
+        public const int InactiveCoupon = -66;
+        public const int InactiveOffer = -67;
+        public const int BranchNotFound = -68;
+        public const int StoreProductsNotFound = -69;
+        public const int UnAuthorizedOperation = -70;
+        public const int ExceededClientOrderLimit = -71;
+        public const int UnAuthorizedAccess = -72;
+        public const int OrderHasNoCaptain = -73;
+        public const int CashIsNotAvailable = -74;
+        public const int ClientAlreadyAddedToCoupon = -75;
+        public const int UnavailableCoupon = -76;
+        public const int VehicleBrandNotFound = -77;
+        public const int VehicleModelNotFound = -78;
+
+        public const int UnknownError = -1000;
+    }
+}

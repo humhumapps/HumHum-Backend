@@ -1,0 +1,10 @@
+﻿@import "../_common.scss";
+@import "bulma-checkradio/dist/css/bulma-checkradio";
+
+div.card-content {
+    padding: 0 3rem 1.5rem 3rem !important;
+}
+
+form .level .level-item {
+    justify-content: flex-end;
+}

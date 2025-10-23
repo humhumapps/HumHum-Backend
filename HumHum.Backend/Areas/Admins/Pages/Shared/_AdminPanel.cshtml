@@ -1,0 +1,557 @@
+﻿@model AdminPanelViewModel;
+<nav id="navbar-main" class="navbar is-fixed-top">
+    <div class="navbar-brand">
+        <a class="navbar-item is-hidden-desktop jb-aside-mobile-toggle">
+            <span class="icon">
+                <i class="mdi mdi-forwardburger mdi-24px"></i>
+            </span>
+        </a>
+    </div>
+    <div class="navbar-brand is-right">
+        <a class="navbar-item is-hidden-desktop jb-navbar-menu-toggle" data-target="navbar-menu">
+            <span class="icon">
+                <i class="mdi mdi-dots-vertical"></i>
+            </span>
+        </a>
+    </div>
+    <div class="navbar-menu fadeIn animated faster" id="navbar-menu">
+        <div class="navbar-end">
+            <div class="navbar-item has-dropdown has-dropdown-with-icons has-divider has-user-avatar is-hoverable">
+                <a class="navbar-link is-arrowless">
+                    <div class="profile-avatar-container">
+                        @{
+                            var imageSrc = string.IsNullOrEmpty(value: Model.Admin.ProfilePhoto) ? "/images/user.png" : Model.Admin.ProfilePhoto;
+                        }
+                        <img class="profile-avatar-image" src="@Html.Raw(value: imageSrc)" alt="@Model.Admin.Name">
+                    </div>
+                    <div class="is-user-name">
+                        <span>@Model.Admin.Name</span>
+                    </div>
+                    <span class="icon">
+                        <i class="mdi mdi-chevron-down"></i>
+                    </span>
+                </a>
+                <div class="navbar-dropdown">
+                    <a class="navbar-item" asp-page="/Account/Profile">
+                        <span class="icon">
+                            <i class="mdi mdi-account"></i>
+                        </span>
+                        <span>@Localizer["profile"]</span>
+                    </a>
+                    @{
+                        bool isSystemManager = Model.Admin.AccountType == AdminAccountType.SystemManager;
+                    }
+                    @if (Model.Admin.IsAuthorized(Admin.SettingsPermission))
+                    {
+                        <a class="navbar-item" asp-page="/Settings">
+                            <span class="icon">
+                                <i class="mdi mdi-cog"></i>
+                            </span>
+                            <span>@Localizer["settings"]</span>
+                        </a>
+                    }
+                    <hr class="navbar-divider">
+                    <a class="navbar-item" asp-page="/Account/Logout">
+                        <span class="icon">
+                            <i class="mdi mdi-logout"></i>
+                        </span>
+                        <span>@Localizer["logOut"]</span>
+                    </a>
+                </div>
+            </div>
+            <a title="@Localizer["logOut"]" class="navbar-item is-desktop-icon-only" asp-page="/Account/Logout">
+                <span class="icon">
+                    <i class="mdi mdi-logout"></i>
+                </span>
+                <span>@Localizer["logOut"]</span>
+            </a>
+        </div>
+    </div>
+</nav>
+<aside class="aside is-placed-left is-expanded">
+<div class="aside-tools">
+    <div class="aside-tools-label">
+        <span>
+            <b>@Localizer["appName"]</b>
+        </span>
+    </div>
+</div>
+<div class="menu is-menu-main">
+<p class="menu-label">@Localizer["dashboard"]</p>
+
+<ul class="menu-list">
+    <li>
+        <a asp-page="/Index" is-active-page class="has-icon">
+            <span class="icon">
+                <i class="mdi mdi-desktop-mac"></i>
+            </span>
+            <span class="menu-item-label">@Localizer["home"]</span>
+        </a>
+    </li>
+    <li>
+        @{
+            bool hasTransactionsAccess = Model.Admin.IsAuthorizedInAny(Admin.CaptainsTransactionsPermission,
+                Admin.ClientsTransactionsPermission, Admin.StoresTransactionsPermission);
+        }
+        @if (hasTransactionsAccess)
+        {
+            <a asp-page="/TransactionsStatistics" is-active-page class="has-icon">
+                <span class="icon">
+                    <i class="mdi mdi-cash"></i>
+                </span>
+                <span class="menu-item-label">@Localizer["transactionsStatistics"]</span>
+            </a>
+        }
+    </li>
+</ul>
+<ul class="menu-list">
+<li>
+    <a class="has-icon has-dropdown-icon">
+        <span class="icon">
+            <i class="mdi mdi-view-list"></i>
+        </span>
+        <span class="menu-item-label">@Localizer["stores"]</span>
+        <div class="dropdown-icon">
+            <span class="icon">
+                <i class="mdi mdi-plus"></i>
+            </span>
+        </div>
+    </a>
+    <ul>
+        @if (Model.Admin.IsAuthorized(Admin.StoresPermission))
+        {
+            <li>
+                <a asp-page="/Stores/Index" is-active-page class="has-icon">
+                    <span class="icon">
+                        <i class="mdi mdi-storefront-outline"></i>
+                    </span>
+                    <span class="menu-item-label">@Localizer["stores"]</span>
+                </a>
+            </li>
+        }
+        @if (Model.Admin.IsAuthorized(Admin.StoresTaxesPermission))
+        {
+            <li>
+                <a asp-page="/Stores/Taxes" is-active-page class="has-icon">
+                    <span class="icon">
+                        <i class="mdi mdi-ticket-percent"></i>
+                    </span>
+                    <span class="menu-item-label">@Localizer["taxes"]</span>
+                </a>
+            </li>
+        }
+        @if (Model.Admin.IsAuthorized(Admin.OffersPermission))
+        {
+            <li>
+                <a asp-page="/Stores/Offers" is-active-page class="has-icon">
+                    <span class="icon">
+                        <i class="mdi mdi-ticket-percent"></i>
+                    </span>
+                    <span class="menu-item-label">@Localizer["offers"]</span>
+                </a>
+            </li>
+        }
+        @if (Model.Admin.IsAuthorized(Admin.StoresCategoriesPermission))
+        {
+            <li>
+                <a asp-page="/Stores/Categories" is-active-page class="has-icon">
+                    <span class="icon">
+                        <i class="mdi mdi-format-list-bulleted-type"></i>
+                    </span>
+                    <span class="menu-item-label">@Localizer["categories"]</span>
+                </a>
+            </li>
+        }
+        @if (Model.Admin.IsAuthorized(Admin.WorkSchedulesPermission))
+        {
+            <li>
+                <a asp-page="/Stores/WorkSchedules" is-active-page class="has-icon">
+                    <span class="icon">
+                        <i class="mdi mdi-format-list-bulleted-type"></i>
+                    </span>
+                    <span class="menu-item-label">@Localizer["workSchedules"]</span>
+                </a>
+            </li>
+        }
+    </ul>
+</li>
+@if (Model.Admin.IsAuthorized(Admin.CaptainsPermission))
+{
+    <li>
+        <a class="has-icon has-dropdown-icon">
+            <span class="icon">
+                <i class="mdi mdi-view-list"></i>
+            </span>
+            <span class="menu-item-label">@Localizer["captains"]</span>
+            <div class="dropdown-icon">
+                <span class="icon">
+                    <i class="mdi mdi-plus"></i>
+                </span>
+            </div>
+        </a>
+        <ul>
+            <li>
+                <a asp-page="/Captains/Index" is-active-page class="has-icon">
+                    <span class="icon">
+                        <i class="mdi mdi-car"></i>
+                    </span>
+                    <span class="menu-item-label">@Localizer["captains"]</span>
+                </a>
+            </li>
+            @if (Model.Admin.IsAuthorized(Admin.CaptainsDocumentsCategoriesPermission))
+            {
+                <li>
+                    <a asp-page="/Captains/Categories" is-active-page class="has-icon">
+                        <span class="icon">
+                            <i class="mdi mdi-file-document"></i>
+                        </span>
+                        <span class="menu-item-label">@Localizer["documentsCategories"]</span>
+                    </a>
+                </li>
+            }
+            @if (Model.Admin.IsAuthorized(Admin.VehiclesBrandsPermission))
+            {
+                <li>
+                    <a asp-page="/Captains/VehiclesBrands" is-active-page class="has-icon">
+                        <span class="icon">
+                            <i class="mdi mdi-car-outline"></i>
+                        </span>
+                        <span class="menu-item-label">@Localizer["vehiclesBrands"]</span>
+                    </a>
+                </li>
+            }
+            @if (Model.Admin.IsAuthorized(Admin.CitiesPermission))
+            {
+                <li>
+                    <a asp-page="/Captains/Cities" is-active-page class="has-icon">
+                        <span class="icon">
+                            <i class="mdi mdi-office-building-marker"></i>
+                        </span>
+                        <span class="menu-item-label">@Localizer["cities"]</span>
+                    </a>
+                </li>
+            }
+            <li>
+                <a asp-page="/Captains/AccountsDeletion" is-active-page class="has-icon">
+                    <span class="icon">
+                        <i class="mdi mdi-shield-account"></i>
+                    </span>
+                    <span class="menu-item-label">@Localizer["accountsDeletion"]</span>
+                </a>
+            </li>
+        </ul>
+    </li>
+}
+@if (Model.Admin.IsAuthorized(Admin.OrdersPermission))
+{
+    <li>
+        <a class="has-icon has-dropdown-icon">
+            <span class="icon">
+                <i class="mdi mdi-view-list"></i>
+            </span>
+            <span class="menu-item-label">@Localizer["orders"]</span>
+            <div class="dropdown-icon">
+                <span class="icon">
+                    <i class="mdi mdi-plus"></i>
+                </span>
+            </div>
+        </a>
+        <ul>
+            <li>
+                <a asp-page="/Orders/Index" is-active-page class="has-icon">
+                    <span class="icon">
+                        <i class="mdi mdi-receipt"></i>
+                    </span>
+                    <span class="menu-item-label">@Localizer["orders"]</span>
+                </a>
+            </li>
+            <li>
+                <a asp-page="/Orders/CaptainsRatings" is-active-page class="has-icon">
+                    <span class="icon">
+                        <i class="mdi mdi-card-account-details-star"></i>
+                    </span>
+                    <span class="menu-item-label">@Localizer["captainsRatings"]</span>
+                </a>
+            </li>
+            <li>
+                <a asp-page="/Orders/ClientsRatings" is-active-page class="has-icon">
+                    <span class="icon">
+                        <i class="mdi mdi-account-star"></i>
+                    </span>
+                    <span class="menu-item-label">@Localizer["clientsRatings"]</span>
+                </a>
+            </li>
+            <li>
+                <a asp-page="/Orders/StoresRatings" is-active-page class="has-icon">
+                    <span class="icon">
+                        <i class="mdi mdi-account-star"></i>
+                    </span>
+                    <span class="menu-item-label">@Localizer["storesRatings"]</span>
+                </a>
+            </li>
+        </ul>
+    </li>
+}
+@if (Model.Admin.IsAuthorized(Admin.ClientsPermission))
+{
+    <li>
+        <a class="has-icon has-dropdown-icon">
+            <span class="icon">
+                <i class="mdi mdi-view-list"></i>
+            </span>
+            <span class="menu-item-label">@Localizer["clients"]</span>
+            <div class="dropdown-icon">
+                <span class="icon">
+                    <i class="mdi mdi-plus"></i>
+                </span>
+            </div>
+        </a>
+        <ul>
+            <li>
+                <a asp-page="/Clients/Index" is-active-page class="has-icon">
+                    <span class="icon">
+                        <i class="mdi mdi-account"></i>
+                    </span>
+                    <span class="menu-item-label">@Localizer["clients"]</span>
+                </a>
+            </li>
+            <li>
+                <a asp-page="/Clients/AccountsDeletion" is-active-page class="has-icon">
+                    <span class="icon">
+                        <i class="mdi mdi-shield-account"></i>
+                    </span>
+                    <span class="menu-item-label">@Localizer["accountsDeletion"]</span>
+                </a>
+            </li>
+        </ul>
+    </li>
+}
+@{
+    bool captainsTechnicalSupport = Model.Admin.IsAuthorized(Admin.CaptainsTechnicalSupportPermission);
+    bool clientsTechnicalSupport = Model.Admin.IsAuthorized(Admin.ClientsTechnicalSupportPermission);
+    bool employeesTechnicalSupport = Model.Admin.IsAuthorized(Admin.EmployeesTechnicalSupportPermission);
+}
+
+@if (captainsTechnicalSupport || clientsTechnicalSupport || employeesTechnicalSupport)
+{
+    @inject HumHum.Backend.Interfaces.ISupportChatsRepository supportRepository;
+
+        var statistics = await supportRepository
+            .GetTechnicalSupportStatistics(clientsTechnicalSupport, captainsTechnicalSupport, employeesTechnicalSupport);
+
+        long totalCount = statistics?.TotalCount ?? 0;
+
+    
+    <li>
+        <a class="has-icon has-dropdown-icon">
+            <span class="icon">
+                <i class="mdi mdi-view-list"></i>
+            </span>
+            <span class="menu-item-label">
+                @Localizer["technicalSupport"]
+                @if (totalCount > 0)
+                {
+                    <div class="notification-badge">
+                        <div class="notification-count">@totalCount</div>
+                    </div>
+                }
+            </span>
+            <div class="dropdown-icon">
+                <span class="icon">
+                    <i class="mdi mdi-plus"></i>
+                </span>
+            </div>
+        </a>
+        <ul>
+            @if (captainsTechnicalSupport)
+            {
+                <li>
+                    <a asp-page="/TechnicalSupport/Captains" is-active-page class="has-icon is-relative">
+                        <span class="icon">
+                            <i class="mdi mdi-car"></i>
+                        </span>
+                        <span class="menu-item-label">
+                            @Localizer["captains"]
+                        </span>
+                        @if (statistics?.CaptainsUnrepliedCount > 0)
+                        {
+                            <div class="submenu-notification-badge">
+                                <div class="notification-count">@statistics.CaptainsUnrepliedCount.Value</div>
+                            </div>
+                        }
+                    </a>
+                </li>
+            }
+            @if (clientsTechnicalSupport)
+            {
+                <li>
+                    <a asp-page="/TechnicalSupport/Clients" is-active-page class="has-icon is-relative">
+                        <span class="icon">
+                            <i class="mdi mdi-account"></i>
+                        </span>
+                        <span class="menu-item-label">
+                            @Localizer["clients"]
+                        </span>
+                        @if (statistics?.ClientsUnrepliedCount > 0)
+                        {
+                            <div class="submenu-notification-badge">
+                                <div class="notification-count">@statistics.ClientsUnrepliedCount.Value</div>
+                            </div>
+                        }
+                    </a>
+                </li>
+            }
+            @if (employeesTechnicalSupport)
+            {
+                <li>
+                    <a asp-page="/TechnicalSupport/Employees" is-active-page class="has-icon is-relative">
+                        <span class="icon">
+                            <i class="mdi mdi-account-tie"></i>
+                        </span>
+                        <span class="menu-item-label">
+                            @Localizer["partners"]
+                        </span>
+                        @if (statistics?.EmployeesUnrepliedCount > 0)
+                        {
+                            <div class="submenu-notification-badge">
+                                <div class="notification-count">@statistics.EmployeesUnrepliedCount.Value</div>
+                            </div>
+                        }
+                    </a>
+                </li>
+            }
+        </ul>
+    </li>
+}
+@if (Model.Admin.IsAuthorized(Admin.OperationsPermission))
+{
+    <li>
+        <a href="/Operations" target="_blank" is-active-page class="has-icon">
+            <span class="icon">
+                <i class="mdi mdi-apps"></i>
+            </span>
+            <span class="menu-item-label">@Localizer["operations"]</span>
+        </a>
+    </li>
+}
+@if (Model.Admin.IsAuthorized(Admin.CouponsPermission))
+{
+    <li>
+        <a asp-page="/Coupons" is-active-page class="has-icon">
+            <span class="icon">
+                <i class="mdi mdi-ticket-percent"></i>
+            </span>
+            <span class="menu-item-label">@Localizer["coupons"]</span>
+        </a>
+    </li>
+}
+@if (Model.Admin.IsAuthorized(Admin.AdvertisementsPermission))
+{
+    <li>
+        <a asp-page="/Advertisements" is-active-page class="has-icon">
+            <span class="icon">
+                <i class="mdi mdi-bullhorn"></i>
+            </span>
+            <span class="menu-item-label">@Localizer["advertisements"]</span>
+        </a>
+    </li>
+}
+@if (Model.Admin.IsAuthorized(Admin.NotificationsPermission))
+{
+    <li>
+        <a asp-page="/Notifications" is-active-page class="has-icon">
+            <span class="icon">
+                <i class="mdi mdi-bell"></i>
+            </span>
+            <span class="menu-item-label">@Localizer["notifications"]</span>
+        </a>
+    </li>
+}
+@if (isSystemManager)
+{
+    <li>
+        <a asp-page="/Admins" is-active-page class="has-icon">
+            <span class="icon">
+                <i class="mdi mdi-shield-account"></i>
+            </span>
+            <span class="menu-item-label">@Localizer["admins"]</span>
+        </a>
+    </li>
+}
+@if (Model.Admin.IsAuthorized(Admin.CompaniesPermission))
+{
+    <li>
+        <a asp-page="/Companies/Index" is-active-page class="has-icon">
+            <span class="icon">
+                <i class="mdi mdi-office-building"></i>
+            </span>
+            <span class="menu-item-label">@Localizer["companies"]</span>
+        </a>
+    </li>
+}
+@if (Model.Admin.IsAuthorized(Admin.EmployeesPermission))
+{
+    <li>
+        <a asp-page="/Employees" is-active-page class="has-icon">
+            <span class="icon">
+                <i class="mdi mdi-account-tie"></i>
+            </span>
+            <span class="menu-item-label">@Localizer["employees"]</span>
+        </a>
+    </li>
+}
+@if (Model.Admin.IsAuthorized(Admin.ReportsPermission))
+{
+    <li>
+        <a asp-page="/Reports" is-active-page class="has-icon">
+            <span class="icon">
+                <i class="mdi mdi-chart-box"></i>
+            </span>
+            <span class="menu-item-label">@Localizer["reports"]</span>
+        </a>
+    </li>
+}
+@if (Model.Admin.IsAuthorized(Admin.ReportsPermission))
+{
+    <li>
+        <a asp-page="/ApiKeys" is-active-page class="has-icon">
+            <span class="icon">
+                <i class="mdi mdi-key"></i>
+            </span>
+            <span class="menu-item-label">@Localizer["apiKeys"]</span>
+        </a>
+    </li>
+}
+</ul>
+<p class="menu-label">@Localizer["accountAndSettings"]</p>
+<ul class="menu-list">
+    <li>
+        <a asp-page="/Account/Profile" is-active-page class="has-icon">
+            <span class="icon">
+                <i class="mdi mdi-account-circle"></i>
+            </span>
+            <span class="menu-item-label">@Localizer["profile"]</span>
+        </a>
+    </li>
+    @if (Model.Admin.IsAuthorized(Admin.SettingsPermission))
+    {
+        <li>
+            <a asp-page="/Settings" is-active-page class="has-icon">
+                <span class="icon">
+                    <i class="mdi mdi-cog"></i>
+                </span>
+                <span class="menu-item-label">@Localizer["settings"]</span>
+            </a>
+        </li>
+    }
+    <li>
+        <a asp-page="/Account/Logout" is-active-page class="has-icon">
+            <span class="icon">
+                <i class="mdi mdi-logout"></i>
+            </span>
+            <span class="menu-item-label">@Localizer["logOut"]</span>
+        </a>
+    </li>
+</ul>
+</div>
+</aside>

@@ -1,0 +1,877 @@
+﻿@page
+@model HumHum.Backend.Areas.Admins.Pages.Captains.CaptainDetailsModel
+@section Styles {
+    <link href="/lib/rateit/rateit.css" rel="stylesheet" type="text/css">
+    <link href="/lib/select2/css/select2.min.css" rel="stylesheet" type="text/css">
+    <link href="/lib/viewerjs/viewer.min.css" rel="stylesheet" type="text/css">
+    <link href="/lib/dropzone-js/dropzone.min.css" rel="stylesheet" type="text/css">
+    <stylesheet area="admins/captains" name="captain-details" />
+}
+@section Scripts {
+    <script src="/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script src="/lib/jquery-unobtrusive-ajax/jquery.unobtrusive-ajax.min.js"></script>
+    <script src=@Html.Raw($"https://maps.google.com/maps/api/js?libraries=places&key={Model.GeoConfiguration.GoogleMapsApiKey}") type="text/javascript"></script>
+    <script src="/lib/rateit/jquery.rateit.min.js"></script>
+    <script src="/lib/select2/js/select2.full.min.js"></script>
+    <script src="@Html.Raw(Model.IsRightToLeft() ? "/lib/select2/js/i18n/ar.js" : "/lib/select2/js/i18n/en.js")"></script>
+    <script src="/lib/viewerjs/viewer.min.js"></script>
+    <script src="/lib/moment-js/moment.min.js"></script>
+    <script src="/lib/dropzone-js/dropzone.min.js"></script>
+    <script>
+        Dropzone.prototype.defaultOptions.dictDefaultMessage = '@Html.Raw(Localizer["dictDefaultMessage"])';
+        Dropzone.prototype.defaultOptions.dictFallbackMessage = '@Html.Raw(Localizer["dictFallbackMessage"])';
+        Dropzone.prototype.defaultOptions.dictFallbackText = '@Html.Raw(Localizer["dictFallbackText"])';
+        Dropzone.prototype.defaultOptions.dictFileTooBig = '@Html.Raw(Localizer["dictFileTooBig"])';
+        Dropzone.prototype.defaultOptions.dictInvalidFileType = '@Html.Raw(Localizer["dictInvalidFileType"])';
+        Dropzone.prototype.defaultOptions.dictResponseError = '@Html.Raw(Localizer["dictResponseError"])';
+        Dropzone.prototype.defaultOptions.dictCancelUpload = '@Html.Raw(Localizer["dictCancelUpload"])';
+        Dropzone.prototype.defaultOptions.dictUploadCanceled = '@Html.Raw(Localizer["dictUploadCanceled"])';
+        Dropzone.prototype.defaultOptions.dictCancelUploadConfirmation = '@Html.Raw(Localizer["dictCancelUploadConfirmation"])';
+        Dropzone.prototype.defaultOptions.dictRemoveFile = '@Html.Raw(Localizer["dictRemoveFile"])';
+        Dropzone.prototype.defaultOptions.dictMaxFilesExceeded = '@Html.Raw(Localizer["dictMaxFilesExceeded"])';
+    </script>
+}
+@{
+    ViewData["Title"] = Localizer["showDetails"];
+    var adminPanelViwModel = new AdminPanelViewModel() { Admin = Model.Admin };
+}
+<partial name="../Shared/_AdminPanel.cshtml" model="adminPanelViwModel" />
+<section class="section is-title-bar">
+    <div class="level">
+        <div class="level-left">
+            <div class="level-item">
+                <ul>
+                    <li><a asp-page="/Captains/Index">@Localizer["captains"]</a></li>
+                    <li><a asp-page="/Captains/CaptainDetails" asp-route-id="@Model.Id">@Localizer["showDetails"]</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="hero is-hero-bar">
+    <div class="hero-body">
+        <div class="level">
+            <div class="level-left">
+                <div class="level-item">
+                    <h1 class="title">
+                        @Model.ViewModel.Name
+                    </h1>
+                </div>
+            </div>
+            <div class="level-right">
+                @{
+                    bool canEdit = Model.Admin.CanWrite(Admin.CaptainsPermission);
+                    bool ordersAccess = Model.Admin.IsAuthorized(Admin.OrdersPermission);
+                    bool technicalSupportAccess = Model.Admin.IsAuthorized(Admin.CaptainsTechnicalSupportPermission);
+                    bool transactionsAccess = Model.Admin.IsAuthorized(Admin.CaptainsTransactionsPermission);
+                }
+                @if (canEdit)
+                {
+                    <div class="level-item">
+                        <div class="buttons is-right">
+                            <button id="edit-captain-button" class="button is-normal is-link">
+                                <span class="icon">
+                                    <i class="mdi mdi-pencil"></i>
+                                </span>
+                                <span>@Localizer["edit"]</span>
+                            </button>
+                        </div>
+                    </div>
+                }
+                @if (ordersAccess)
+                {
+                    <div class="level-item">
+                        <div class="buttons is-right">
+                            <a class="button is-normal is-success" asp-page="/Orders/Index" asp-route-captainId="@Model.ViewModel.Id">
+                                <span class="icon">
+                                    <i class="mdi mdi-account"></i>
+                                </span>
+                                <span>@Localizer["orders"]</span>
+                            </a>
+                        </div>
+                    </div>
+                }
+                @if (technicalSupportAccess)
+                {
+                    <div class="level-item">
+                        <div class="buttons is-right">
+                            <a class="button is-normal is-success" asp-page="/TechnicalSupport/Captains" asp-route-captainId="@Model.ViewModel.Id">
+                                <span class="icon">
+                                    <i class="mdi mdi-account"></i>
+                                </span>
+                                <span>@Localizer["technicalSupport"]</span>
+                            </a>
+                        </div>
+                    </div>
+                }
+                @if (transactionsAccess)
+                {
+                    <div class="level-item">
+                        <div class="buttons is-right">
+                            <a class="button is-normal is-success" asp-page="/Captains/Transactions" asp-route-id="@Model.ViewModel.Id">
+                                <span class="icon">
+                                    <i class="mdi mdi-account"></i>
+                                </span>
+                                <span>@Localizer["transactions"]</span>
+                            </a>
+                        </div>
+                    </div>
+                }
+                <div class="level-item">
+                    <div class="buttons is-right">
+                        <a class="button is-normal is-success" asp-page="/Captains/AttendanceRecord" asp-route-id="@Model.ViewModel.Id">
+                            <span class="icon">
+                                <i class="mdi mdi-account"></i>
+                            </span>
+                            <span>@Localizer["attendanceRecord"]</span>
+                        </a>
+                    </div>
+                </div>
+                @if (ordersAccess)
+                {
+                    <div class="level-item">
+                        <div class="buttons is-right">
+                            <a class="button is-normal is-success" asp-page="/Orders/CaptainsRatings" asp-route-captainId="@Model.ViewModel.Id">
+                                <span class="icon">
+                                    <i class="mdi mdi-account"></i>
+                                </span>
+                                <span>@Localizer["captainRatings"]</span>
+                            </a>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+@{
+    var statuses = new[] {
+        new { Value = HumHum.Backend.DataModels.AccountStatus.Active, Text = Localizer["active"] },
+        new { Value = HumHum.Backend.DataModels.AccountStatus.Pending, Text = Localizer["pending"] },
+        new { Value = HumHum.Backend.DataModels.AccountStatus.Blocked, Text = Localizer["blocked"] },
+    };
+
+    var vehiclesTypes = new[] {
+        new { Value = HumHum.Backend.DataModels.VehicleType.Car, Text = Localizer["car"] },
+        new { Value = HumHum.Backend.DataModels.VehicleType.Motorcycle, Text = Localizer["motorcycle"] }
+    };
+
+    var captainLicenseTypes = new[] {
+        new { Value = HumHum.Backend.DataModels.CaptainLicenseType.TemporaryLicense, Text = Localizer["temporaryLicense"] },
+        new { Value = HumHum.Backend.DataModels.CaptainLicenseType.MotorCycle, Text = Localizer["motorcycle"] },
+        new { Value = HumHum.Backend.DataModels.CaptainLicenseType.Private, Text = Localizer["privateLicense"] },
+        new { Value = HumHum.Backend.DataModels.CaptainLicenseType.PublicTaxi, Text = Localizer["publicTaxi"] },
+        new { Value = HumHum.Backend.DataModels.CaptainLicenseType.PickupOrPassingCars, Text = Localizer["pickupOrPassingCars"] },
+        new { Value = HumHum.Backend.DataModels.CaptainLicenseType.LightTransport, Text = Localizer["lightTransport"] },
+        new { Value = HumHum.Backend.DataModels.CaptainLicenseType.HeavyTransport, Text = Localizer["heavyTransport"] },
+        new { Value = HumHum.Backend.DataModels.CaptainLicenseType.PublicWorksVehicles, Text = Localizer["publicWorksVehicles"] },
+        new { Value = HumHum.Backend.DataModels.CaptainLicenseType.SmallBus, Text = Localizer["smallBus"] },
+        new { Value = HumHum.Backend.DataModels.CaptainLicenseType.LargeBus, Text = Localizer["largeBus"] },
+        new { Value = HumHum.Backend.DataModels.CaptainLicenseType.PublicPrivate, Text = Localizer["publicPrivate"] },
+    };
+
+    var vehicleLicenseTypes = new[] {
+        new { Value = HumHum.Backend.DataModels.VehicleLicenseType.Private, Text = Localizer["private"] },
+        new { Value = HumHum.Backend.DataModels.VehicleLicenseType.PublicTransport, Text = Localizer["publicTransport"] },
+        new { Value = HumHum.Backend.DataModels.VehicleLicenseType.PrivateTransport, Text = Localizer["privateTransport"] },
+        new { Value = HumHum.Backend.DataModels.VehicleLicenseType.PublicMinibus, Text = Localizer["publicMinibus"] },
+        new { Value = HumHum.Backend.DataModels.VehicleLicenseType.PrivateMinibus, Text = Localizer["privateMinibus"] },
+        new { Value = HumHum.Backend.DataModels.VehicleLicenseType.Taxi, Text = Localizer["taxi"] },
+        new { Value = HumHum.Backend.DataModels.VehicleLicenseType.HeavyEquipment, Text = Localizer["heavyEquipment"] },
+        new { Value = HumHum.Backend.DataModels.VehicleLicenseType.Export, Text = Localizer["export"] },
+        new { Value = HumHum.Backend.DataModels.VehicleLicenseType.Diplomatic, Text = Localizer["diplomatic"] },
+        new { Value = HumHum.Backend.DataModels.VehicleLicenseType.Motorcycle, Text = Localizer["motorcycle"] },
+        new { Value = HumHum.Backend.DataModels.VehicleLicenseType.Temporary, Text = Localizer["temporary"] },
+    };
+}
+<section class="section is-main-section">
+    <div class="card has-table has-mobile-sort-spaced">
+        <header class="card-header">
+            <p class="card-header-title">
+                <span class="icon"><i class="mdi mdi-account-multiple"></i></span>
+                @Localizer["showDetails"]
+            </p>
+        </header>
+        <div class="card-content">
+            <form id="captain-details-form" method="dialog">
+                <div id="captain-data" data-latitude="@Model.ViewModel.Location?.Coordinates?.Latitude.ToString(CultureInfo.InvariantCulture)"
+                     data-longitude="@Model.ViewModel.Location?.Coordinates?.Longitude.ToString(CultureInfo.InvariantCulture)"
+                     data-documents="@(await JsonConvertUtils.SerializeAsync(Model.ViewModel.Documents))"></div>
+                <div class="field">
+                    <div class="control">
+                        <figure class="image">
+                            @{
+                                string imageSrc = string.IsNullOrWhiteSpace(Model.ViewModel.ProfilePhoto) ? "/images/black-logo.png" : Model.ViewModel.ProfilePhoto;
+                            }
+                            <img class="show-captain-profile-photo default-cursor" width="96" height="96" src="@imageSrc" />
+                        </figure>
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["fullName"]</label>
+                        <input class="input" type="text" asp-for="ViewModel.Name" disabled />
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["mobileNumber"]</label>
+                        <input class="input has-text-left" type="text" asp-for="ViewModel.MobileNumber" dir="ltr" disabled />
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["company"]</label>
+                        <input class="input" type="text" value="@Model.ViewModel.Company?.Name" disabled />
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["deviceType"]</label>
+                        <input class="input" type="text" value="@Localizer[Model.ViewModel.DeviceType == DeviceType.Android ? "android" : "iOS"]" disabled />
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="label">@Localizer["city"]</label>
+                    <div class="control">
+                        <div class="select">
+                            @{
+                                string cityName = Model.IsRightToLeft() ? Model.ViewModel.City.ArabicName : Model.ViewModel.City.EnglishName;
+                            }
+                            <select value="@cityName" disabled>
+                                <option>@cityName</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="label">@Localizer["registrationDate"]</label>
+                    <input class="input" type="text" data-utc-time="@Model.ViewModel.RegistrationDate.ToLocalTime().ToString("o", CultureInfo.InvariantCulture)" disabled />
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["employee"]</label>
+                        <input class="input" type="text" asp-for="ViewModel.Employee.Name" disabled />
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="label">@Localizer["accountStatus"]</label>
+                    <div class="control">
+                        <div class="select">
+                            <select asp-for="ViewModel.AccountStatus" asp-items="@(new SelectList(statuses, "Value", "Text"))" disabled>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="label">@Localizer["gender"]</label>
+                    <div class="control">
+                        <input class="is-checkradio" type="radio" asp-for="ViewModel.Gender" value="@HumHum.Backend.DataModels.Gender.Male" disabled>
+                        <label for="@HumHum.Backend.DataModels.Gender.Male">@Localizer["male"]</label>
+
+                        <input class="is-checkradio" type="radio" asp-for="ViewModel.Gender" value="@HumHum.Backend.DataModels.Gender.Female" disabled>
+                        <label for="@HumHum.Backend.DataModels.Gender.Female">@Localizer["female"]</label>
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["rating"]</label>
+                        <div class="rateit" data-rateit-value="@(Model.ViewModel.Rating.ToString(CultureInfo.InvariantCulture))" data-rateit-readonly="true">
+                        </div>
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["wallet"]</label>
+                        <input class="input" type="text" asp-for="ViewModel.Wallet" disabled />
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["ordersCount"]</label>
+                        <input class="input" type="text" asp-for="ViewModel.OrdersCount" disabled />
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["completedOrders"]</label>
+                        @{
+                            int ordersCount = Model.ViewModel.Orders.Count(o => o.OrderStatus == OrderStatus.CaptainDroppedOff);
+                        }
+                        <input class="input" type="text" asp-for="@ordersCount" disabled />
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["pendingOrders"]</label>
+                        @{
+                            ordersCount = Model.ViewModel.Orders.Count(o => o.OrderStatus == OrderStatus.AcceptedByCaptain || o.OrderStatus == OrderStatus.CaptainPickedUp);
+                        }
+                        <input class="input" type="text" asp-for="@ordersCount" disabled />
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["cancelledOrders"]</label>
+                        @{
+                            ordersCount = Model.ViewModel.Orders.Count(o => o.OrderStatus == OrderStatus.CanceledByClient || o.OrderStatus == OrderStatus.CanceledByCaptain);
+                        }
+                        <input class="input" type="text" asp-for="@ordersCount" disabled />
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["technicalSupportTickets"]</label>
+                        <input class="input" type="text" asp-for="ViewModel.SupportTickets.Count" disabled />
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["email"]</label>
+                        <input class="input" type="text" asp-for="ViewModel.Email" disabled />
+                    </div>
+                </div>.
+                <div class="field">
+                    <label class="label">@Localizer["birthdate"]</label>
+                    <div class="control">
+                        <input class="input has-text-left" type="text" value="@Model.ViewModel.Birthdate?.ToString(Const.Formats.DisplayDate, CultureInfo.InvariantCulture)" dir="ltr" disabled>
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["idNumber"]</label>
+                        <input class="input" type="text" asp-for="ViewModel.IdNumber" disabled />
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="label">@Localizer["captainLicenseType"]</label>
+                    <div class="control">
+                        <div class="select">
+                            <select asp-for="ViewModel.LicenseType" asp-items="@(new SelectList(captainLicenseTypes, "Value", "Text"))" disabled>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["sequenceNumber"]</label>
+                        <input class="input" type="text" asp-for="ViewModel.SequenceNumber" disabled />
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="label">@Localizer["vehicleType"]</label>
+                    <div class="control">
+                        <div class="select">
+                            <select asp-for="ViewModel.VehicleType" asp-items="@(new SelectList(vehiclesTypes, "Value", "Text"))" disabled>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <label class="label">@Localizer["vehicleNumber"]</label>
+                <div class="field is-grouped">
+                    <div class="control">
+                        <input class="input" type="text" asp-for="ViewModel.LicensePlateLetters" placeholder="@Localizer["lettersOnly"]" disabled>
+                    </div>
+                    <div class="control">
+                        <input class="input" type="number" asp-for="ViewModel.LicensePlateNumbers" placeholder="@Localizer["numbersOnly"]" disabled>
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="label">@Localizer["vehicleLicenseType"]</label>
+                    <div class="control">
+                        <div class="select">
+                            <select asp-for="ViewModel.VehicleLicenseType" asp-items="@(new SelectList(vehicleLicenseTypes, "Value", "Text"))" disabled>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["vehicleBrand"]</label>
+                        <input class="input" type="text" value="@(Model.ViewModel.VehicleBrandData?.BrandName ?? "")" disabled />
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["vehicleModel"]</label>
+                        <input class="input" type="text" value="@(Model.ViewModel.VehicleBrandData?.ModelName ?? "")" disabled />
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <input class="is-checkradio" type="checkbox" asp-for="ViewModel.HasSalary" disabled />
+                        <label asp-for="ViewModel.HasSalary">@Localizer["hasSalary"]</label>
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="label">@Localizer["salary"]</label>
+                    <div class="control">
+                        <input class="input" type="text" asp-for="ViewModel.Salary" disabled>
+                        <span asp-validation-for="ViewModel.Salary" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="label">@Localizer["sentCaptainToTga"]</label>
+                    <div class="control">
+                        @if (Model.ViewModel.SentToTGADate != null)
+                        {
+                            <input class="input" type="text" data-utc-time="@Model.ViewModel.SentToTGADate.Value.ToLocalTime().ToString("o", CultureInfo.InvariantCulture)" disabled>
+                        }
+                        else
+                        {
+                            <input class="input" type="text" value="@Localizer["wasNotSent"]" disabled>
+                        }
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="label">@Localizer["deletedCaptainFromTga"]</label>
+                    <div class="control">
+                        @if (Model.ViewModel.DeletedDataFromTGADate != null)
+                        {
+                            <input class="input" type="text" data-utc-time="@Model.ViewModel.DeletedDataFromTGADate.Value.ToLocalTime().ToString("o", CultureInfo.InvariantCulture)" disabled>
+                        }
+                        else
+                        {
+                            <input class="input" type="text" value="@Localizer["wasNotSent"]" disabled>
+                        }
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="label">@Localizer["sentVehicleToTga"]</label>
+                    <div class="control">
+                        @if (Model.ViewModel.SentVehicleDataToTGADate != null)
+                        {
+                            <input class="input" type="text" data-utc-time="@Model.ViewModel.SentVehicleDataToTGADate.Value.ToLocalTime().ToString("o", CultureInfo.InvariantCulture)" disabled>
+                        }
+                        else
+                        {
+                            <input class="input" type="text" value="@Localizer["wasNotSent"]" disabled>
+                        }
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="label">@Localizer["deletedVehicleFromTga"]</label>
+                    <div class="control">
+                        @if (Model.ViewModel.DeletedVehicleDataFromTGADate != null)
+                        {
+                            <input class="input" type="text" data-utc-time="@Model.ViewModel.DeletedVehicleDataFromTGADate.Value.ToLocalTime().ToString("o", CultureInfo.InvariantCulture)" disabled>
+                        }
+                        else
+                        {
+                            <input class="input" type="text" value="@Localizer["wasNotSent"]" disabled>
+                        }
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="label">@Localizer["sentCaptainToCITC"]</label>
+                    <div class="control">
+                        @if (Model.ViewModel.CreatedAtCITCDate != null)
+                        {
+                            <input class="input" type="text" data-utc-time="@Model.ViewModel.CreatedAtCITCDate.Value.ToLocalTime().ToString("o", CultureInfo.InvariantCulture)" disabled>
+                        }
+                        else
+                        {
+                            <input class="input" type="text" value="@Localizer["wasNotSent"]" disabled>
+                        }
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="label">@Localizer["updatedCaptainAtCITC"]</label>
+                    <div class="control">
+                        @if (Model.ViewModel.UpdatedAtCITCDate != null)
+                        {
+                            <input class="input" type="text" data-utc-time="@Model.ViewModel.UpdatedAtCITCDate.Value.ToLocalTime().ToString("o", CultureInfo.InvariantCulture)" disabled>
+                        }
+                        else
+                        {
+                            <input class="input" type="text" value="@Localizer["wasNotSent"]" disabled>
+                        }
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="label">@Localizer["citcRegion"]</label>
+                    <div class="control">
+                        <div class="select">
+                            <select asp-for="ViewModel.CITCRegionId" disabled>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="label">@Localizer["citcCity"]</label>
+                    <div class="control">
+                        <div class="select">
+                            <select asp-for="ViewModel.CITCCityId" disabled>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="label">@Localizer["citcIdentityTypeId"]</label>
+                    <div class="control">
+                        <div class="select">
+                            <select asp-for="ViewModel.CITCIdentityTypeId" disabled>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="label">@Localizer["citcCarTypeId"]</label>
+                    <div class="control">
+                        <div class="select">
+                            <select asp-for="ViewModel.CITCCarTypeId" disabled>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["documentsImages"]</label>
+                        <ul id="images" class="tile is-ancestor is-flex-wrap-wrap">
+                            @{
+                                bool isArabic = Model.IsRightToLeft();
+
+                                foreach (var document in Model.ViewModel.Documents)
+                                {
+                                    <li class="tile is-parent is-3">
+                                        <img src="@document.DocumentFileUrl" alt="@(isArabic ? document.DocumentCategory.ArabicName : document.DocumentCategory.EnglishName)">
+                                    </li>
+                                }
+                            }
+                        </ul>
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="label">@Localizer["location"]</label>
+                    <div id="show-captain-location-container" style="height: 400px;">
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+<!-- Photo Viewer Dialog Start -->
+<div>
+    <img id="image" alt="Picture">
+</div>
+<!-- Photo Viewer Dialog End -->
+@{
+    string fieldName = Model.IsRightToLeft() ? "ArabicName" : "EnglishName";
+}
+@if (canEdit)
+{
+    var captain = Model.ViewModel;
+
+    <div style="display: none;" id="all-captain-data" data-id="@captain.Id" data-city-id="@captain.CityId" data-company-id="@captain.Company?.Id" data-company-name="@captain.Company?.Name"
+         data-employee-id="@captain.Employee?.Id" data-employee-name="@captain.Employee?.Name"
+         data-name="@captain.Name" data-gender="@captain.Gender" data-mobile-number="@captain.MobileNumber"
+         data-email="@captain.Email" data-birthdate="@captain.Birthdate?.ToString(Const.Formats.Html5Date)" data-wallet="@captain.Wallet"
+         data-orders-count="@captain.OrdersCount" data-rating="@captain.Rating" data-availability="@captain.Availability"
+         data-profile-photo="@captain.ProfilePhoto" data-id-number="@captain.IdNumber" data-captain-license-type="@captain.LicenseType" data-sequence-number="@captain.SequenceNumber"
+         data-latitude="@captain.Location?.Coordinates?.Latitude.ToString(CultureInfo.InvariantCulture)" data-longitude="@captain.Location?.Coordinates?.Longitude.ToString(CultureInfo.InvariantCulture)"
+         data-vehicle-type="@captain.VehicleType" data-vehicle-number="@captain.VehicleNumber" data-license-plate-letters="@captain.LicensePlateLetters" data-license-plate-numbers="@captain.LicensePlateNumbers"
+         data-vehicle-license-type="@captain.VehicleLicenseType" data-vehicle-brand-data="@(await JsonConvertUtils.SerializeAsync(captain.VehicleBrandData))"
+         data-account-status="@captain.AccountStatus"
+         data-has-salary="@(captain.HasSalary ? "true" : "false")" data-salary="@captain.Salary"
+         data-documents="@(await JsonConvertUtils.SerializeAsync(captain.Documents))"
+         data-sent-to-tga="@(captain.SentDataToTGA ? "true" : "false")" data-created-at-citc-date="@(captain.CreatedAtCITCDate?.ToString(Const.Formats.Html5Date))"
+         data-updated-at-citc-date="@(captain.UpdatedAtCITCDate?.ToString(Const.Formats.Html5Date))"
+         data-citc-region-id="@captain.CITCRegionId" data-citc-city-id="@captain.CITCCityId" data-citc-identity-type-id="@captain.CITCIdentityTypeId"
+         data-citc-car-type-id="@captain.CITCCarTypeId"></div>
+    <!-- Edit Dialog Start -->
+    <div id="edit-captain-dialog" class="modal">
+        <div class="modal-background jb-modal-close"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">@Localizer["editCaptain"]</p>
+                <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+            </header>
+            <form id="edit-captain-form" method="post" enctype="multipart/form-data" data-ajax="true" data-ajax-method="post" data-ajax-begin="onBegin" data-ajax-success="onSuccess" data-ajax-failure="onFailure" data-ajax-complete="onComplete">
+                <section class="modal-card-body">
+                    <div class="content has-text-danger validation-errors"></div>
+                    <input asp-for="EditCaptainViewModel.Id" type="hidden" />
+                    <input asp-for="EditCaptainViewModel.ProfilePhotoUrl" type="hidden" />
+                    <div class="field">
+                        <div class="control">
+                            <figure class="image">
+                                <img class="edit-captain-profile-photo" width="96" height="96" src="/images/black-logo.png" />
+                            </figure>
+                            <input id="edit-captain-profile-photo-input" asp-for="EditCaptainViewModel.ProfilePhoto" type="file" style="display: none;" accept=".png, .jpg, .jpeg" />
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["city"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="EditCaptainViewModel.CityId" asp-items="@(new SelectList(Model.Cities, "Id", fieldName))">
+                                    <option label=" "></option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["company"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="EditCaptainViewModel.CompanyId" asp-items="@(new SelectList(Model.Companies, "Id", "Name"))">
+                                    <option label=" "></option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class=" field">
+                        <label class="label">@Localizer["employee"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="EditCaptainViewModel.EmployeeId" asp-items="@(new SelectList(Model.Employees, "Id", "Name"))">
+                                    <option label=" "></option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["accountStatus"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="EditCaptainViewModel.AccountStatus" asp-items="@(new SelectList(statuses, "Value", "Text"))" required>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["fullName"]</label>
+                        <div class="control">
+                            <input class="input" type="text" asp-for="EditCaptainViewModel.Name" autofocus>
+                            <span asp-validation-for="EditCaptainViewModel.Name" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["gender"]</label>
+                        <div class="control">
+                            <input id="@HumHum.Backend.DataModels.Gender.Male" class="is-checkradio" type="radio" asp-for="EditCaptainViewModel.Gender" value="@HumHum.Backend.DataModels.Gender.Male">
+                            <label for="@HumHum.Backend.DataModels.Gender.Male">@Localizer["male"]</label>
+
+                            <input id="@HumHum.Backend.DataModels.Gender.Female" class="is-checkradio" type="radio" asp-for="EditCaptainViewModel.Gender" value="@HumHum.Backend.DataModels.Gender.Female">
+                            <label for="@HumHum.Backend.DataModels.Gender.Female">@Localizer["female"]</label>
+
+                            <span asp-validation-for="EditCaptainViewModel.Gender" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["mobileNumber"]</label>
+                        <div class="control">
+                            <input class="input has-text-left" type="tel" asp-for="EditCaptainViewModel.MobileNumber" dir="ltr">
+                            <span asp-validation-for="EditCaptainViewModel.MobileNumber" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["email"]</label>
+                        <div class="control">
+                            <input class="input" type="email" asp-for="EditCaptainViewModel.Email">
+                            <span asp-validation-for="EditCaptainViewModel.Email" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["birthdate"]</label>
+                        <div class="control">
+                            <input class="input has-text-left" type="date" asp-for="EditCaptainViewModel.Birthdate" dir="ltr">
+                            <span asp-validation-for="EditCaptainViewModel.Birthdate" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["changePassword"]</label>
+                        <div class="control">
+                            <input class="input" type="password" asp-for="EditCaptainViewModel.Password">
+                            <span asp-validation-for="EditCaptainViewModel.Password" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["confirmPassword"]</label>
+                        <div class="control">
+                            <input class="input" type="password" asp-for="EditCaptainViewModel.PasswordConfirmation">
+                            <span asp-validation-for="EditCaptainViewModel.PasswordConfirmation" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["idNumber"]</label>
+                        <div class="control">
+                            <input class="input" type="number" asp-for="EditCaptainViewModel.IdNumber">
+                            <span asp-validation-for="EditCaptainViewModel.IdNumber" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["captainLicenseType"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="EditCaptainViewModel.LicenseType" asp-items="@(new SelectList(captainLicenseTypes, "Value", "Text"))" required>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["sequenceNumberPrompt"]</label>
+                        <div class="control">
+                            <input class="input" type="number" asp-for="EditCaptainViewModel.SequenceNumber">
+                            <span asp-validation-for="EditCaptainViewModel.SequenceNumber" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["vehicleType"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="EditCaptainViewModel.VehicleType" asp-items="@(new SelectList(vehiclesTypes, "Value", "Text"))">
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <label class="label">@Localizer["vehicleNumber"]</label>
+                    <div class="field is-grouped">
+                        <div class="control">
+                            <input class="input" type="text" asp-for="EditCaptainViewModel.LicensePlateLetters" placeholder="@Localizer["lettersOnly"]">
+                            <span asp-validation-for="EditCaptainViewModel.LicensePlateLetters" class="help is-danger"></span>
+                        </div>
+                        <div class="control">
+                            <input class="input" type="number" asp-for="EditCaptainViewModel.LicensePlateNumbers" placeholder="@Localizer["numbersOnly"]">
+                            <span asp-validation-for="EditCaptainViewModel.LicensePlateNumbers" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["vehicleLicenseType"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="EditCaptainViewModel.VehicleLicenseType" asp-items="@(new SelectList(vehicleLicenseTypes, "Value", "Text"))" required>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["vehicleBrand"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="EditCaptainViewModel.VehicleBrandId">
+                                    <option label=" "></option>
+                                    @foreach (var vehicleBrand in Model.VehiclesBrands)
+                                    {
+                                        <option value="@vehicleBrand.Id">@vehicleBrand.Name</option>
+                                    }
+                                    <option id="other-vehicle-brand" value="">@Localizer["other"]</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <label class="label">@Localizer["otherVehicleBrand"]</label>
+                        <div class="control">
+                            <input class="input" type="text" asp-for="EditCaptainViewModel.OtherVehicleBrandName">
+                            <span asp-validation-for="EditCaptainViewModel.OtherVehicleBrandName" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["vehicleModel"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="EditCaptainViewModel.VehicleModelId">
+                                    <option label=" "></option>
+                                    <option id="other-vehicle-model" value="">@Localizer["other"]</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <label class="label">@Localizer["otherVehicleModel"]</label>
+                        <div class="control">
+                            <input class="input" type="text" asp-for="EditCaptainViewModel.OtherVehicleModelName">
+                            <span asp-validation-for="EditCaptainViewModel.OtherVehicleModelName" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="EditCaptainViewModel.HasSalary" />
+                            <label asp-for="EditCaptainViewModel.HasSalary">@Localizer["hasSalary"]</label>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["salaryPrompt"]</label>
+                        <div class="control">
+                            <input class="input" type="number" asp-for="EditCaptainViewModel.Salary">
+                            <span asp-validation-for="EditCaptainViewModel.Salary" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <input class="is-checkradio is-danger" type="checkbox" asp-for="EditCaptainViewModel.SendCaptainDataToTga" />
+                            <label class="has-text-danger" asp-for="EditCaptainViewModel.SendCaptainDataToTga">@Localizer["sendCaptainDataToTga"]</label>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <input class="is-checkradio is-danger" type="checkbox" asp-for="EditCaptainViewModel.DeleteCaptainFromTga" />
+                            <label class="has-text-danger" asp-for="EditCaptainViewModel.DeleteCaptainFromTga">@Localizer["deleteCaptainFromTga"]</label>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <input class="is-checkradio is-danger" type="checkbox" asp-for="EditCaptainViewModel.SendCaptainToCITC" />
+                            <label class="has-text-danger" asp-for="EditCaptainViewModel.SendCaptainToCITC">@Localizer["sendCaptainDataToCitc"]</label>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["citcRegion"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="EditCaptainViewModel.CITCRegionId">
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["citcCity"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="EditCaptainViewModel.CITCCityId">
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["citcIdentityTypeId"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="EditCaptainViewModel.CITCIdentityTypeId">
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["citcCarTypeId"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="EditCaptainViewModel.CITCCarTypeId">
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["documentsImages"]</label>
+                            <div id="edit-captain-document-images" class="dropzone dz-clickable dz-drag-hover">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <footer class="modal-card-foot">
+                    <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                    <button class="button is-primary jb-modal-save" type="submit">@Localizer["save"]</button>
+                </footer>
+            </form>
+        </div>
+        <button class="modal-close is-large jb-modal-close" aria-label="close"></button>
+    </div>
+    <!-- Edit Dialogs End -->
+}
+@section FooterScripts{
+    <script>
+        var vehiclesBrands = JSON.parse('@Html.Raw(await HumHum.Backend.Misc.JsonConvertUtils.SerializeAsync(Model.VehiclesBrands))');
+    </script>
+    <app-script area="admins/captains" name="captain-details"></app-script>
+}

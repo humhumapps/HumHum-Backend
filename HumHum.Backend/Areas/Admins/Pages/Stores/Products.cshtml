@@ -1,0 +1,478 @@
+﻿@page
+@model HumHum.Backend.Areas.Admins.Pages.Stores.ProductsModel
+@section Styles {
+    <stylesheet area="admins/stores" name="products" />
+}
+@section Scripts {
+    <script src="/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script src="/lib/jquery-unobtrusive-ajax/jquery.unobtrusive-ajax.min.js"></script>
+    <script src="/lib/moment-js/moment.min.js"></script>
+
+    <app-script area="admins/stores" name="products"></app-script>
+}
+@{
+    ViewData["Title"] = Localizer["products"];
+    var adminPanelViwModel = new AdminPanelViewModel() { Admin = Model.Admin };
+}
+<partial name="../Shared/_AdminPanel.cshtml" model="adminPanelViwModel" />
+<section class="section is-title-bar">
+    <div class="level">
+        <div class="level-left">
+            <div class="level-item">
+                <ul>
+                    <li><a asp-page="/Stores/Index">@Localizer["stores"]</a></li>
+                    @{
+                        bool isArabic = Model.IsCurrentLanguage(Const.Application.ArabicLanguage);
+
+                        var productsCategoryName = isArabic ? Model.ViewModel.CategoryArabicName : Model.ViewModel.CategoryEnglishName;
+                    }
+                    <li><a asp-page="/Stores/Products" asp-route-id="@Model.Id">@productsCategoryName</a></li>
+                    <li><a asp-page="/Stores/Products" asp-route-id="@Model.Id">@Localizer["products"]</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="hero is-hero-bar">
+    <div class="hero-body">
+        <div class="level">
+            <div class="level-left">
+                <div class="level-item">
+                    <h1 class="title">
+                        @Localizer["dashboard"]
+                    </h1>
+                </div>
+            </div>
+            @{
+                bool canAdd = Model.Admin.CanAdd(Admin.StoresProductsPermission);
+            }
+            @if (canAdd)
+            {
+                <div class="level-right">
+                    <div class="level-item">
+                        <div class="buttons is-right">
+                            <a id="new-button" class="button is-medium is-primary">
+                                <span class="icon">
+                                    <i class="mdi mdi-plus"></i>
+                                </span>
+                                <span>@Localizer["new"]</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+<section class="section is-main-section">
+    <div class="card has-table has-mobile-sort-spaced">
+        <header class="card-header">
+            <p class="card-header-title">
+                <span class="icon"><i class="mdi mdi-account-multiple"></i></span>
+                @Localizer["products"]
+            </p>
+            <a asp-page="/Stores/Products" asp-route-id="@Model.Id" class="card-header-icon">
+                <span class="icon"><i class="mdi mdi-reload"></i></span>
+            </a>
+        </header>
+        <div class="card-content">
+            <div class="table-container">
+
+                <table class="table is-fullwidth is-striped is-hoverable is-sortable is-bordered">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>@Localizer["arabicName"]</th>
+                            <th>@Localizer["englishName"]</th>
+                            <th>@Localizer["price"]</th>
+                            <th>@Localizer["calories"]</th>
+                            <th>@Localizer["status"]</th>
+                            <th>@Localizer["productAddons"]</th>
+                            <th>@Localizer["image"]</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            bool canEdit = Model.Admin.CanWrite(Admin.StoresProductsPermission);
+                            bool canDelete = Model.Admin.CanDelete(Admin.StoresProductsPermission);
+
+                            for (int i = 0; i < Model.ViewModel.Products.Count; i++)
+                            {
+                                var product = Model.ViewModel.Products[i];
+                                <tr>
+                                    <td>@product.Position</td>
+                                    <td>@product.ArabicName</td>
+                                    <td>@product.EnglishName</td>
+                                    <td>@product.Price.ToString(CultureInfo.InvariantCulture)</td>
+                                    <td>@product.Calories?.ToString(CultureInfo.InvariantCulture)</td>
+                                    <td>@(Localizer[product.IsAvailable ? "available" : "notAvailable"])</td>
+                                    <td>@string.Join(", ", product.Addons?.Take(3)?.Select(pa => isArabic ? pa.ArabicName : pa.EnglishName) ?? new List<string>())</td>
+                                    <td>
+                                        <img src="@product.Image" width="96" height="96" />
+                                    </td>
+                                    <td>
+                                        <div class="buttons is-right">
+                                            <div class="level-item">
+                                                <a class="button is-link" asp-page="/Stores/ProductAddons" asp-route-id="@product.Id" asp-route-categoryId="@Model.Id" target="_blank">
+                                                    @Localizer["productAddons"]
+                                                </a>
+                                            </div>
+                                            @if (canEdit)
+                                            {
+                                                <a class="button is-success edit-product-button" data-id="@product.Id">
+                                                    @Localizer["edit"]
+                                                </a>
+                                            }
+                                            @if (canDelete)
+                                            {
+                                                <a class="button is-danger delete-product-button" data-id="@product.Id">
+                                                    @Localizer["delete"]
+                                                </a>
+                                            }
+                                        </div>
+                                    </td>
+                                    <td style="display: none;">
+                                        <div id="@product.Id" data-arabic-name="@product.ArabicName" data-english-name="@product.EnglishName"
+                                             data-arabic-description="@product.ArabicDescription" data-english-description="@product.EnglishDescription"
+                                             data-calories="@product.Calories" data-price="@product.Price.ToString(CultureInfo.InvariantCulture)" data-discount-type="@product.Discount.DiscountType"
+                                             data-discount-amount="@product.Discount.Amount" data-is-available="@product.IsAvailable"
+                                             data-position="@product.Position" data-image="@product.Image" data-work-schedule="@(await JsonConvertUtils.SerializeAsync(product.WorkSchedule))"></div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+@{
+    var discountTypes = new[] {
+        new { Value = HumHum.Backend.DataModels.DiscountType.NoDiscount, Text = Localizer["noDiscount"] },
+        new { Value = HumHum.Backend.DataModels.DiscountType.Value, Text = Localizer["fixedValue"] },
+        new { Value = HumHum.Backend.DataModels.DiscountType.Percentage, Text = Localizer["percentage"] },
+    };
+
+    var shiftsTypes = new[] {
+        new { Value = HumHum.Backend.DataModels.ScheduleType.OneShift, Text = Localizer["oneShift"] },
+        new { Value = HumHum.Backend.DataModels.ScheduleType.TwoShifts, Text = Localizer["twoShifts"] },
+        new { Value = HumHum.Backend.DataModels.ScheduleType.TwentyFourHours, Text = Localizer["twentyFourHours"] },
+    };
+}
+@if (canAdd)
+{
+    <!-- Add Dialog Start -->
+    <div id="add-product-dialog" class="modal">
+        <div class="modal-background jb-modal-close"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">@Localizer["addProduct"]</p>
+                <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+            </header>
+            <form id="add-product-form" method="post" enctype="multipart/form-data" asp-page-handler="Add" data-ajax="true" data-ajax-method="post" data-ajax-begin="onBegin" data-ajax-success="onAddSuccess" data-ajax-failure="onFailure" data-ajax-complete="onComplete">
+                <section class="modal-card-body">
+                    <div class="content has-text-danger validation-summary-errors"></div>
+                    <input asp-for="AddProductViewModel.ProductsCategoryId" value="@Model.Id" type="hidden" />
+                    <div class="field">
+                        <div class="control mb-5">
+                            <figure class="image">
+                                <img class="add-product-image" width="96" height="96" src="/images/black-logo.png" />
+                            </figure>
+                            <input id="add-product-image-input" asp-for="AddProductViewModel.Image" type="file" style="display: none;" accept=".png, .jpg, .jpeg, .svg" />
+                            <span asp-validation-for="AddProductViewModel.Image" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["arabicName"]</label>
+                            <input class="input" type="text" asp-for="AddProductViewModel.ArabicName" required />
+                            <span asp-validation-for="AddProductViewModel.ArabicName" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["englishName"]</label>
+                            <input class="input" type="text" asp-for="AddProductViewModel.EnglishName" required />
+                            <span asp-validation-for="AddProductViewModel.EnglishName" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["arabicDescription"]</label>
+                            <textarea class="textarea" asp-for="AddProductViewModel.ArabicDescription" rows="4"></textarea>
+                            <span asp-validation-for="AddProductViewModel.ArabicDescription" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["englishDescription"]</label>
+                            <textarea class="textarea" asp-for="AddProductViewModel.EnglishDescription" rows="4"></textarea>
+                            <span asp-validation-for="AddProductViewModel.EnglishDescription" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["calories"]</label>
+                            <input class="input" type="number" asp-for="AddProductViewModel.Calories" />
+                            <span asp-validation-for="AddProductViewModel.Calories" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["price"]</label>
+                            <input class="input" type="number" asp-for="AddProductViewModel.Price" required min="0" />
+                            <span asp-validation-for="AddProductViewModel.Price" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["discount"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="AddProductViewModel.DiscountType" asp-items="@(new SelectList(discountTypes, "Value", "Text"))" required>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["discountAmount"]</label>
+                            <input class="input" type="number" asp-for="AddProductViewModel.DiscountAmount" min="0" step="1.00" />
+                            <span asp-validation-for="AddProductViewModel.DiscountAmount" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="AddProductViewModel.IsAvailable" checked>
+                            <label class="label" asp-for="AddProductViewModel.IsAvailable">@Localizer["isProductAvailable"]</label>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["position"]</label>
+                            <input class="input" type="number" asp-for="AddProductViewModel.Position" required min="1" />
+                            <span asp-validation-for="AddProductViewModel.Position" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["workingShifts"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="AddProductViewModel.ScheduleType" asp-items="@(new SelectList(shiftsTypes, "Value", "Text"))">
+                                    <option label=" "></option>
+                                </select>
+                            </div>
+                            <span asp-validation-for="AddProductViewModel.ScheduleType" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["firstShiftStart"]</label>
+                            <input class="input" type="time" asp-for="AddProductViewModel.FirstShiftStart" />
+                            <span asp-validation-for="AddProductViewModel.FirstShiftStart" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["firstShiftEnd"]</label>
+                            <input class="input" type="time" asp-for="AddProductViewModel.FirstShiftEnd" />
+                            <span asp-validation-for="AddProductViewModel.FirstShiftEnd" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["secondShiftStart"]</label>
+                            <input class="input" type="time" asp-for="AddProductViewModel.SecondShiftStart" />
+                            <span asp-validation-for="AddProductViewModel.SecondShiftStart" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["secondShiftEnd"]</label>
+                            <input class="input" type="time" asp-for="AddProductViewModel.SecondShiftEnd" />
+                            <span asp-validation-for="AddProductViewModel.SecondShiftEnd" class="help is-danger"></span>
+                        </div>
+                    </div>
+                </section>
+                <footer class="modal-card-foot">
+                    <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                    <button class="button is-primary jb-modal-save" type="submit">@Localizer["save"]</button>
+                </footer>
+            </form>
+        </div>
+        <button class="modal-close is-large" aria-label="close"></button>
+    </div>
+    <!-- Add Dialog End -->
+}
+@if (canEdit)
+{
+    <!-- Edit Dialog Start -->
+    <div id="edit-product-dialog" class="modal">
+        <div class="modal-background jb-modal-close"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">@Localizer["editProduct"]</p>
+                <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+            </header>
+            <form id="edit-product-form" method="post" enctype="multipart/form-data" asp-page-handler="Edit" data-ajax="true" data-ajax-method="post" data-ajax-begin="onBegin" data-ajax-success="onEditSuccess" data-ajax-failure="onFailure" data-ajax-complete="onComplete">
+                <section class="modal-card-body">
+                    <div class="content has-text-danger validation-summary-errors"></div>
+                    <input asp-for="EditProductViewModel.Id" type="hidden" />
+                    <input asp-for="EditProductViewModel.ProductsCategoryId" value="@Model.Id" type="hidden" />
+                    <input asp-for="EditProductViewModel.ImageUrl" type="hidden" />
+                    <div class="field">
+                        <div class="control mb-5">
+                            <figure class="image">
+                                <img class="edit-product-image" width="96" height="96" src="/images/black-logo.png" />
+                            </figure>
+                            <input id="edit-product-image-input" asp-for="EditProductViewModel.Image" type="file" style="display: none;" accept=".png, .jpg, .jpeg, .svg" />
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["arabicName"]</label>
+                            <input class="input" type="text" asp-for="EditProductViewModel.ArabicName" required />
+                            <span asp-validation-for="EditProductViewModel.ArabicName" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["englishName"]</label>
+                            <input class="input" type="tel" asp-for="EditProductViewModel.EnglishName" required />
+                            <span asp-validation-for="EditProductViewModel.EnglishName" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["arabicDescription"]</label>
+                            <textarea class="textarea" asp-for="EditProductViewModel.ArabicDescription" rows="4"></textarea>
+                            <span asp-validation-for="EditProductViewModel.ArabicDescription" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["englishDescription"]</label>
+                            <textarea class="textarea" asp-for="EditProductViewModel.EnglishDescription" rows="4"></textarea>
+                            <span asp-validation-for="EditProductViewModel.EnglishDescription" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["calories"]</label>
+                            <input class="input" type="number" asp-for="EditProductViewModel.Calories" />
+                            <span asp-validation-for="EditProductViewModel.Calories" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["price"]</label>
+                            <input class="input" type="number" asp-for="EditProductViewModel.Price" required min="0" />
+                            <span asp-validation-for="EditProductViewModel.Price" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["discount"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="EditProductViewModel.DiscountType" asp-items="@(new SelectList(discountTypes, "Value", "Text"))">
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["discountAmount"]</label>
+                            <input class="input" type="number" asp-for="EditProductViewModel.DiscountAmount" min="0" step="1.00" />
+                            <span asp-validation-for="EditProductViewModel.DiscountAmount" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="EditProductViewModel.IsAvailable">
+                            <label class="label" asp-for="EditProductViewModel.IsAvailable">@Localizer["isProductAvailable"]</label>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["position"]</label>
+                            <input class="input" type="number" asp-for="EditProductViewModel.Position" required min="1" />
+                            <span asp-validation-for="EditProductViewModel.Position" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["workingShifts"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="EditProductViewModel.ScheduleType" asp-items="@(new SelectList(shiftsTypes, "Value", "Text"))">
+                                    <option label=" "></option>
+                                </select>
+                            </div>
+                            <span asp-validation-for="EditProductViewModel.ScheduleType" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["firstShiftStart"]</label>
+                            <input class="input" type="time" asp-for="EditProductViewModel.FirstShiftStart" />
+                            <span asp-validation-for="EditProductViewModel.FirstShiftStart" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["firstShiftEnd"]</label>
+                            <input class="input" type="time" asp-for="EditProductViewModel.FirstShiftEnd" />
+                            <span asp-validation-for="EditProductViewModel.FirstShiftEnd" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["secondShiftStart"]</label>
+                            <input class="input" type="time" asp-for="EditProductViewModel.SecondShiftStart" />
+                            <span asp-validation-for="EditProductViewModel.SecondShiftStart" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["secondShiftEnd"]</label>
+                            <input class="input" type="time" asp-for="EditProductViewModel.SecondShiftEnd" />
+                            <span asp-validation-for="EditProductViewModel.SecondShiftEnd" class="help is-danger"></span>
+                        </div>
+                    </div>
+                </section>
+                <footer class="modal-card-foot">
+                    <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                    <button class="button is-primary jb-modal-save" type="submit">@Localizer["save"]</button>
+                </footer>
+            </form>
+        </div>
+        <button class="modal-close is-large jb-modal-close" aria-label="close"></button>
+    </div>
+    <!-- Edit Dialogs End -->
+}
+@if (canDelete)
+{
+    <!-- Delete Dialog Start -->
+    <div id="delete-product-dialog" class="modal">
+        <div class="modal-background jb-modal-close"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">@Localizer["confirmDelete"]</p>
+                <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+            </header>
+            <section class="modal-card-body">
+                <p>@Localizer["confirmDeleteProduct"] <b id="deleted-product-name"></b></p>
+            </section>
+            <footer class="modal-card-foot">
+                <form method="post" asp-page-handler="Delete">
+                    <input name="Id" type="hidden" />
+                    <input name="CategoryId" value="@Model.Id" type="hidden" />
+                    <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                    <button class="button is-danger jb-modal-close confirm-delete-product-button" type="submit">@Localizer["delete"]</button>
+                </form>
+            </footer>
+        </div>
+        <button class="modal-close is-large jb-modal-close" aria-label="close"></button>
+    </div>
+    <!-- Delete Dialog End -->
+}

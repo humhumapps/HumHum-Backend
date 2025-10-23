@@ -1,0 +1,324 @@
+﻿@page
+@model HumHum.Backend.Areas.Admins.Pages.Stores.TransactionsModel
+@section Styles {
+    <stylesheet area="admins/stores" name="transactions" />
+}
+@section Scripts {
+    <script src="/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script src="/lib/jquery-unobtrusive-ajax/jquery.unobtrusive-ajax.min.js"></script>
+    <script src="/lib/moment-js/moment.min.js"></script>
+    <script src="/lib/select2/js/select2.full.min.js"></script>
+
+    <app-script area="admins/stores" name="transactions"></app-script>
+}
+@{
+    ViewData["Title"] = Localizer["transactions"];
+    var adminPanelViwModel = new AdminPanelViewModel() { Admin = Model.Admin };
+}
+<partial name="../Shared/_AdminPanel.cshtml" model="adminPanelViwModel" />
+<section class="section is-title-bar">
+    <div class="level">
+        <div class="level-left">
+            <div class="level-item">
+                <ul>
+                    <li><a asp-page="/Stores/Index">@Localizer["stores"]</a></li>
+                    <li><a asp-page="/Stores/Transactions" asp-route-id="@Model.Id">@Localizer["transactions"]</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="hero is-hero-bar">
+    <div class="hero-body">
+        <div class="level">
+            <div class="level-left">
+                <div class="level-item">
+                    <h1 class="title">
+                        @Localizer["dashboard"]
+                    </h1>
+                </div>
+            </div>
+            @{
+                bool canAdd = Model.Admin.CanAdd(Admin.StoresTransactionsPermission);
+            }
+            @if (canAdd)
+            {
+                <div class="level-right">
+                    <div class="level-item">
+                        <div class="buttons is-right">
+                            <a id="new-payment-button" class="button is-medium is-success">
+                                <span class="icon">
+                                    <i class="mdi mdi-plus"></i>
+                                </span>
+                                <span>@Localizer["add"]</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="level-item">
+                        <div class="buttons is-right">
+                            <a id="new-due-button" class="button is-medium is-danger">
+                                <span class="icon">
+                                    <i class="mdi mdi-plus"></i>
+                                </span>
+                                <span>@Localizer["deduct"]</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+<section class="section is-main-section">
+    <div class="card has-table has-mobile-sort-spaced">
+        <form method="get">
+            <input type="hidden" name="id" value="@Model.Store.Id" />
+            <div class="level table-header">
+                <div class="level-left">
+                    <div class="level-item">
+                        <span class="icon"><i class="mdi mdi-account-multiple"></i></span>
+                        @{
+                            var storeName = Model.IsCurrentLanguage(Const.Application.ArabicLanguage) ? Model.Store.ArabicName : Model.Store.EnglishName;
+                        }
+                        @Html.Raw(string.Format(CultureInfo.InvariantCulture, Localizer["userWithWalletCredit"], storeName, Model.Store.Wallet))
+                    </div>
+                    <div class="level-item">
+                        <div class="select">
+                            <select id="page-size-select" name="pageSize" asp-items="@(new SelectList(new int[] { 10, 25, 50, 100 }, Model.PageSize))">
+                            </select>
+                        </div>
+                    </div>
+                    <div class="level-item">
+                        <label>@Localizer["from"]</label>
+                        <input class="input" type="datetime-local" asp-for="@Model.From" />
+                    </div>
+                    <div class="level-item">
+                        <label>@Localizer["to"]</label>
+                        <input class="input" type="datetime-local" asp-for="@Model.To" />
+                    </div>
+                </div>
+                <div class="level-right">
+                    <div class="level-item">
+                        <button id="search-button" type="submit" class="button is-link">
+                            <span aria-hidden="true"></span> @Localizer["search"]
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div class="card-content">
+            <div class="table-container">
+                <table class="table is-fullwidth is-striped is-hoverable is-sortable is-bordered">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>@Localizer["serialNumber"]</th>
+                            <th>@Localizer["amount"]</th>
+                            <th>@Localizer["description"]</th>
+                            <th>@Localizer["time"]</th>
+                            <th>@Localizer["note"]</th>
+                            <th>@Localizer["additionDate"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (int i = 0; i < Model.ViewModel.Items.Count; i++)
+                        {
+                            var transaction = Model.ViewModel.Items[i];
+
+                            bool isPayment = transaction.TransactionType == HumHum.Backend.ViewModels.Shared.Transactions.TransactionType.Payment;
+
+                            string typeDescription = Localizer[isPayment ? StorePayment.GetPaymentTypeDescription((int)transaction.OriginalTransactionType, transaction.OriginalOtherTransactionType)
+                                : StoreDue.GetDueTypeDescription((int)transaction.OriginalTransactionType, transaction.OriginalOtherTransactionType)];
+
+                            string transactionAmount = string.Format(CultureInfo.InvariantCulture, "{0}{1:f2}", isPayment ? "+" : "-", transaction.Amount);
+                            string amountTextColor = isPayment ? "has-text-success" : "has-text-danger";
+
+                            <tr>
+                                <td>@(i+1)</td>
+                                <td>@transaction.SerialNumber</td>
+                                <td class="@amountTextColor">@transactionAmount</td>
+                                <td>@typeDescription</td>
+                                <td data-utc-time="@transaction.TimeAdded.ToLocalTime().ToString("o", CultureInfo.InvariantCulture)"></td>
+                                <td>@transaction.Note</td>
+                                <td data-utc-time="@transaction.Id.CreationTime.ToString("o", CultureInfo.InvariantCulture)"></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="level py-3 px-3">
+                <div class="level-left">
+                    <p>@Html.Raw(string.Format(CultureInfo.InvariantCulture, "{0}: {1}", Localizer["paymentsSum"], Model.Summary.PaymentsSum))</p>
+                </div>
+                <div class="level-item">
+                    <p>@Html.Raw(string.Format(CultureInfo.InvariantCulture, "{0}: {1}", Localizer["duesSum"], Model.Summary.DuesSum))</p>
+                </div>
+                <div class="level-right">
+                    <p>@Html.Raw(string.Format(CultureInfo.InvariantCulture, "{0}: {1}", Localizer["netAmount"], Model.Summary.NetProfit))</p>
+                </div>
+            </div>
+            <div class="container pagination-container">
+                <nav aria-label="pagination">
+                    @{
+                        string pageUrl = Url.PageLink(pageName: "/Stores/Transactions", values: new
+                        {
+                            area = "Admins"
+                        });
+
+                        @Html.PagedListPager((IPagedList)Model.ViewModel.PagedItems, (int page) =>
+                    {
+                    string finalUrl = QueryHelpers.AddQueryString(pageUrl, new Dictionary<string, string> {
+                    { "page" , page.ToString(CultureInfo.InvariantCulture)},
+                    { "pageSize" , Model.PageSize.ToString(CultureInfo.InvariantCulture)},
+                    { "id" , Model.Store.Id.ToString() },
+                    { "from" , Model.From?.ToString("s", CultureInfo.InvariantCulture) ?? "" },
+                    { "to" , Model.To?.ToString("s", CultureInfo.InvariantCulture) ?? "" }
+                    });
+
+                    return finalUrl;
+                    }, PaginationRenderOptions)
+                    }
+                </nav>
+            </div>
+        </div>
+    </div>
+</section>
+@if (canAdd)
+{
+    <!-- Add Payment Dialog Start -->
+    <div id="add-payment-dialog" class="modal">
+        <div class="modal-background jb-modal-close"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">@Localizer["addPayment"]</p>
+                <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+            </header>
+            <form id="add-payment-form" method="post" asp-page-handler="AddPayment" data-ajax="true" data-ajax-method="post" data-ajax-begin="onBegin" data-ajax-success="onAddPaymentSuccess" data-ajax-failure="onFailure" data-ajax-complete="onComplete">
+                <section class="modal-card-body">
+                    <div class="content has-text-danger validation-summary-errors"></div>
+                    <input asp-for="AddStorePaymentViewModel.StoreId" type="hidden" value="@Model.Id" />
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["amount"]</label>
+                            <input class="input" type="number" asp-for="AddStorePaymentViewModel.Amount" required min="0" step="0.01" />
+                            <span asp-validation-for="AddStorePaymentViewModel.Amount" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["transactionTime"]</label>
+                            <input class="input" type="datetime-local" asp-for="AddStorePaymentViewModel.PaymentTime" required />
+                            <span asp-validation-for="AddStorePaymentViewModel.PaymentTime" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            @{
+                                var paymentTypes = new[] {
+                        new { Value = HumHum.Backend.DataModels.StorePaymentType.PlatformFeesPayment, Text = Localizer["platformFeesPayment"] },
+                        new { Value = HumHum.Backend.DataModels.StorePaymentType.Other, Text = Localizer["other"] },
+                        };
+
+                                <div class="field">
+                                    <label class="label">@Localizer["transactionType"]</label>
+                                    <div class="control">
+                                        <div class="select">
+                                            <select asp-for="AddStorePaymentViewModel.PaymentType" asp-items="@(new SelectList(paymentTypes, "Value", "Text"))">
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["transactionType"]</label>
+                            <textarea class="textarea" asp-for="AddStorePaymentViewModel.OtherPaymentType" rows="4"></textarea>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["note"]</label>
+                            <textarea class="textarea" asp-for="AddStorePaymentViewModel.Note" rows="4"></textarea>
+                        </div>
+                    </div>
+                </section>
+                <footer class="modal-card-foot">
+                    <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                    <button class="button is-primary jb-modal-save" type="submit">@Localizer["save"]</button>
+                </footer>
+            </form>
+        </div>
+        <button class="modal-close is-large" aria-label="close"></button>
+    </div>
+    <!-- Add Payment Dialog End -->
+    <!-- Add Due Dialog Start -->
+    <div id="add-due-dialog" class="modal">
+        <div class="modal-background jb-modal-close"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">@Localizer["addDue"]</p>
+                <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+            </header>
+            <form id="add-due-form" method="post" asp-page-handler="AddDue" data-ajax="true" data-ajax-method="post" data-ajax-begin="onBegin" data-ajax-success="onAddDueSuccess" data-ajax-failure="onFailure" data-ajax-complete="onComplete">
+                <section class="modal-card-body">
+                    <div class="content has-text-danger validation-summary-errors"></div>
+                    <input asp-for="AddStoreDueViewModel.StoreId" type="hidden" value="@Model.Id" />
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["amount"]</label>
+                            <input class="input" type="number" asp-for="AddStoreDueViewModel.Amount" required min="0" step="0.01" />
+                            <span asp-validation-for="AddStoreDueViewModel.Amount" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["transactionTime"]</label>
+                            <input class="input" type="datetime-local" asp-for="AddStoreDueViewModel.TimeAdded" required />
+                            <span asp-validation-for="AddStoreDueViewModel.TimeAdded" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            @{
+                                var duesTypes = new[] {
+                        new { Value = HumHum.Backend.DataModels.StoreDueType.PlatformFees, Text = Localizer["platformFees"] },
+                        new { Value = HumHum.Backend.DataModels.StoreDueType.Other, Text = Localizer["other"] },
+                        };
+
+                                <div class="field">
+                                    <label class="label">@Localizer["transactionType"]</label>
+                                    <div class="control">
+                                        <div class="select">
+                                            <select asp-for="AddStoreDueViewModel.DueType" asp-items="@(new SelectList(duesTypes, "Value", "Text"))">
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["transactionType"]</label>
+                            <textarea class="textarea" asp-for="AddStoreDueViewModel.OtherDueType" rows="4"></textarea>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["note"]</label>
+                            <textarea class="textarea" asp-for="AddStoreDueViewModel.Note" rows="4"></textarea>
+                        </div>
+                    </div>
+                </section>
+                <footer class="modal-card-foot">
+                    <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                    <button class="button is-primary jb-modal-save" type="submit">@Localizer["save"]</button>
+                </footer>
+            </form>
+        </div>
+        <button class="modal-close is-large" aria-label="close"></button>
+    </div>
+    <!-- Add Due Dialog End -->
+}

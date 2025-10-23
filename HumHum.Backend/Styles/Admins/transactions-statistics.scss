@@ -1,0 +1,15 @@
+﻿@import "_common.scss";
+@import "AdminPanel/_pagination.scss";
+
+.table-header {
+    margin: 1.5rem;
+}
+
+.pagination-container {
+    margin: 0.75rem;
+}
+
+table th, table td {
+    text-align: center !important;
+    vertical-align: middle !important;
+}

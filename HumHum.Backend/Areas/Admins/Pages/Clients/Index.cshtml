@@ -1,0 +1,306 @@
+﻿@page
+@model HumHum.Backend.Areas.Admins.Pages.Clients.IndexModel
+@section Styles {
+    <stylesheet area="admins/clients" name="index" />
+}
+@section Scripts {
+    <script src="/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script src="/lib/jquery-unobtrusive-ajax/jquery.unobtrusive-ajax.min.js"></script>
+    <script src="/lib/moment-js/moment.min.js"></script>
+
+    <app-script area="admins/clients" name="index"></app-script>
+}
+@{
+    ViewData["Title"] = Localizer["clients"];
+    var adminPanelViwModel = new AdminPanelViewModel() { Admin = Model.Admin };
+}
+<partial name="../Shared/_AdminPanel.cshtml" model="adminPanelViwModel" />
+<section class="section is-title-bar">
+    <div class="level">
+        <div class="level-left">
+            <div class="level-item">
+                <ul>
+                    <li><a asp-page="/Index">@Localizer["dashboard"]</a></li>
+                    <li><a asp-page="/Clients/Index">@Localizer["clients"]</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="hero is-hero-bar">
+    <div class="hero-body">
+        <div class="level">
+            <div class="level-left">
+                <div class="level-item">
+                    <h1 class="title">
+                        @Localizer["dashboard"]
+                    </h1>
+                </div>
+            </div>
+            <div class="level-right">
+                <div class="level-item">
+                    <div class="buttons is-right">
+                        <a id="export-button" class="button is-medium is-link" asp-page-handler="Export">
+                            <span class="icon">
+                                <i class="mdi mdi-microsoft-excel"></i>
+                            </span>
+                            <span>@Localizer["export"]</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="section is-main-section">
+    <div class="card has-table has-mobile-sort-spaced">
+        <form method="get">
+            <div class="level table-header">
+                <div class="level-left">
+                    <div class="level-item">
+                        <div class="select">
+                            <select id="page-size-select" name="pageSize" asp-items="@(new SelectList(new int[] { 10, 25, 50, 100 }, Model.PageSize))">
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="level-right">
+                    <div class="level-item">
+                        <input id="search-field" name="search" class="input" value="@Model.Search" />
+                    </div>
+                    <div class="level-item">
+                        <button id="search-button" type="submit" class="button is-link">
+                            <span aria-hidden="true"></span> @Localizer["search"]
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div class="card-content">
+            <div class="table-container">
+                <table class="table is-fullwidth is-striped is-hoverable is-sortable is-bordered">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th></th>
+                            <th>@Localizer["name"]</th>
+                            <th>@Localizer["mobileNumber"]</th>
+                            <th>@Localizer["email"]</th>
+                            <th>@Localizer["status"]</th>
+                            <th>@Localizer["deviceType"]</th>
+                            <th>@Localizer["verificationCode"]</th>
+                            <th>@Localizer["registrationDate"]</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            bool transactionsAccess = Model.Admin.IsAuthorized(Admin.ClientsTransactionsPermission);
+                            bool ordersAccess = Model.Admin.IsAuthorized(Admin.OrdersPermission);
+                            bool canEdit = Model.Admin.CanWrite(Admin.ClientsPermission);
+
+                            for (int i = 0; i < Model.ViewModel.Items.Count; i++)
+                            {
+                                var client = Model.ViewModel.Items[i];
+
+                                string status, statusColorClass;
+
+                                if (client.Uid != null)
+                                {
+                                    status = Localizer["signedIn"].Value;
+                                    statusColorClass = "has-text-success";
+                                }
+                                else
+                                {
+                                    status = Localizer["signedOut"].Value;
+                                    statusColorClass = "has-text-danger";
+                                }
+
+                                string verificationCodeKey = string.Format(CultureInfo.InvariantCulture, "{0}_{1}_verification_code", "client", client.MobileNumber);
+
+                                StackExchange.Redis.RedisValue verificationCodeRedisValue = Model.VerificationCodes[verificationCodeKey];
+
+                                string verificationCodeValue = verificationCodeRedisValue != StackExchange.Redis.RedisValue.Null ? (string)verificationCodeRedisValue : "";
+
+                                <tr>
+                                    <td>@(Model.ViewModel.PagedItems.FirstItemOnPage + i)</td>
+                                    <td>
+                                        <figure class="image">
+                                            <img src="@(client.ProfilePhoto ?? "/images/user.png")" width="96" height="96" />
+                                        </figure>
+                                    </td>
+                                    <td>@client.Name</td>
+                                    <td dir="ltr">@client.MobileNumber</td>
+                                    <td>@client.Email</td>
+                                    <td class="@statusColorClass has-text-weight-bold is-size-5">@status</td>
+                                    <td>@(Localizer[client.DeviceType == DeviceType.Android ? "android" : "iOS"])</td>
+                                    <td>@verificationCodeValue</td>
+                                    <td data-utc-time="@client.RegistrationDate.ToString("o", CultureInfo.InvariantCulture)"></td>
+                                    <td>
+                                        <div class="level">
+                                            <div class="level-right">
+                                                <div class="level-item">
+                                                    <a class="button is-info" asp-page="/Clients/ClientDetails" asp-route-id="@client.Id">
+                                                        @Localizer["show"]
+                                                    </a>
+                                                </div>
+                                                @if (transactionsAccess)
+                                                {
+                                                    <div class="level-item">
+                                                        <a class="button is-link" asp-page="/Clients/Transactions" asp-route-id="@client.Id">
+                                                            @Localizer["transactions"]
+                                                        </a>
+                                                    </div>
+                                                }
+                                                @if (ordersAccess)
+                                                {
+                                                    <div class="level-item">
+                                                        <a class="button is-link" asp-page="/Orders/ClientsRatings" asp-route-clientId="@client.Id">
+                                                            @Localizer["ratings"]
+                                                        </a>
+                                                    </div>
+                                                }
+                                                @if (canEdit)
+                                                {
+                                                    <div class="level-item">
+                                                        <a class="button is-success edit-client-button" data-id="@client.Id">
+                                                            @Localizer["edit"]
+                                                        </a>
+                                                    </div>
+                                                }
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td style="display: none;">
+                                        <div id="@client.Id" data-name="@client.Name" data-gender="@client.Gender" data-mobile-number="@client.MobileNumber"
+                                             data-email="@client.Email" data-wallet="@client.Wallet"
+                                             data-orders-count="@client.OrdersCount" data-rating="@client.Rating" data-profile-photo="@client.ProfilePhoto"
+                                             data-account-status="@client.AccountStatus"></div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="container pagination-container">
+                <nav aria-label="pagination">
+                    @{
+                        string pageUrl = Url.PageLink(pageName: "/Clients/Index", values: new
+                        {
+                            area = "Admins"
+                        });
+
+                        @Html.PagedListPager((IPagedList)Model.ViewModel.PagedItems, (int page) =>
+                    {
+                    string finalUrl = QueryHelpers.AddQueryString(pageUrl, new Dictionary<string, string> {
+                    { "page" , page.ToString(CultureInfo.InvariantCulture)},
+                    { "pageSize" , Model.PageSize.ToString(CultureInfo.InvariantCulture)},
+                    { "filter" , Model.Search ?? "" }
+                    });
+
+                    return finalUrl;
+                    }, PaginationRenderOptions)
+                    }
+                </nav>
+            </div>
+        </div>
+    </div>
+</section>
+@{
+    var statuses = new[] {
+        new { Value = HumHum.Backend.DataModels.AccountStatus.Active, Text = Localizer["active"] },
+        new { Value = HumHum.Backend.DataModels.AccountStatus.Pending, Text = Localizer["pending"] },
+        new { Value = HumHum.Backend.DataModels.AccountStatus.Blocked, Text = Localizer["blocked"] },
+    };
+}
+@if (canEdit)
+{
+    <!-- Edit Dialog Start -->
+    <div id="edit-client-dialog" class="modal">
+        <div class="modal-background jb-modal-close"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">@Localizer["editClient"]</p>
+                <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+            </header>
+            <form id="edit-client-form" method="post" data-ajax="true" data-ajax-method="post" data-ajax-begin="onBegin" data-ajax-success="onSuccess" data-ajax-failure="onFailure" data-ajax-complete="onComplete">
+                <section class="modal-card-body">
+                    <div class="content has-text-danger validation-summary-errors"></div>
+                    <input asp-for="EditClientViewModel.Id" type="hidden" />
+                    <input asp-for="EditClientViewModel.ProfilePhotoUrl" type="hidden" />
+                    <div class="field">
+                        <div class="control">
+                            <figure class="image">
+                                <img class="edit-client-profile-photo" width="96" height="96" src="/images/black-logo.png" />
+                            </figure>
+                            <input id="edit-client-profile-photo-input" asp-for="EditClientViewModel.ProfilePhoto" type="file" style="display: none;" accept=".png, .jpg, .jpeg" />
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["accountStatus"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="EditClientViewModel.AccountStatus" asp-items="@(new SelectList(statuses, "Value", "Text"))" required>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["fullName"]</label>
+                        <div class="control">
+                            <input class="input" type="text" asp-for="EditClientViewModel.Name" autofocus>
+                            <span asp-validation-for="EditClientViewModel.Name" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["gender"]</label>
+                        <div class="control">
+                            <input id="@HumHum.Backend.DataModels.Gender.Male" class="is-checkradio" type="radio" asp-for="EditClientViewModel.Gender" value="@HumHum.Backend.DataModels.Gender.Male">
+                            <label for="@HumHum.Backend.DataModels.Gender.Male">@Localizer["male"]</label>
+
+                            <input id="@HumHum.Backend.DataModels.Gender.Female" class="is-checkradio" type="radio" asp-for="EditClientViewModel.Gender" value="@HumHum.Backend.DataModels.Gender.Female">
+                            <label for="@HumHum.Backend.DataModels.Gender.Female">@Localizer["female"]</label>
+
+                            <span asp-validation-for="EditClientViewModel.Gender" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["mobileNumber"]</label>
+                        <div class="control">
+                            <input class="input has-text-left" type="tel" asp-for="EditClientViewModel.MobileNumber" dir="ltr">
+                            <span asp-validation-for="EditClientViewModel.MobileNumber" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["email"]</label>
+                        <div class="control">
+                            <input class="input" type="email" asp-for="EditClientViewModel.Email">
+                            <span asp-validation-for="EditClientViewModel.Email" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["changePassword"]</label>
+                        <div class="control">
+                            <input class="input" type="password" asp-for="EditClientViewModel.Password">
+                            <span asp-validation-for="EditClientViewModel.Password" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["confirmPassword"]</label>
+                        <div class="control">
+                            <input class="input" type="password" asp-for="EditClientViewModel.PasswordConfirmation">
+                            <span asp-validation-for="EditClientViewModel.PasswordConfirmation" class="help is-danger"></span>
+                        </div>
+                    </div>
+                </section>
+                <footer class="modal-card-foot">
+                    <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                    <button class="button is-primary jb-modal-save" type="submit">@Localizer["save"]</button>
+                </footer>
+            </form>
+        </div>
+        <button class="modal-close is-large jb-modal-close" aria-label="close"></button>
+    </div>
+    <!-- Edit Dialogs End -->
+}

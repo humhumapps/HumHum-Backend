@@ -1,0 +1,305 @@
+﻿@page
+@model HumHum.Backend.Areas.Admins.Pages.AdvertisementsModel
+@section Styles {
+    <link href="/lib/select2/css/select2.min.css" rel="stylesheet" type="text/css">
+    <stylesheet area="admins" name="advertisements" />
+}
+@section Scripts {
+    <script src="/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script src="/lib/jquery-unobtrusive-ajax/jquery.unobtrusive-ajax.min.js"></script>
+    <script src="/lib/select2/js/select2.full.min.js"></script>
+    <script src="@Html.Raw(Model.IsRightToLeft() ? "/lib/select2/js/i18n/ar.js" : "/lib/select2/js/i18n/en.js")"></script>
+}
+@{
+    ViewData["Title"] = Localizer["advertisements"];
+    var adminPanelViwModel = new AdminPanelViewModel() { Admin = Model.Admin };
+}
+<partial name="Shared/_AdminPanel.cshtml" model="adminPanelViwModel" />
+<section class="section is-title-bar">
+    <div class="level">
+        <div class="level-left">
+            <div class="level-item">
+                <ul>
+                    <li><a asp-page="/Index">@Localizer["dashboard"]</a></li>
+                    <li><a asp-page="/Advertisements">@Localizer["advertisements"]</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="hero is-hero-bar">
+    <div class="hero-body">
+        <div class="level">
+            <div class="level-left">
+                <div class="level-item">
+                    <h1 class="title">
+                        @Localizer["dashboard"]
+                    </h1>
+                </div>
+            </div>
+            @{
+                bool canAdd = Model.Admin.CanAdd(Admin.AdvertisementsPermission);
+            }
+            @if (canAdd)
+            {
+                <div class="level-right">
+                    <div class="level-item">
+                        <div class="buttons is-right">
+                            <a id="new-button" class="button is-medium is-primary">
+                                <span class="icon">
+                                    <i class="mdi mdi-plus"></i>
+                                </span>
+                                <span>@Localizer["new"]</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+<section class="section is-main-section">
+    <div class="card has-table has-mobile-sort-spaced">
+        <header class="card-header">
+            <p class="card-header-title">
+                <span class="icon"><i class="mdi mdi-account-multiple"></i></span>
+                @Localizer["advertisements"]
+            </p>
+            <a asp-page="/Advertisements" class="card-header-icon">
+                <span class="icon"><i class="mdi mdi-reload"></i></span>
+            </a>
+        </header>
+        <div class="card-content">
+            <div class="table-container">
+
+                <table class="table is-fullwidth is-striped is-hoverable is-sortable is-bordered">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>@Localizer["image"]</th>
+                            <th>@Localizer["advertisement"]</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            bool isArabic = Model.IsCurrentLanguage(Const.Application.ArabicLanguage);
+
+                            bool canEdit = Model.Admin.CanWrite(Admin.AdvertisementsPermission);
+                            bool canDelete = Model.Admin.CanDelete(Admin.AdvertisementsPermission);
+
+                            for (int i = 0; i < Model.Advertisements.Count; i++)
+                            {
+                                var advertisement = Model.Advertisements[i];
+                                <tr>
+                                    <td>@advertisement.Position</td>
+                                    <td>
+                                        <img src="@advertisement.Image" width="96" height="96" />
+                                    </td>
+                                    @if (advertisement.AdvertisementType == AdvertisementType.Link)
+                                    {
+                                        <td><a href="@advertisement.Link" target="_blank">@advertisement.Link</a></td>
+                                    }
+                                    else
+                                    {
+                                        <td><a asp-page="/Stores/Branches" asp-route-id="@advertisement.StoreId" target="_blank">@(isArabic ? advertisement.Store?.ArabicName : advertisement.Store?.EnglishName)</a></td>
+                                    }
+                                    <td>
+                                        <div class="buttons is-right">
+                                            @if (canEdit)
+                                            {
+                                                <a class="button is-success edit-advertisement-button" data-id="@advertisement.Id">
+                                                    @Localizer["edit"]
+                                                </a>
+                                            }
+                                            @if (canDelete)
+                                            {
+                                                <a class="button is-danger delete-advertisement-button" data-id="@advertisement.Id">
+                                                    @Localizer["delete"]
+                                                </a>
+                                            }
+                                        </div>
+                                    </td>
+                                    <td style="display: none;">
+                                        <div id="@advertisement.Id" data-position="@advertisement.Position" data-advertisement-type="@advertisement.AdvertisementType"
+                                             data-store-id="@advertisement.StoreId" data-link="@advertisement.Link"
+                                             data-image="@advertisement.Image"></div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+@{
+    var advertisementTypes = new[] {
+        new { Value = HumHum.Backend.DataModels.AdvertisementType.Link, Text = Localizer["webPageLink"] },
+        new { Value = HumHum.Backend.DataModels.AdvertisementType.Store, Text = Localizer["storeAdvertisement"] },
+    };
+}
+@if (canAdd)
+{
+    <!-- Add Dialog Start -->
+    <div id="add-advertisement-dialog" class="modal">
+        <div class="modal-background jb-modal-close"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">@Localizer["addAdvertisement"]</p>
+                <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+            </header>
+            <form id="add-advertisement-form" method="post" enctype="multipart/form-data" asp-page-handler="Add" data-ajax="true" data-ajax-method="post" data-ajax-begin="onBegin" data-ajax-success="onAddSuccess" data-ajax-failure="onFailure" data-ajax-complete="onComplete">
+                <section class="modal-card-body">
+                    <div class="content has-text-danger validation-summary-errors"></div>
+                    <div class="field">
+                        <div class="control mb-5">
+                            <figure class="image">
+                                <img class="add-advertisement-image" width="96" height="96" src="/images/black-logo.png" />
+                            </figure>
+                            <input id="add-advertisement-image-input" asp-for="AddAdvertisementViewModel.Image" type="file" style="display: none;" accept=".png, .jpg, .jpeg, .svg" />
+                            <span asp-validation-for="AddAdvertisementViewModel.Image" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["position"]</label>
+                            <input class="input" type="number" asp-for="AddAdvertisementViewModel.Position" required min="1" />
+                            <span asp-validation-for="AddAdvertisementViewModel.Position" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["advertisementType"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="AddAdvertisementViewModel.AdvertisementType" asp-items="@(new SelectList(advertisementTypes, "Value", "Text"))" required>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["link"]</label>
+                        <div class="control">
+                            <input class="input" type="url" asp-for="AddAdvertisementViewModel.Link" />
+                            <span asp-validation-for="AddAdvertisementViewModel.Link" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="AddAdvertisementViewModel.StoreId">
+                                </select>
+                            </div>
+                            <span asp-validation-for="AddAdvertisementViewModel.StoreId" class="help is-danger"></span>
+                        </div>
+                    </div>
+                </section>
+                <footer class="modal-card-foot">
+                    <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                    <button class="button is-primary jb-modal-save" type="submit">@Localizer["save"]</button>
+                </footer>
+            </form>
+        </div>
+        <button class="modal-close is-large" aria-label="close"></button>
+    </div>
+    <!-- Add Dialog End -->
+}
+@if (canEdit)
+{
+    <!-- Edit Dialog Start -->
+    <div id="edit-advertisement-dialog" class="modal">
+        <div class="modal-background jb-modal-close"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">@Localizer["editAdvertisement"]</p>
+                <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+            </header>
+            <form id="edit-advertisement-form" method="post" enctype="multipart/form-data" asp-page-handler="Edit" data-ajax="true" data-ajax-method="post" data-ajax-begin="onBegin" data-ajax-success="onEditSuccess" data-ajax-failure="onFailure" data-ajax-complete="onComplete">
+                <section class="modal-card-body">
+                    <div class="content has-text-danger validation-summary-errors"></div>
+                    <input asp-for="EditAdvertisementViewModel.Id" type="hidden" />
+                    <input asp-for="EditAdvertisementViewModel.ImageUrl" type="hidden" />
+                    <div class="field">
+                        <div class="control mb-5">
+                            <figure class="image">
+                                <img class="edit-advertisement-image" width="96" height="96" src="/images/black-logo.png" />
+                            </figure>
+                            <input id="edit-advertisement-image-input" asp-for="EditAdvertisementViewModel.Image" type="file" style="display: none;" accept=".png, .jpg, .jpeg, .svg" />
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["position"]</label>
+                            <input class="input" type="number" asp-for="EditAdvertisementViewModel.Position" required min="1" />
+                            <span asp-validation-for="EditAdvertisementViewModel.Position" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["advertisementType"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="EditAdvertisementViewModel.AdvertisementType" asp-items="@(new SelectList(advertisementTypes, "Value", "Text"))" required>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["link"]</label>
+                        <div class="control">
+                            <input class="input" type="url" asp-for="EditAdvertisementViewModel.Link" />
+                            <span asp-validation-for="EditAdvertisementViewModel.Link" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="EditAdvertisementViewModel.StoreId">
+                                </select>
+                            </div>
+                            <span asp-validation-for="EditAdvertisementViewModel.StoreId" class="help is-danger"></span>
+                        </div>
+                    </div>
+                </section>
+                <footer class="modal-card-foot">
+                    <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                    <button class="button is-primary jb-modal-save" type="submit">@Localizer["save"]</button>
+                </footer>
+            </form>
+        </div>
+        <button class="modal-close is-large jb-modal-close" aria-label="close"></button>
+    </div>
+    <!-- Edit Dialogs End -->
+}
+@if (canDelete)
+{
+    <!-- Delete Dialog Start -->
+    <div id="delete-advertisement-dialog" class="modal">
+        <div class="modal-background jb-modal-close"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">@Localizer["confirmDelete"]</p>
+                <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+            </header>
+            <section class="modal-card-body">
+                <p>@Localizer["confirmDeleteAdvertisement"]</p>
+            </section>
+            <footer class="modal-card-foot">
+                <form method="post" asp-page-handler="Delete">
+                    <input name="Id" type="hidden" />
+                    <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                    <button class="button is-danger jb-modal-close confirm-delete-advertisement-button" type="submit">@Localizer["delete"]</button>
+                </form>
+            </footer>
+        </div>
+        <button class="modal-close is-large jb-modal-close" aria-label="close"></button>
+    </div>
+    <!-- Delete Dialog End -->
+}
+@section FooterScripts{
+    <script>
+        var placeholderString = '@Html.Raw(Localizer["store"])';
+    </script>
+
+    <app-script area="admins" name="advertisements"></app-script>
+}

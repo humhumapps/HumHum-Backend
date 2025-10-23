@@ -1,0 +1,75 @@
+﻿namespace HumHum.Backend.Misc
+{
+    public static class LoggingEvents
+    {
+        public const int Unknown = 1000;
+        public const int ServerStarted = 999;
+        public const int ServerShutdown = 998;
+        public const int DatabaseIsDown = 997;
+        public const int DatabaseRepository = 996;
+        public const int ComplexQueriesRepository = 995;
+        public const int DeletionTransactionsRepository = 994;
+        public const int CreateMongoIndex = 993;
+        public const int CreateMongoCollection = 992;
+        public const int ConnectToRedisDatabase = 991;
+        public const int SendEmail = 990;
+        public const int GenerateRandomSerial = 989;
+        public const int GenerateSecureToken = 988;
+        public const int HashSHA512 = 987;
+        public const int CreateStorageContainer = 986;
+        public const int StoreFileInContainer = 985;
+        public const int DeleteFileFromContainer = 984;
+        public const int DeleteFilesFromContainer = 983;
+        public const int SendSMS = 982;
+        public const int SendNotification = 981;
+        public const int SetSettingsValue = 980;
+        public const int GetSettingsValue = 979;
+        public const int DispatchRecurringJob = 978;
+        public const int CancelRecurringJob = 977;
+        public const int ValidateGoogleReCaptcha = 976;
+        public const int ReverseGeocode = 975;
+        public const int GeoDistance = 974;
+        public const int GeoRoute = 973;
+        public const int GeoServiceRequest = 972;
+        public const int UseCoupon = 971;
+        public const int UseWalletCredit = 970;
+        public const int CalculateRequestFees = 969;
+        public const int CalculateCaptainFees = 968;
+        public const int CalculateStoreFees = 967;
+        public const int DispatchOrder = 966;
+        public const int OrdersTransactionalRepository = 965;
+        public const int TransactionsRepository = 964;
+        public const int NotifyClientChatMessage = 963;
+        public const int NotifyCaptainChatMessage = 962;
+        public const int NotifyAdminsCaptainChatMessage = 961;
+        public const int NotifyEmployeesCaptainChatMessage = 960;
+        public const int NotifyAdminsClientChatMessage = 959;
+        public const int NotifyEmployeesClientChatMessage = 958;
+        public const int NotifyAdminsEmployeeChatMessage = 957;
+        public const int NotifyUserNewSupportMessage = 956;
+        public const int SupportChatsRepository = 955;
+        public const int StoresRepository = 954;
+        public const int STCPayPayoutService = 953;
+        public const int UrwayPaymentApiService = 952;
+        public const int HashSHA256 = 951;
+        public const int NotificationStorageService = 950;
+        public const int CaptainsAccountsService = 949;
+        public const int BranchesRepository = 948;
+        public const int ApplyOffer = 947;
+        public const int ClientRefundService = 946;
+        public const int StorageService = 945;
+        public const int ClientsAccountsService = 944;
+        public const int ImportProductsService = 943;
+        public const int ReportsService = 942;
+        public const int CaptainsAvailabilityService = 941;
+        public const int TransportGeneralAuthorityService = 940;
+        public const int OrdersRatingsRepository = 939;
+        public const int CITCService = 938;
+        public const int EssalyService = 937;
+        public const int BranchesProductsAvailabilityService = 936;
+        public const int GrubtechBranchesRepository = 935;
+        public const int GrubtechApiService = 934;
+        public const int TelegramAPiService = 933;
+        public const int FoodicsApiService = 932;
+    }
+}

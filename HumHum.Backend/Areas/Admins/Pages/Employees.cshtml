@@ -1,0 +1,753 @@
+﻿@page
+@model HumHum.Backend.Areas.Admins.Pages.EmployeesModel
+@section Styles {
+    <stylesheet area="admins" name="employees" />
+}
+@section Scripts {
+    <script src="/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script src="/lib/jquery-unobtrusive-ajax/jquery.unobtrusive-ajax.min.js"></script>
+    <script src="/lib/moment-js/moment.min.js"></script>
+
+    <app-script area="admins" name="employees"></app-script>
+}
+@{
+    ViewData["Title"] = Localizer["employees"];
+    var adminPanelViwModel = new AdminPanelViewModel() { Admin = Model.Admin };
+}
+<partial name="Shared/_AdminPanel.cshtml" model="adminPanelViwModel" />
+<section class="section is-title-bar">
+    <div class="level">
+        <div class="level-left">
+            <div class="level-item">
+                <ul>
+                    <li><a asp-page="/Index">@Localizer["dashboard"]</a></li>
+                    <li><a asp-page="/Employees">@Localizer["employees"]</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="hero is-hero-bar">
+    <div class="hero-body">
+        <div class="level">
+            <div class="level-left">
+                <div class="level-item">
+                    <h1 class="title">
+                        @Localizer["dashboard"]
+                    </h1>
+                </div>
+            </div>
+            @{
+                bool canAdd = Model.Admin.CanAdd(Admin.EmployeesPermission);
+            }
+            @if (canAdd)
+            {
+                <div class="level-right">
+                    <div class="level-item">
+                        <div class="buttons is-right">
+                            <a id="new-button" class="button is-medium is-primary">
+                                <span class="icon">
+                                    <i class="mdi mdi-plus"></i>
+                                </span>
+                                <span>@Localizer["new"]</span>
+                            </a>
+                            <a id="export-button" class="button is-medium is-link" type="button" asp-page-handler="ExportEmployees">
+                                <span class="icon">
+                                    <i class="mdi mdi-microsoft-excel"></i>
+                                </span>
+                                <span>@Localizer["export"]</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+<section class="section is-main-section">
+    <div class="card has-table has-mobile-sort-spaced">
+        <header class="card-header">
+            <p class="card-header-title">
+                <span class="icon"><i class="mdi mdi-account-multiple"></i></span>
+                @Localizer["employees"]
+            </p>
+            <a asp-page="/Employees" class="card-header-icon">
+                <span class="icon"><i class="mdi mdi-reload"></i></span>
+            </a>
+        </header>
+        <div class="card-content">
+            <div class="table-container">
+                <table class="table is-fullwidth is-striped is-hoverable is-sortable is-bordered">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th></th>
+                            <th>@Localizer["name"]</th>
+                            <th>@Localizer["mobileNumber"]</th>
+                            <th>@Localizer["email"]</th>
+                            <th>@Localizer["status"]</th>
+                            <th>@Localizer["deviceType"]</th>
+                            <th>@Localizer["branches"]</th>
+                            <th>@Localizer["additionDate"]</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            bool isArabic = Model.IsCurrentLanguage(Const.Application.ArabicLanguage);
+
+                            bool canEdit = Model.Admin.CanWrite(Admin.EmployeesPermission);
+                            bool canDelete = Model.Admin.CanDelete(Admin.EmployeesPermission);
+
+                            for (int i = 0; i < Model.Employees.Count; i++)
+                            {
+                                var employee = Model.Employees[i];
+
+                                string status, statusColorClass;
+
+                                if (employee.Uid != null)
+                                {
+                                    status = Localizer["signedIn"].Value;
+                                    statusColorClass = "has-text-success";
+                                }
+                                else
+                                {
+                                    status = Localizer["signedOut"].Value;
+                                    statusColorClass = "has-text-danger";
+                                }
+                                <tr>
+                                    <td>@(i + 1)</td>
+                                    <td>
+                                        <img src="@employee.ProfilePhoto" width="72" height="72" />
+                                    </td>
+                                    <td>@employee.Name</td>
+                                    <td dir="ltr">@employee.MobileNumber</td>
+                                    <td>@employee.Email</td>
+                                    <td class="@statusColorClass has-text-weight-bold is-size-5">@status</td>
+                                    <td>@(Localizer[employee.DeviceType == DeviceType.Android ? "android" : "iOS"])</td>
+                                    @{
+                                        string branches = string.Join("\n", employee.Branches.Select(b =>
+                                        {
+                                            var store = employee.Stores.FirstOrDefault(s => s.Id == b.StoreId);
+                                            return $"{(isArabic ? store?.ArabicName : store?.EnglishName ?? "")} - {b?.Address ?? ""}";
+                                        }));
+                                    }
+                                    <td>@branches</td>
+                                    <td data-utc-time="@employee.Id.CreationTime.ToString("o", CultureInfo.InvariantCulture)"></td>
+                                    <td>
+                                        <div class="buttons is-right">
+                                            @if (canEdit)
+                                            {
+                                                <a class="button is-success edit-employee-button" data-id="@employee.Id">
+                                                    @Localizer["edit"]
+                                                </a>
+                                            }
+                                            @if (canDelete)
+                                            {
+                                                <a class="button is-danger delete-employee-button" data-id="@employee.Id">
+                                                    @Localizer["delete"]
+                                                </a>
+                                            }
+                                        </div>
+                                    </td>
+                                    <td style="display: none;">
+                                        <div id="@employee.Id" data-username="@employee.Username" data-name="@employee.Name" data-mobile-number="@employee.MobileNumber"
+                                             data-email="@employee.Email" data-permissions="@(await JsonConvertUtils.SerializeAsync(employee.Permissions))"
+                                             data-profile-photo-url="@employee.ProfilePhoto"></div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+@if (canAdd)
+{
+    <!-- Add Dialog Start -->
+    <div id="add-employee-dialog" class="modal">
+        <div class="modal-background jb-modal-close"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">@Localizer["addEmployee"]</p>
+                <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+            </header>
+            <form id="add-employee-form" method="post" enctype="multipart/form-data" asp-page-handler="Add" data-ajax="true" data-ajax-method="post" data-ajax-begin="onBegin" data-ajax-success="onAddSuccess" data-ajax-failure="onFailure" data-ajax-complete="onComplete">
+                <section class="modal-card-body">
+                    <div class="content has-text-danger validation-summary-errors"></div>
+                    <div class="field">
+                        <div class="control mb-5">
+                            <figure class="image">
+                                <img class="add-employee-profile-photo" width="96" height="96" src="/images/user.png" />
+                            </figure>
+                            <input id="add-employee-profile-photo-input" asp-for="AddEmployeeViewModel.ProfilePhoto" type="file" style="display: none;" accept=".png, .jpg, .jpeg" />
+                            <span asp-validation-for="AddEmployeeViewModel.ProfilePhoto" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["username"]</label>
+                        <div class="control mb-5">
+                            <input class="input" type="text" asp-for="AddEmployeeViewModel.Username">
+                            <span asp-validation-for="AddEmployeeViewModel.Username" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["password"]</label>
+                        <div class="control mb-5">
+                            <input class="input" type="password" asp-for="AddEmployeeViewModel.Password">
+                            <span asp-validation-for="AddEmployeeViewModel.Password" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["name"]</label>
+                        <div class="control mb-5">
+                            <input class="input" type="text" asp-for="AddEmployeeViewModel.Name">
+                            <span asp-validation-for="AddEmployeeViewModel.Name" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["mobileNumber"]</label>
+                        <div class="control mb-5">
+                            <input class="input has-text-left" type="tel" asp-for="AddEmployeeViewModel.MobileNumber" dir="ltr">
+                            <span asp-validation-for="AddEmployeeViewModel.MobileNumber" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["email"]</label>
+                        <div class="control mb-5">
+                            <input class="input" type="email" asp-for="AddEmployeeViewModel.Email">
+                            <span asp-validation-for="AddEmployeeViewModel.Email" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["permissions"]</label>
+                    </div>
+                    <div class="field is-grouped">
+                        <div class="control switch-control">
+                            <label class="switch is-rounded">
+                                <input type="checkbox" asp-for="AddEmployeeViewModel.CaptainsPermission.IsEnabled" data-permission="add-captains-permission">
+                                <span class="check"></span>
+                                <span class="control-label">@Localizer["captains"]</span>
+                            </label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="AddEmployeeViewModel.CaptainsPermission.ReadAccess" disabled data-permission-element="add-captains-permission">
+                            <label class="label" asp-for="AddEmployeeViewModel.CaptainsPermission.ReadAccess">@Localizer["readAccess"]</label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="AddEmployeeViewModel.CaptainsPermission.WriteAccess" disabled data-permission-element="add-captains-permission">
+                            <label class="label" asp-for="AddEmployeeViewModel.CaptainsPermission.WriteAccess">@Localizer["writeAccess"]</label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="AddEmployeeViewModel.CaptainsPermission.DeleteAccess" disabled data-permission-element="add-captains-permission">
+                            <label class="label" asp-for="AddEmployeeViewModel.CaptainsPermission.DeleteAccess">@Localizer["deleteAccess"]</label>
+                        </div>
+                    </div>
+                    <div class="field is-grouped">
+                        <div class="control switch-control">
+                            <label class="switch is-rounded">
+                                <input type="checkbox" asp-for="AddEmployeeViewModel.CaptainsTransactionsPermission.IsEnabled" data-permission="add-captains-transactions-permission">
+                                <span class="check"></span>
+                                <span class="control-label">@Localizer["captainsTransactions"]</span>
+                            </label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="AddEmployeeViewModel.CaptainsTransactionsPermission.ReadAccess" disabled data-permission-element="add-captains-transactions-permission">
+                            <label class="label" asp-for="AddEmployeeViewModel.CaptainsTransactionsPermission.ReadAccess">@Localizer["readAccess"]</label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="AddEmployeeViewModel.CaptainsTransactionsPermission.WriteAccess" disabled data-permission-element="add-captains-transactions-permission">
+                            <label class="label" asp-for="AddEmployeeViewModel.CaptainsTransactionsPermission.WriteAccess">@Localizer["writeAccess"]</label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="AddEmployeeViewModel.CaptainsTransactionsPermission.DeleteAccess" disabled data-permission-element="add-captains-transactions-permission">
+                            <label class="label" asp-for="AddEmployeeViewModel.CaptainsTransactionsPermission.DeleteAccess">@Localizer["deleteAccess"]</label>
+                        </div>
+                    </div>
+                    <div class="field is-grouped">
+                        <div class="control switch-control">
+                            <label class="switch is-rounded">
+                                <input type="checkbox" asp-for="AddEmployeeViewModel.ClientsPermission.IsEnabled" data-permission="add-clients-permission">
+                                <span class="check"></span>
+                                <span class="control-label">@Localizer["clients"]</span>
+                            </label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="AddEmployeeViewModel.ClientsPermission.ReadAccess" disabled data-permission-element="add-clients-permission">
+                            <label class="label" asp-for="AddEmployeeViewModel.ClientsPermission.ReadAccess">@Localizer["readAccess"]</label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="AddEmployeeViewModel.ClientsPermission.WriteAccess" disabled data-permission-element="add-clients-permission">
+                            <label class="label" asp-for="AddEmployeeViewModel.ClientsPermission.WriteAccess">@Localizer["writeAccess"]</label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="AddEmployeeViewModel.ClientsPermission.DeleteAccess" disabled data-permission-element="add-clients-permission">
+                            <label class="label" asp-for="AddEmployeeViewModel.ClientsPermission.DeleteAccess">@Localizer["deleteAccess"]</label>
+                        </div>
+                    </div>
+                    <div class="field is-grouped">
+                        <div class="control switch-control">
+                            <label class="switch is-rounded">
+                                <input type="checkbox" asp-for="AddEmployeeViewModel.ClientsTransactionsPermission.IsEnabled" data-permission="add-clients-transactions-permission">
+                                <span class="check"></span>
+                                <span class="control-label">@Localizer["clientsTransactions"]</span>
+                            </label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="AddEmployeeViewModel.ClientsTransactionsPermission.ReadAccess" disabled data-permission-element="add-clients-transactions-permission">
+                            <label class="label" asp-for="AddEmployeeViewModel.ClientsTransactionsPermission.ReadAccess">@Localizer["readAccess"]</label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="AddEmployeeViewModel.ClientsTransactionsPermission.WriteAccess" disabled data-permission-element="add-clients-transactions-permission">
+                            <label class="label" asp-for="AddEmployeeViewModel.ClientsTransactionsPermission.WriteAccess">@Localizer["writeAccess"]</label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="AddEmployeeViewModel.ClientsTransactionsPermission.DeleteAccess" disabled data-permission-element="add-clients-transactions-permission">
+                            <label class="label" asp-for="AddEmployeeViewModel.ClientsTransactionsPermission.DeleteAccess">@Localizer["deleteAccess"]</label>
+                        </div>
+                    </div>
+                    <div class="field is-grouped">
+                        <div class="control switch-control">
+                            <label class="switch is-rounded">
+                                <input type="checkbox" asp-for="AddEmployeeViewModel.StoresPermission.IsEnabled" data-permission="add-stores-permission">
+                                <span class="check"></span>
+                                <span class="control-label">@Localizer["stores"]</span>
+                            </label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="AddEmployeeViewModel.StoresPermission.ReadAccess" disabled data-permission-element="add-stores-permission">
+                            <label class="label" asp-for="AddEmployeeViewModel.StoresPermission.ReadAccess">@Localizer["readAccess"]</label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="AddEmployeeViewModel.StoresPermission.WriteAccess" disabled data-permission-element="add-stores-permission">
+                            <label class="label" asp-for="AddEmployeeViewModel.StoresPermission.WriteAccess">@Localizer["writeAccess"]</label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="AddEmployeeViewModel.StoresPermission.DeleteAccess" disabled data-permission-element="add-stores-permission">
+                            <label class="label" asp-for="AddEmployeeViewModel.StoresPermission.DeleteAccess">@Localizer["deleteAccess"]</label>
+                        </div>
+                    </div>
+                    <div class="field is-grouped">
+                        <div class="control switch-control">
+                            <label class="switch is-rounded">
+                                <input type="checkbox" asp-for="AddEmployeeViewModel.BranchesPermission.IsEnabled" data-permission="add-branches-permission">
+                                <span class="check"></span>
+                                <span class="control-label">@Localizer["branches"]</span>
+                            </label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="AddEmployeeViewModel.BranchesPermission.ReadAccess" disabled data-permission-element="add-branches-permission">
+                            <label class="label" asp-for="AddEmployeeViewModel.BranchesPermission.ReadAccess">@Localizer["readAccess"]</label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="AddEmployeeViewModel.BranchesPermission.WriteAccess" disabled data-permission-element="add-branches-permission">
+                            <label class="label" asp-for="AddEmployeeViewModel.BranchesPermission.WriteAccess">@Localizer["writeAccess"]</label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="AddEmployeeViewModel.BranchesPermission.DeleteAccess" disabled data-permission-element="add-branches-permission">
+                            <label class="label" asp-for="AddEmployeeViewModel.BranchesPermission.DeleteAccess">@Localizer["deleteAccess"]</label>
+                        </div>
+                    </div>
+                    <div class="field is-grouped">
+                        <div class="control switch-control">
+                            <label class="switch is-rounded">
+                                <input type="checkbox" asp-for="AddEmployeeViewModel.StoresTransactionsPermission.IsEnabled" data-permission="add-stores-transactions-permission">
+                                <span class="check"></span>
+                                <span class="control-label">@Localizer["storesTransactions"]</span>
+                            </label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="AddEmployeeViewModel.StoresTransactionsPermission.ReadAccess" disabled data-permission-element="add-stores-transactions-permission">
+                            <label class="label" asp-for="AddEmployeeViewModel.StoresTransactionsPermission.ReadAccess">@Localizer["readAccess"]</label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="AddEmployeeViewModel.StoresTransactionsPermission.WriteAccess" disabled data-permission-element="add-stores-transactions-permission">
+                            <label class="label" asp-for="AddEmployeeViewModel.StoresTransactionsPermission.WriteAccess">@Localizer["writeAccess"]</label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="AddEmployeeViewModel.StoresTransactionsPermission.DeleteAccess" disabled data-permission-element="add-stores-transactions-permission">
+                            <label class="label" asp-for="AddEmployeeViewModel.StoresTransactionsPermission.DeleteAccess">@Localizer["deleteAccess"]</label>
+                        </div>
+                    </div>
+                    <div class="field is-grouped">
+                        <div class="control switch-control">
+                            <label class="switch is-rounded">
+                                <input type="checkbox" asp-for="AddEmployeeViewModel.OrdersPermission.IsEnabled" data-permission="add-orders-permission">
+                                <span class="check"></span>
+                                <span class="control-label">@Localizer["orders"]</span>
+                            </label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="AddEmployeeViewModel.OrdersPermission.ReadAccess" disabled data-permission-element="add-orders-permission">
+                            <label class="label" asp-for="AddEmployeeViewModel.OrdersPermission.ReadAccess">@Localizer["readAccess"]</label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="AddEmployeeViewModel.OrdersPermission.WriteAccess" disabled data-permission-element="add-orders-permission">
+                            <label class="label" asp-for="AddEmployeeViewModel.OrdersPermission.WriteAccess">@Localizer["writeAccess"]</label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="AddEmployeeViewModel.OrdersPermission.DeleteAccess" disabled data-permission-element="add-orders-permission">
+                            <label class="label" asp-for="AddEmployeeViewModel.OrdersPermission.DeleteAccess">@Localizer["deleteAccess"]</label>
+                        </div>
+                    </div>
+                    <div class="field is-grouped">
+                        <div class="control switch-control">
+                            <label class="switch is-rounded">
+                                <input type="checkbox" asp-for="AddEmployeeViewModel.CaptainsTechnicalSupportPermission.IsEnabled" data-permission="add-captains-technical-support-permission">
+                                <span class="check"></span>
+                                <span class="control-label">@Localizer["captainsTechnicalSupport"]</span>
+                            </label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="AddEmployeeViewModel.CaptainsTechnicalSupportPermission.ReadAccess" disabled data-permission-element="add-captains-technical-support-permission">
+                            <label class="label" asp-for="AddEmployeeViewModel.CaptainsTechnicalSupportPermission.ReadAccess">@Localizer["readAccess"]</label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="AddEmployeeViewModel.CaptainsTechnicalSupportPermission.WriteAccess" disabled data-permission-element="add-captains-technical-support-permission">
+                            <label class="label" asp-for="AddEmployeeViewModel.CaptainsTechnicalSupportPermission.WriteAccess">@Localizer["writeAccess"]</label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="AddEmployeeViewModel.CaptainsTechnicalSupportPermission.DeleteAccess" disabled data-permission-element="add-captains-technical-support-permission">
+                            <label class="label" asp-for="AddEmployeeViewModel.CaptainsTechnicalSupportPermission.DeleteAccess">@Localizer["deleteAccess"]</label>
+                        </div>
+                    </div>
+                    <div class="field is-grouped">
+                        <div class="control switch-control">
+                            <label class="switch is-rounded">
+                                <input type="checkbox" asp-for="AddEmployeeViewModel.ClientsTechnicalSupportPermission.IsEnabled" data-permission="add-clients-technical-support-permission">
+                                <span class="check"></span>
+                                <span class="control-label">@Localizer["clientsTechnicalSupport"]</span>
+                            </label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="AddEmployeeViewModel.ClientsTechnicalSupportPermission.ReadAccess" disabled data-permission-element="add-clients-technical-support-permission">
+                            <label class="label" asp-for="AddEmployeeViewModel.ClientsTechnicalSupportPermission.ReadAccess">@Localizer["readAccess"]</label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="AddEmployeeViewModel.ClientsTechnicalSupportPermission.WriteAccess" disabled data-permission-element="add-clients-technical-support-permission">
+                            <label class="label" asp-for="AddEmployeeViewModel.ClientsTechnicalSupportPermission.WriteAccess">@Localizer["writeAccess"]</label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="AddEmployeeViewModel.ClientsTechnicalSupportPermission.DeleteAccess" disabled data-permission-element="add-clients-technical-support-permission">
+                            <label class="label" asp-for="AddEmployeeViewModel.ClientsTechnicalSupportPermission.DeleteAccess">@Localizer["deleteAccess"]</label>
+                        </div>
+                    </div>
+                </section>
+                <footer class="modal-card-foot">
+                    <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                    <button class="button is-primary jb-modal-save" type="submit">@Localizer["save"]</button>
+                </footer>
+            </form>
+        </div>
+        <button class="modal-close is-large" aria-label="close"></button>
+    </div>
+    <!-- Add Dialog End -->
+}
+@if (canEdit)
+{
+    <!-- Edit Dialog Start -->
+    <div id="edit-employee-dialog" class="modal">
+        <div class="modal-background jb-modal-close"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">@Localizer["editEmployee"]</p>
+                <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+            </header>
+            <form id="edit-employee-form" method="post" enctype="multipart/form-data" asp-page-handler="Edit" data-ajax="true" data-ajax-method="post" data-ajax-begin="onBegin" data-ajax-success="onEditSuccess" data-ajax-failure="onFailure" data-ajax-complete="onComplete">
+                <section class="modal-card-body">
+                    <div class="content has-text-danger validation-summary-errors"></div>
+                    <input asp-for="EditEmployeeViewModel.Id" type="hidden" />
+                    <input asp-for="EditEmployeeViewModel.ProfilePhotoUrl" type="hidden" />
+                    <div class="field">
+                        <div class="control mb-5">
+                            <figure class="image">
+                                <img class="edit-employee-profile-photo" width="96" height="96" src="/images/user.png" />
+                            </figure>
+                            <input id="edit-employee-profile-photo-input" asp-for="EditEmployeeViewModel.ProfilePhoto" type="file" style="display: none;" accept=".png, .jpg, .jpeg" />
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["username"]</label>
+                        <div class="control mb-5">
+                            <input class="input" type="text" asp-for="EditEmployeeViewModel.Username">
+                            <span asp-validation-for="EditEmployeeViewModel.Username" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["changePassword"]</label>
+                        <div class="control mb-5">
+                            <input class="input" type="password" asp-for="EditEmployeeViewModel.Password">
+                            <span asp-validation-for="EditEmployeeViewModel.Password" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["name"]</label>
+                        <div class="control mb-5">
+                            <input class="input has-text-left" type="text" asp-for="EditEmployeeViewModel.Name" dir="ltr">
+                            <span asp-validation-for="EditEmployeeViewModel.Name" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["mobileNumber"]</label>
+                        <div class="control mb-5">
+                            <input class="input" type="tel" asp-for="EditEmployeeViewModel.MobileNumber">
+                            <span asp-validation-for="EditEmployeeViewModel.MobileNumber" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["email"]</label>
+                        <div class="control mb-5">
+                            <input class="input" type="email" asp-for="EditEmployeeViewModel.Email">
+                            <span asp-validation-for="EditEmployeeViewModel.Email" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["permissions"]</label>
+                    </div>
+                    <div class="field is-grouped">
+                        <div class="control switch-control">
+                            <label class="switch is-rounded">
+                                <input type="checkbox" asp-for="EditEmployeeViewModel.CaptainsPermission.IsEnabled" data-permission="edit-captains-permission">
+                                <span class="check"></span>
+                                <span class="control-label">@Localizer["captains"]</span>
+                            </label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="EditEmployeeViewModel.CaptainsPermission.ReadAccess" disabled data-permission-element="edit-captains-permission">
+                            <label class="label" asp-for="EditEmployeeViewModel.CaptainsPermission.ReadAccess">@Localizer["readAccess"]</label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="EditEmployeeViewModel.CaptainsPermission.WriteAccess" disabled data-permission-element="edit-captains-permission">
+                            <label class="label" asp-for="EditEmployeeViewModel.CaptainsPermission.WriteAccess">@Localizer["writeAccess"]</label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="EditEmployeeViewModel.CaptainsPermission.DeleteAccess" disabled data-permission-element="edit-captains-permission">
+                            <label class="label" asp-for="EditEmployeeViewModel.CaptainsPermission.DeleteAccess">@Localizer["deleteAccess"]</label>
+                        </div>
+                    </div>
+                    <div class="field is-grouped">
+                        <div class="control switch-control">
+                            <label class="switch is-rounded">
+                                <input type="checkbox" asp-for="EditEmployeeViewModel.CaptainsTransactionsPermission.IsEnabled" data-permission="edit-captains-transactions-permission">
+                                <span class="check"></span>
+                                <span class="control-label">@Localizer["captainsTransactions"]</span>
+                            </label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="EditEmployeeViewModel.CaptainsTransactionsPermission.ReadAccess" disabled data-permission-element="edit-captains-transactions-permission">
+                            <label class="label" asp-for="EditEmployeeViewModel.CaptainsTransactionsPermission.ReadAccess">@Localizer["readAccess"]</label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="EditEmployeeViewModel.CaptainsTransactionsPermission.WriteAccess" disabled data-permission-element="edit-captains-transactions-permission">
+                            <label class="label" asp-for="EditEmployeeViewModel.CaptainsTransactionsPermission.WriteAccess">@Localizer["writeAccess"]</label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="EditEmployeeViewModel.CaptainsTransactionsPermission.DeleteAccess" disabled data-permission-element="edit-captains-transactions-permission">
+                            <label class="label" asp-for="EditEmployeeViewModel.CaptainsTransactionsPermission.DeleteAccess">@Localizer["deleteAccess"]</label>
+                        </div>
+                    </div>
+                    <div class="field is-grouped">
+                        <div class="control switch-control">
+                            <label class="switch is-rounded">
+                                <input type="checkbox" asp-for="EditEmployeeViewModel.ClientsPermission.IsEnabled" data-permission="edit-clients-permission">
+                                <span class="check"></span>
+                                <span class="control-label">@Localizer["clients"]</span>
+                            </label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="EditEmployeeViewModel.ClientsPermission.ReadAccess" disabled data-permission-element="edit-clients-permission">
+                            <label class="label" asp-for="EditEmployeeViewModel.ClientsPermission.ReadAccess">@Localizer["readAccess"]</label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="EditEmployeeViewModel.ClientsPermission.WriteAccess" disabled data-permission-element="edit-clients-permission">
+                            <label class="label" asp-for="EditEmployeeViewModel.ClientsPermission.WriteAccess">@Localizer["writeAccess"]</label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="EditEmployeeViewModel.ClientsPermission.DeleteAccess" disabled data-permission-element="edit-clients-permission">
+                            <label class="label" asp-for="EditEmployeeViewModel.ClientsPermission.DeleteAccess">@Localizer["deleteAccess"]</label>
+                        </div>
+                    </div>
+                    <div class="field is-grouped">
+                        <div class="control switch-control">
+                            <label class="switch is-rounded">
+                                <input type="checkbox" asp-for="EditEmployeeViewModel.ClientsTransactionsPermission.IsEnabled" data-permission="add-clients-transactions-permission">
+                                <span class="check"></span>
+                                <span class="control-label">@Localizer["clientsTransactions"]</span>
+                            </label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="EditEmployeeViewModel.ClientsTransactionsPermission.ReadAccess" disabled data-permission-element="edit-clients-transactions-permission">
+                            <label class="label" asp-for="EditEmployeeViewModel.ClientsTransactionsPermission.ReadAccess">@Localizer["readAccess"]</label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="EditEmployeeViewModel.ClientsTransactionsPermission.WriteAccess" disabled data-permission-element="edit-clients-transactions-permission">
+                            <label class="label" asp-for="EditEmployeeViewModel.ClientsTransactionsPermission.WriteAccess">@Localizer["writeAccess"]</label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="EditEmployeeViewModel.ClientsTransactionsPermission.DeleteAccess" disabled data-permission-element="edit-clients-transactions-permission">
+                            <label class="label" asp-for="EditEmployeeViewModel.ClientsTransactionsPermission.DeleteAccess">@Localizer["deleteAccess"]</label>
+                        </div>
+                    </div>
+                    <div class="field is-grouped">
+                        <div class="control switch-control">
+                            <label class="switch is-rounded">
+                                <input type="checkbox" asp-for="EditEmployeeViewModel.StoresPermission.IsEnabled" data-permission="edit-stores-permission">
+                                <span class="check"></span>
+                                <span class="control-label">@Localizer["stores"]</span>
+                            </label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="EditEmployeeViewModel.StoresPermission.ReadAccess" disabled data-permission-element="edit-stores-permission">
+                            <label class="label" asp-for="EditEmployeeViewModel.StoresPermission.ReadAccess">@Localizer["readAccess"]</label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="EditEmployeeViewModel.StoresPermission.WriteAccess" disabled data-permission-element="edit-stores-permission">
+                            <label class="label" asp-for="EditEmployeeViewModel.StoresPermission.WriteAccess">@Localizer["writeAccess"]</label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="EditEmployeeViewModel.StoresPermission.DeleteAccess" disabled data-permission-element="edit-stores-permission">
+                            <label class="label" asp-for="EditEmployeeViewModel.StoresPermission.DeleteAccess">@Localizer["deleteAccess"]</label>
+                        </div>
+                    </div>
+                    <div class="field is-grouped">
+                        <div class="control switch-control">
+                            <label class="switch is-rounded">
+                                <input type="checkbox" asp-for="EditEmployeeViewModel.BranchesPermission.IsEnabled" data-permission="edit-branches-permission">
+                                <span class="check"></span>
+                                <span class="control-label">@Localizer["branches"]</span>
+                            </label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="EditEmployeeViewModel.BranchesPermission.ReadAccess" disabled data-permission-element="edit-branches-permission">
+                            <label class="label" asp-for="EditEmployeeViewModel.BranchesPermission.ReadAccess">@Localizer["readAccess"]</label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="EditEmployeeViewModel.BranchesPermission.WriteAccess" disabled data-permission-element="edit-branches-permission">
+                            <label class="label" asp-for="EditEmployeeViewModel.BranchesPermission.WriteAccess">@Localizer["writeAccess"]</label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="EditEmployeeViewModel.BranchesPermission.DeleteAccess" disabled data-permission-element="edit-branches-permission">
+                            <label class="label" asp-for="EditEmployeeViewModel.BranchesPermission.DeleteAccess">@Localizer["deleteAccess"]</label>
+                        </div>
+                    </div>
+                    <div class="field is-grouped">
+                        <div class="control switch-control">
+                            <label class="switch is-rounded">
+                                <input type="checkbox" asp-for="EditEmployeeViewModel.StoresTransactionsPermission.IsEnabled" data-permission="edit-stores-transactions-permission">
+                                <span class="check"></span>
+                                <span class="control-label">@Localizer["storesTransactions"]</span>
+                            </label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="EditEmployeeViewModel.StoresTransactionsPermission.ReadAccess" disabled data-permission-element="edit-stores-transactions-permission">
+                            <label class="label" asp-for="EditEmployeeViewModel.StoresTransactionsPermission.ReadAccess">@Localizer["readAccess"]</label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="EditEmployeeViewModel.StoresTransactionsPermission.WriteAccess" disabled data-permission-element="edit-stores-transactions-permission">
+                            <label class="label" asp-for="EditEmployeeViewModel.StoresTransactionsPermission.WriteAccess">@Localizer["writeAccess"]</label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="EditEmployeeViewModel.StoresTransactionsPermission.DeleteAccess" disabled data-permission-element="edit-stores-transactions-permission">
+                            <label class="label" asp-for="EditEmployeeViewModel.StoresTransactionsPermission.DeleteAccess">@Localizer["deleteAccess"]</label>
+                        </div>
+                    </div>
+                    <div class="field is-grouped">
+                        <div class="control switch-control">
+                            <label class="switch is-rounded">
+                                <input type="checkbox" asp-for="EditEmployeeViewModel.OrdersPermission.IsEnabled" data-permission="edit-orders-permission">
+                                <span class="check"></span>
+                                <span class="control-label">@Localizer["orders"]</span>
+                            </label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="EditEmployeeViewModel.OrdersPermission.ReadAccess" disabled data-permission-element="edit-orders-permission">
+                            <label class="label" asp-for="EditEmployeeViewModel.OrdersPermission.ReadAccess">@Localizer["readAccess"]</label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="EditEmployeeViewModel.OrdersPermission.WriteAccess" disabled data-permission-element="edit-orders-permission">
+                            <label class="label" asp-for="EditEmployeeViewModel.OrdersPermission.WriteAccess">@Localizer["writeAccess"]</label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="EditEmployeeViewModel.OrdersPermission.DeleteAccess" disabled data-permission-element="edit-orders-permission">
+                            <label class="label" asp-for="EditEmployeeViewModel.OrdersPermission.DeleteAccess">@Localizer["deleteAccess"]</label>
+                        </div>
+                    </div>
+                    <div class="field is-grouped">
+                        <div class="control switch-control">
+                            <label class="switch is-rounded">
+                                <input type="checkbox" asp-for="EditEmployeeViewModel.CaptainsTechnicalSupportPermission.IsEnabled" data-permission="edit-captains-technical-support-permission">
+                                <span class="check"></span>
+                                <span class="control-label">@Localizer["captainsTechnicalSupport"]</span>
+                            </label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="EditEmployeeViewModel.CaptainsTechnicalSupportPermission.ReadAccess" disabled data-permission-element="edit-captains-technical-support-permission">
+                            <label class="label" asp-for="EditEmployeeViewModel.CaptainsTechnicalSupportPermission.ReadAccess">@Localizer["readAccess"]</label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="EditEmployeeViewModel.CaptainsTechnicalSupportPermission.WriteAccess" disabled data-permission-element="edit-captains-technical-support-permission">
+                            <label class="label" asp-for="EditEmployeeViewModel.CaptainsTechnicalSupportPermission.WriteAccess">@Localizer["writeAccess"]</label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="EditEmployeeViewModel.CaptainsTechnicalSupportPermission.DeleteAccess" disabled data-permission-element="edit-captains-technical-support-permission">
+                            <label class="label" asp-for="EditEmployeeViewModel.CaptainsTechnicalSupportPermission.DeleteAccess">@Localizer["deleteAccess"]</label>
+                        </div>
+                    </div>
+                    <div class="field is-grouped">
+                        <div class="control switch-control">
+                            <label class="switch is-rounded">
+                                <input type="checkbox" asp-for="EditEmployeeViewModel.ClientsTechnicalSupportPermission.IsEnabled" data-permission="edit-clients-technical-support-permission">
+                                <span class="check"></span>
+                                <span class="control-label">@Localizer["clientsTechnicalSupport"]</span>
+                            </label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="EditEmployeeViewModel.ClientsTechnicalSupportPermission.ReadAccess" disabled data-permission-element="edit-clients-technical-support-permission">
+                            <label class="label" asp-for="EditEmployeeViewModel.ClientsTechnicalSupportPermission.ReadAccess">@Localizer["readAccess"]</label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="EditEmployeeViewModel.ClientsTechnicalSupportPermission.WriteAccess" disabled data-permission-element="edit-clients-technical-support-permission">
+                            <label class="label" asp-for="EditEmployeeViewModel.ClientsTechnicalSupportPermission.WriteAccess">@Localizer["writeAccess"]</label>
+                        </div>
+                        <div class="control">
+                            <input class="is-checkradio" type="checkbox" asp-for="EditEmployeeViewModel.ClientsTechnicalSupportPermission.DeleteAccess" disabled data-permission-element="edit-clients-technical-support-permission">
+                            <label class="label" asp-for="EditEmployeeViewModel.ClientsTechnicalSupportPermission.DeleteAccess">@Localizer["deleteAccess"]</label>
+                        </div>
+                    </div>
+                </section>
+                <footer class="modal-card-foot">
+                    <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                    <button class="button is-primary jb-modal-save" type="submit">@Localizer["save"]</button>
+                </footer>
+            </form>
+        </div>
+        <button class="modal-close is-large jb-modal-close" aria-label="close"></button>
+    </div>
+    <!-- Edit Dialogs End -->
+}
+@if (canDelete)
+{
+    <!-- Delete Dialog Start -->
+    <div id="delete-employee-dialog" class="modal">
+        <div class="modal-background jb-modal-close"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">@Localizer["confirmDelete"]</p>
+                <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+            </header>
+            <section class="modal-card-body">
+                <p>@Localizer["confirmDeleteEmployee"] <b id="deleted-employee-name"></b></p>
+            </section>
+            <footer class="modal-card-foot">
+                <form method="post" asp-page-handler="Delete">
+                    <input name="Id" type="hidden" />
+                    <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                    <button class="button is-danger jb-modal-close confirm-delete-employee-button" type="submit">@Localizer["delete"]</button>
+                </form>
+            </footer>
+        </div>
+        <button class="modal-close is-large jb-modal-close" aria-label="close"></button>
+    </div>
+}

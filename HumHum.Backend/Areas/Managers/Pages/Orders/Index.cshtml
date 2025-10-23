@@ -1,0 +1,364 @@
+﻿@page
+@model HumHum.Backend.Areas.Managers.Pages.Orders.IndexModel
+@section Styles {
+    <stylesheet area="managers/orders" name="index" />
+}
+@section Scripts {
+    <script src="/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script src="/lib/jquery-unobtrusive-ajax/jquery.unobtrusive-ajax.min.js"></script>
+    <script src="/lib/moment-js/moment.min.js"></script>
+
+    <app-script area="managers/orders" name="index"></app-script>
+}
+@{
+    ViewData["Title"] = Localizer["orders"];
+    var managerPanelViwModel = new ManagerPanelViewModel() { Manager = Model.Manager };
+}
+<partial name="../Shared/_ManagerPanel.cshtml" model="managerPanelViwModel" />
+<section class="section is-title-bar">
+    <div class="level">
+        <div class="level-left">
+            <div class="level-item">
+                <ul>
+                    <li><a asp-page="/Index">@Localizer["dashboard"]</a></li>
+                    <li><a asp-page="/Orders/Index">@Localizer["orders"]</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="hero is-hero-bar">
+    <div class="hero-body">
+        <div class="level">
+            <div class="level-left">
+                <div class="level-item">
+                    <h1 class="title">
+                        @Localizer["dashboard"]
+                    </h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="section is-main-section">
+    <div class="card has-table has-mobile-sort-spaced">
+        <form method="get">
+            <input asp-for="@Model.ClientId" type="hidden" />
+            <input asp-for="@Model.CaptainId" type="hidden" />
+            <div class="level table-header">
+                <div class="level-left">
+                    <div class="level-item">
+                        <div class="select">
+                            <select id="page-size-select" name="pageSize" asp-items="@(new SelectList(new int[] { 10, 25, 50, 100 }, Model.PageSize))">
+                            </select>
+                        </div>
+                    </div>
+                    <div class="level-item">
+                        <label>@Localizer["orderStatus"]</label>
+                        <div class="select">
+                            @{
+                                var orderStatusValues = new[] {
+                            new { Value = "all", Text =  Localizer["all"]},
+                            new { Value = "notAcceptedOrders", Text =  Localizer["notAcceptedOrders"]},
+                            new { Value = "pendingOrders", Text =  Localizer["pendingOrders"]},
+                            new { Value = "completedOrders", Text =  Localizer["completedOrders"]},
+                            new { Value = "cancelledOrders", Text =  Localizer["cancelledOrders"]},
+                                                };
+                            }
+                            <select id="orders-status-select" placeholder="" asp-for="@Model.OrdersStatus" asp-items="@(new SelectList(orderStatusValues, "Value", "Text"))">
+                            </select>
+                        </div>
+                    </div>
+                    <div class="level-item">
+                        <label>@Localizer["clientPaymentStatus"]</label>
+                        <div class="select">
+                            @{
+                                var clientPaymentsStatusValues = new[] {
+                            new { Value = "all", Text =  Localizer["all"]},
+                            new { Value = "didNotPay", Text =  Localizer["didNotPay"]},
+                            new { Value = "cashPayment", Text =  Localizer["cashPayment"]},
+                            new { Value = "electronicPayment", Text =  Localizer["electronicPayment"]},
+                            new { Value = "startedRefunding", Text =  Localizer["startedRefunding"]},
+                            new { Value = "refundedSuccessfully", Text =  Localizer["refundedSuccessfully"]},
+                            new { Value = "refundFailed", Text =  Localizer["refundFailed"]},
+                                                };
+                            }
+                            <select id="client-payments-status-select" asp-for="@Model.ClientPaymentStatus" asp-items="@(new SelectList(clientPaymentsStatusValues, "Value", "Text"))">
+                            </select>
+                        </div>
+                    </div>
+                    <div class="level-item">
+                        <label>@Localizer["captainDues"]</label>
+                        <div class="select">
+                            @{
+                                var captainDuesStatusValues = new[] {
+                            new { Value = "all", Text =  Localizer["all"]},
+                            new { Value = "noDues", Text =  Localizer["captainHasNoDues"]},
+                            new { Value = "hasDues", Text =  Localizer["captainHasDues"]},
+                            new { Value = "sending", Text =  Localizer["sendingDues"]},
+                            new { Value = "sentSuccessfully", Text =  Localizer["duesSentSuccessfully"]},
+                            new { Value = "cancelling", Text =  Localizer["cancelling"]},
+                            new { Value = "cancelled", Text =  Localizer["duesSendingCancelled"]},
+                            new { Value = "errorOccurred", Text =  Localizer["duesSendingFailed"]},
+                                                };
+                            }
+                            <select id="captain-dues-status-select" asp-for="@Model.CaptainDuesStatus" asp-items="@(new SelectList(captainDuesStatusValues, "Value", "Text"))">
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="level table-header">
+                <div class="level-left">
+                    <div class="level-item">
+                        <label>@Localizer["orderTimeField"]</label>
+                        <div class="select">
+                            @{
+                                var orderTimes = new[] {
+                                    new { Value = OrderStatus.UnConfirmed, Text = Localizer["orderStartTime"] },
+                                    new { Value = OrderStatus.Confirmed, Text = Localizer["confirmationTime"] },
+                                    new { Value = OrderStatus.AcceptedByCaptain, Text = Localizer["acceptanceTime"] },
+                                    new { Value = OrderStatus.CaptainPickedUp, Text = Localizer["pickUpTime"] },
+                                    new { Value = OrderStatus.CaptainDroppedOff, Text = Localizer["dropOffTime"] },
+                                    new { Value = OrderStatus.CanceledByClient, Text = Localizer["cancellationTime"] },
+                                };
+                            }
+                            <select id="order-time-field-select" asp-for="@Model.TimeFieldOrderStatus" asp-items="@(new SelectList(orderTimes, "Value", "Text"))">
+                                <option label=" "></option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="level-item">
+                        <label>@Localizer["from"]</label>
+                        <input class="input" type="datetime-local" asp-for="@Model.From" />
+                    </div>
+                    <div class="level-item">
+                        <label>@Localizer["to"]</label>
+                        <input class="input" type="datetime-local" asp-for="@Model.To" />
+                    </div>
+                </div>
+                <div class="level-right">
+                    <div class="level-item">
+                        <input id="search-field" name="search" class="input" value="@Model.Search" />
+                    </div>
+                    <div class="level-item">
+                        <button id="search-button" type="submit" class="button is-link">
+                            <span aria-hidden="true"></span> @Localizer["search"]
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div class="card-content">
+            <div class="table-container">
+                <table class="table is-fullwidth is-striped is-hoverable is-sortable is-bordered">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>@Localizer["orderStatus"]</th>
+                            <th>@Localizer["clientPayments"]</th>
+                            <th>@Localizer["captainDues"]</th>
+                            <th>@Localizer["storeStatus"]</th>
+                            <th>@Localizer["client"]</th>
+                            <th>@Localizer["mobileNumber"]</th>
+                            <th>@Localizer["captain"]</th>
+                            <th>@Localizer["mobileNumber"]</th>
+                            <th>@Localizer["serialNumber"]</th>
+                            <th>@Localizer["pickUpLocation"]</th>
+                            <th>@Localizer["dropOffLocation"]</th>
+                            <th>@Localizer["totalPrice"]</th>
+                            <th>@Localizer["orderTime"]</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            for (int i = 0; i < Model.ViewModel.Items.Count; i++)
+                            {
+                                var order = Model.ViewModel.Items[i];
+
+                                var orderStatus = ""; var colorClass = "";
+
+                                switch (order.OrderStatus)
+                                {
+                                    case OrderStatus.Confirmed:
+                                        orderStatus = Localizer["orderConfirmed"].Value;
+                                        colorClass = "has-text-warning";
+                                        break;
+                                    case OrderStatus.AcceptedByCaptain:
+                                        orderStatus = Localizer["acceptedByCaptain"].Value;
+                                        colorClass = "has-text-warning";
+                                        break;
+                                    case OrderStatus.CaptainPickedUp:
+                                        orderStatus = Localizer["captainPickedUp"].Value;
+                                        colorClass = "has-text-warning";
+                                        break;
+                                    case OrderStatus.CaptainDroppedOff:
+                                        orderStatus = Localizer["captainDroppedOff"].Value;
+                                        colorClass = "has-text-success";
+                                        break;
+                                    case OrderStatus.CanceledByClient:
+                                        if (order.CaptainId != null)
+                                        {
+                                            orderStatus = $"{Localizer["canceledByClient"].Value} ({Localizer["fromSupport"]})";
+                                        }
+                                        else
+                                        {
+                                            orderStatus = Localizer["canceledByClient"].Value;
+                                        }
+                                        colorClass = "has-text-danger";
+                                        break;
+                                    case OrderStatus.CanceledByCaptain:
+                                        if (order.CaptainId != null)
+                                        {
+                                            orderStatus = $"{Localizer["canceledByCaptain"].Value} ({Localizer["fromSupport"]})";
+                                        }
+                                        else
+                                        {
+                                            orderStatus = Localizer["canceledByCaptain"].Value;
+                                        }
+                                        colorClass = "has-text-danger";
+                                        break;
+                                    case OrderStatus.NoCaptainsFound:
+                                        orderStatus = Localizer["noCaptainsFound"].Value;
+                                        colorClass = "has-text-grey";
+                                        break;
+                                }
+
+                                var clientPaymentsStatus = ""; var clientPaymentsStatusColorClass = "";
+
+                                switch (order.ClientOrderPaymentStatus)
+                                {
+                                    case ClientOrderPaymentStatus.DidNotPay:
+                                        clientPaymentsStatus = Localizer["didNotPay"].Value;
+                                        clientPaymentsStatusColorClass = "has-text-warning";
+                                        break;
+                                    case ClientOrderPaymentStatus.CashPayment:
+                                        clientPaymentsStatus = Localizer["cashPayment"].Value;
+                                        clientPaymentsStatusColorClass = "has-text-success";
+                                        break;
+                                    case ClientOrderPaymentStatus.ElectronicPayment:
+                                        clientPaymentsStatus = Localizer["electronicPayment"].Value;
+                                        clientPaymentsStatusColorClass = "has-text-success";
+                                        break;
+                                    case ClientOrderPaymentStatus.StartedRefunding:
+                                        clientPaymentsStatus = Localizer["startedRefunding"].Value;
+                                        clientPaymentsStatusColorClass = "has-text-info";
+                                        break;
+                                    case ClientOrderPaymentStatus.RefundedSuccessfully:
+                                        clientPaymentsStatus = Localizer["refundedSuccessfully"].Value;
+                                        clientPaymentsStatusColorClass = "has-text-success";
+                                        break;
+                                    case ClientOrderPaymentStatus.RefundFailed:
+                                        clientPaymentsStatus = Localizer["refundFailed"].Value;
+                                        clientPaymentsStatusColorClass = "has-text-danger";
+                                        break;
+                                }
+
+                                var captainDuesStatus = ""; var captainDuesStatusColorClass = "";
+
+                                switch (order.CaptainDuesStatus)
+                                {
+                                    case CaptainOrderDuesStatus.NoDues:
+                                        captainDuesStatus = Localizer["captainHasNoDues"].Value;
+                                        captainDuesStatusColorClass = "has-text-success";
+                                        break;
+                                    case CaptainOrderDuesStatus.HasDues:
+                                        captainDuesStatus = Localizer["captainHasDues"].Value;
+                                        captainDuesStatusColorClass = "has-text-warning";
+                                        break;
+                                    case CaptainOrderDuesStatus.Sending:
+                                        captainDuesStatus = Localizer["sendingDues"].Value;
+                                        captainDuesStatusColorClass = "has-text-info";
+                                        break;
+                                    case CaptainOrderDuesStatus.SentSuccessfully:
+                                        captainDuesStatus = Localizer["duesSentSuccessfully"].Value;
+                                        captainDuesStatusColorClass = "has-text-success";
+                                        break;
+                                    case CaptainOrderDuesStatus.Cancelling:
+                                        captainDuesStatus = Localizer["cancelling"].Value;
+                                        captainDuesStatusColorClass = "has-text-warning";
+                                        break;
+                                    case CaptainOrderDuesStatus.Cancelled:
+                                        captainDuesStatus = Localizer["duesSendingCancelled"].Value;
+                                        captainDuesStatusColorClass = "has-text-danger";
+                                        break;
+                                    case CaptainOrderDuesStatus.ErrorOccurred:
+                                        captainDuesStatus = Localizer["duesSendingFailed"].Value;
+                                        captainDuesStatusColorClass = "has-text-danger";
+                                        break;
+                                }
+
+                                string contractedWithText, contractedWithColorClass;
+
+                                if (order.EmployeeId != null)
+                                {
+                                    contractedWithText = Localizer["contractedWith"];
+                                    contractedWithColorClass = "has-text-success";
+                                }
+                                else
+                                {
+                                    contractedWithText = Localizer["notContractedWith"];
+                                    contractedWithColorClass = "has-text-danger";
+                                }
+
+                                <tr>
+                                    <td>@(Model.ViewModel.PagedItems.FirstItemOnPage + i)</td>
+                                    <td class="@colorClass has-text-weight-bold is-size-6">@orderStatus</td>
+                                    <td class="@clientPaymentsStatusColorClass has-text-weight-bold is-size-6">@clientPaymentsStatus</td>
+                                    <td class="@captainDuesStatusColorClass has-text-weight-bold is-size-6">@captainDuesStatus</td>
+                                    <td class="@contractedWithColorClass has-text-weight-bold is-size-6">@contractedWithText</td>
+                                    <td>@order.Client.Name</td>
+                                    <td dir="ltr">@order.Client.MobileNumber</td>
+                                    <td>@(order.Captain?.Name)</td>
+                                    <td dir="ltr">@(order.Captain?.MobileNumber)</td>
+                                    <td>@order.SerialNumber</td>
+                                    <td>@order.PickUpLocation.Name</td>
+                                    <td>@order.DropOffLocation.Address</td>
+                                    <td>@order.NetAmount.ToString(CultureInfo.InvariantCulture)</td>
+                                    <td data-utc-time="@order.ConfirmationTime?.ToLocalTime().ToString("o", CultureInfo.InvariantCulture)"></td>
+                                    <td>
+                                        <div class="level">
+                                            <div class="level-right">
+                                                <div class="level-item">
+                                                    <a class="button is-info" asp-page="/Orders/OrderDetails" asp-route-id="@order.Id">
+                                                        @Localizer["orderDetails"]
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="container pagination-container">
+                <nav aria-label="pagination">
+                    @{
+                        string pageUrl = Url.PageLink(pageName: "/Orders/Index", values: new
+                        {
+                            area = "Managers"
+                        });
+
+                        @Html.PagedListPager((IPagedList)Model.ViewModel.PagedItems, (int page) =>
+                    {
+                    string finalUrl = QueryHelpers.AddQueryString(pageUrl, new Dictionary<string, string> {
+                    { "page" , page.ToString(CultureInfo.InvariantCulture)},
+                    { "pageSize" , Model.PageSize.ToString(CultureInfo.InvariantCulture)},
+                    { "filter" , Model.Search ?? "" },
+                    { "ordersStatus" , Model.OrdersStatus ?? "" },
+                    { "timeFieldOrderStatus" , ((int?)Model.TimeFieldOrderStatus)?.ToString(CultureInfo.InvariantCulture) ?? ""  },
+                    { "from" , Model.From?.ToString("s", CultureInfo.InvariantCulture) ?? "" },
+                    { "to" , Model.To?.ToString("s", CultureInfo.InvariantCulture) ?? "" }
+                    });
+
+                    return finalUrl;
+                    }, PaginationRenderOptions)
+                    }
+                </nav>
+            </div>
+        </div>
+    </div>
+</section>

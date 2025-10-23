@@ -1,0 +1,61 @@
+﻿@import "_variables.scss";
+@import "AdminPanel/_admin-panel.scss";
+
+html, body, .main-container {
+    min-height: 100vh;
+}
+
+.main-container {
+    position: relative;
+}
+
+.profile-avatar-container {
+    margin-right: 0.75rem;
+    display: inline-flex;
+    width: 36px;
+    height: 36px;
+}
+
+.profile-avatar-image {
+    width: 36px !important;
+    height: 36px !important;
+    max-height: 36px !important;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.modal-card {
+    overflow: auto;
+}
+
+#app {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+}
+
+section.is-main-section {
+    flex: 1;
+}
+
+.modal-card {
+    width: 60vw !important;
+
+    @include until($tablet) {
+        width: 90vw !important;
+    }
+}
+
+html[dir=rtl] {
+    .is-checkradio[type="checkbox"] + label::after, .is-checkradio[type="checkbox"] + label::after {
+        transform: translateY(0) scale(-1, 1) rotate(45deg) !important;
+    }
+}
+
+table {
+    min-width: $tablet !important;
+}
+
+.default-cursor {
+    cursor: default !important;
+}

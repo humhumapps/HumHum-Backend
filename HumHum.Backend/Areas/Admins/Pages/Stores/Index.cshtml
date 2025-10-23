@@ -1,0 +1,918 @@
+﻿@page
+@model HumHum.Backend.Areas.Admins.Pages.Stores.IndexModel
+@section Styles {
+    <link href="/lib/select2/css/select2.min.css" rel="stylesheet" type="text/css">
+    <link href="/lib/viewerjs/viewer.min.css" rel="stylesheet" type="text/css">
+    <link href="/lib/rateit/rateit.css" rel="stylesheet" type="text/css">
+    <link href="/lib/dropzone-js/dropzone.min.css" rel="stylesheet" type="text/css">
+    <stylesheet area="admins/stores" name="index" />
+}
+@section Scripts {
+    <script src="/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script src="/lib/jquery-unobtrusive-ajax/jquery.unobtrusive-ajax.min.js"></script>
+    <script src=@Html.Raw($"https://maps.google.com/maps/api/js?libraries=places&key={Model.GeoConfiguration.GoogleMapsApiKey}") type="text/javascript"></script>
+    <script src="/lib/jquery-locationpicker/locationpicker.jquery.min.js"></script>
+    <script src="/lib/select2/js/select2.full.min.js"></script>
+    <script src="@Html.Raw(Model.IsRightToLeft() ? "/lib/select2/js/i18n/ar.js" : "/lib/select2/js/i18n/en.js")"></script>
+    <script src="/lib/viewerjs/viewer.min.js"></script>
+    <script src="/lib/rateit/jquery.rateit.min.js"></script>
+    <script src="/lib/moment-js/moment.min.js"></script>
+    <script src="/lib/dropzone-js/dropzone.min.js"></script>
+    <script>
+        Dropzone.prototype.defaultOptions.dictDefaultMessage = '@Html.Raw(Localizer["dictDefaultMessage"])';
+        Dropzone.prototype.defaultOptions.dictFallbackMessage = '@Html.Raw(Localizer["dictFallbackMessage"])';
+        Dropzone.prototype.defaultOptions.dictFallbackText = '@Html.Raw(Localizer["dictFallbackText"])';
+        Dropzone.prototype.defaultOptions.dictFileTooBig = '@Html.Raw(Localizer["dictFileTooBig"])';
+        Dropzone.prototype.defaultOptions.dictInvalidFileType = '@Html.Raw(Localizer["dictInvalidFileType"])';
+        Dropzone.prototype.defaultOptions.dictResponseError = '@Html.Raw(Localizer["dictResponseError"])';
+        Dropzone.prototype.defaultOptions.dictCancelUpload = '@Html.Raw(Localizer["dictCancelUpload"])';
+        Dropzone.prototype.defaultOptions.dictUploadCanceled = '@Html.Raw(Localizer["dictUploadCanceled"])';
+        Dropzone.prototype.defaultOptions.dictCancelUploadConfirmation = '@Html.Raw(Localizer["dictCancelUploadConfirmation"])';
+        Dropzone.prototype.defaultOptions.dictRemoveFile = '@Html.Raw(Localizer["dictRemoveFile"])';
+        Dropzone.prototype.defaultOptions.dictMaxFilesExceeded = '@Html.Raw(Localizer["dictMaxFilesExceeded"])';
+    </script>
+}
+@{
+    ViewData["Title"] = Localizer["stores"];
+    var adminPanelViwModel = new AdminPanelViewModel() { Admin = Model.Admin };
+}
+<partial name="../Shared/_AdminPanel.cshtml" model="adminPanelViwModel" />
+<section class="section is-title-bar">
+    <div class="level">
+        <div class="level-left">
+            <div class="level-item">
+                <ul>
+                    <li><a asp-page="/Index">@Localizer["dashboard"]</a></li>
+                    <li><a asp-page="/Stores/Index">@Localizer["stores"]</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+@{
+    bool canAddStore = Model.Admin.CanAdd(Admin.StoresPermission);
+    bool canEditStore = Model.Admin.CanWrite(Admin.StoresPermission);
+    bool canDeleteStore = Model.Admin.CanDelete(Admin.StoresPermission);
+
+    var storeContractStatusValues = new[] {
+        new { Value = "all", Text =  Localizer["allStores"]},
+        new { Value = "contracted", Text =  Localizer["contracted"]},
+        new { Value = "notContracted", Text =  Localizer["notContracted"]},
+    };
+
+    var activationValues = new[] {
+        new { Value = "all", Text =  Localizer["allStores"]},
+        new { Value = "active", Text =  Localizer["active"]},
+        new { Value = "inactive", Text =  Localizer["inactive"]},
+    };
+}
+<form id="page-form" method="get">
+    <section class="hero is-hero-bar">
+        <div class="hero-body">
+            <div class="level">
+                <div class="level-left">
+                    <div class="level-item">
+                        <h1 class="title">
+                            @Localizer["dashboard"]
+                        </h1>
+                    </div>
+                </div>
+                <div class="level-right">
+                    <div class="level-item">
+                        <div class="buttons is-right">
+                            @if (canAddStore)
+                            {
+                                <a id="new-button" class="button is-medium is-primary">
+                                    <span class="icon">
+                                        <i class="mdi mdi-plus"></i>
+                                    </span>
+                                    <span>@Localizer["new"]</span>
+                                </a>
+                                <button id="import-products-button" class="button is-medium is-link">
+                                    <span class="icon">
+                                        <i class="mdi mdi-microsoft-excel"></i>
+                                    </span>
+                                    <span>@Localizer["importProducts"]</span>
+                                </button>
+                            }
+                            <button id="export-button" class="button is-medium is-link" type="button">
+                                <span class="icon">
+                                    <i class="mdi mdi-microsoft-excel"></i>
+                                </span>
+                                <span>@Localizer["export"]</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="section is-main-section">
+        <div class="card has-table has-mobile-sort-spaced">
+            <div class="level table-header">
+                <div class="level-left">
+                    <div class="level-item">
+                        <div class="select">
+                            <select id="page-size-select" name="pageSize" asp-items="@(new SelectList(new int[] { 10, 25, 50, 100 }, Model.PageSize))">
+                            </select>
+                        </div>
+                    </div>
+                    <div class="level-item">
+                        <div class="select">
+                            <select id="contracted-stores-select" asp-for="@Model.Stores" asp-items="@(new SelectList(storeContractStatusValues, "Value", "Text"))">
+                            </select>
+                        </div>
+                    </div>
+                    <div class="level-item">
+                        <div class="select">
+                            <select id="active-stores-select" asp-for="@Model.StoresStatus" asp-items="@(new SelectList(activationValues, "Value", "Text"))">
+                            </select>
+                        </div>
+                    </div>
+                    <div class="level-item">
+                        <div class="select">
+                            @{
+                                var sortValues = new[] {
+                                    new { Value = "newestToOldest", Text =  Localizer["newestToOldest"]},
+                                    new { Value = "oldestToNewest", Text =  Localizer["oldestToNewest"]},
+                                    new { Value = "withLowestBalance", Text =  Localizer["withLowestBalance"]},
+                                };
+                            }
+                            <select id="sort-stores-select" asp-for="@Model.Sort" asp-items="@(new SelectList(sortValues, "Value", "Text"))">
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="level-right">
+                    <div class="level-item">
+                        <input id="search-field" name="search" class="input" value="@Model.Search" />
+                    </div>
+                    <div class="level-item">
+                        <button id="search-button" type="submit" class="button is-link">
+                            <span aria-hidden="true"></span> @Localizer["search"]
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="card-content">
+                <div class="table-container">
+                    <table class="table is-fullwidth is-striped is-hoverable is-sortable is-bordered">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th></th>
+                                <th>@Localizer["name"]</th>
+                                <th>@Localizer["category"]</th>
+                                <th>@Localizer["wallet"]</th>
+                                <th>@Localizer["branches"]</th>
+                                <th>@Localizer["status"]</th>
+                                <th>@Localizer["paymentMethod"]</th>
+                                <th>@Localizer["email"]</th>
+                                <th>@Localizer["additionDate"]</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                                bool isArabic = Model.IsRightToLeft();
+
+                                bool transactionsAccess = Model.Admin.IsAuthorized(Admin.StoresTransactionsPermission);
+                                bool branchesAccess = Model.Admin.IsAuthorized(Admin.BranchesPermission);
+                                bool productsAccess = Model.Admin.IsAuthorized(Admin.StoresProductsPermission);
+                                bool ordersAccess = Model.Admin.CanAdd(Admin.OrdersPermission);
+
+                                for (int i = 0; i < Model.ViewModel.Items.Count; i++)
+                                {
+                                    var store = Model.ViewModel.Items[i];
+                                    string storeWallet = store.Wallet != 0M ? string.Format(CultureInfo.InvariantCulture, "{0:f2}", store.Wallet) : "-";
+
+                                    string statusText, statusTextColorClass;
+
+                                    if (store.IsActive)
+                                    {
+                                        statusText = "active";
+                                        statusTextColorClass = "has-text-success";
+                                    }
+                                    else
+                                    {
+                                        statusText = "inactive";
+                                        statusTextColorClass = "has-text-danger";
+                                    }
+
+                                    <tr>
+                                        <td>@(Model.ViewModel.PagedItems.FirstItemOnPage + i)</td>
+                                        <td>
+                                            <figure class="image">
+                                                <img src="@store.Image" width="96" height="96" />
+                                            </figure>
+                                        </td>
+                                        <td>@(isArabic ? store.ArabicName : store.EnglishName)</td>
+                                        <td>@(string.Join(" - ", isArabic ? store.StoresCategories.Select(sc => sc.ArabicName) : store.StoresCategories.Select(sc => sc.EnglishName)))</td>
+                                        <td>@(storeWallet)</td>
+                                        <td>@(store.Branches.Count)</td>
+                                        <td class="@statusTextColorClass">@Localizer[statusText]</td>
+                                        <td>@(Localizer[store.IsCashOnly ? "cash" : "postpaid"])</td>
+                                        <td>@(store.Email)</td>
+                                        <td data-utc-time="@store.Id.CreationTime.ToString("o", CultureInfo.InvariantCulture)"></td>
+                                        <td>
+                                            <div class="level is-block">
+                                                <div class="level-right">
+                                                    <div class="level-item">
+                                                        <a class="button is-info show-store-button" data-id="@store.Id">
+                                                            @Localizer["show"]
+                                                        </a>
+                                                    </div>
+                                                    @if (transactionsAccess)
+                                                    {
+                                                        <div class="level-item">
+                                                            <a class="button is-link" asp-page="/Stores/Transactions" asp-route-id="@store.Id">
+                                                                @Localizer["transactions"]
+                                                            </a>
+                                                        </div>
+                                                    }
+                                                    @if (branchesAccess)
+                                                    {
+                                                        <div class="level-item">
+                                                            <a class="button is-link show-branches-button" asp-page="/Stores/Branches" asp-route-id="@store.Id">
+                                                                @Localizer["branches"]
+                                                            </a>
+                                                        </div>
+                                                    }
+                                                    @if (productsAccess)
+                                                    {
+                                                        <div class="level-item">
+                                                            <a class="button is-link show-branches-button" asp-page="/Stores/ProductsCategories" asp-route-id="@store.Id" target="_blank">
+                                                                @Localizer["productsCategories"]
+                                                            </a>
+                                                        </div>
+                                                    }
+                                                    @if (ordersAccess)
+                                                    {
+                                                        <div class="level-item">
+                                                            <a class="button is-link" asp-page="/Orders/StoresRatings" asp-route-storeId="@store.Id">
+                                                                @Localizer["ratings"]
+                                                            </a>
+                                                        </div>
+                                                    }
+                                                    @if (canEditStore)
+                                                    {
+                                                        <div class="level-item">
+                                                            <a class="button is-success edit-store-button" data-id="@store.Id">
+                                                                @Localizer["edit"]
+                                                            </a>
+                                                        </div>
+                                                    }
+                                                    @if (canDeleteStore)
+                                                    {
+                                                        <div class="level-item">
+                                                            <a class="button is-danger delete-store-button" data-id="@store.Id">
+                                                                @Localizer["delete"]
+                                                            </a>
+                                                        </div>
+                                                    }
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td style="display: none;">
+                                            <div id="@store.Id" data-stores-categories="@(await JsonConvertUtils.SerializeAsync(store.StoresCategories))"
+                                                 data-arabic-name="@store.ArabicName" data-english-name="@store.EnglishName"
+                                                 data-minimum-order-amount="@store.MinimumOrderAmount"
+                                                 data-commission-type="@store.CommissionType" data-commission-amount="@store.CommissionAmount"
+                                                 data-wallet="@store.Wallet" data-rating="@store.Rating"
+                                                 data-image="@store.Image" data-menu-images="@(await JsonConvertUtils.SerializeAsync(store.MenuImages))"
+                                                 data-is-active="@store.IsActive" data-is-cash-only="@store.IsCashOnly"
+                                                 data-add-to-top-list="@store.AddToTopList" data-top-list-position="@store.TopListPosition"
+                                                 data-email="@store.Email"></div>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <div class="container pagination-container">
+                    <nav aria-label="pagination">
+                        @{
+                            string pageUrl = Url.PageLink(pageName: "/Stores/Index", values: new
+                            {
+                                area = "Admins"
+                            });
+
+                            @Html.PagedListPager((IPagedList)Model.ViewModel.PagedItems, (int page) =>
+                        {
+                        string finalUrl = QueryHelpers.AddQueryString(pageUrl, new Dictionary<string, string> {
+                        { "page" , page.ToString(CultureInfo.InvariantCulture)},
+                        { "pageSize" , Model.PageSize.ToString(CultureInfo.InvariantCulture)},
+                        { "filter" , Model.Search ?? "" },
+                        { "stores" , Model.Stores ?? "" },
+                        { "storesStatus" , Model.StoresStatus ?? "" },
+                        { "sort" , Model.Sort ?? "" }
+                        });
+
+                        return finalUrl;
+                        }, PaginationRenderOptions)
+                        }
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </section>
+</form>
+@{
+    var amountTypes = new[] {
+        new { Value = HumHum.Backend.DataModels.AmountType.Value, Text = Localizer["fixedValue"] },
+        new { Value = HumHum.Backend.DataModels.AmountType.Percentage, Text = Localizer["percentage"] },
+    };
+}
+<!-- Show Dialog Start -->
+<div id="show-store-dialog" class="modal">
+    <div class="modal-background jb-modal-close"></div>
+    <div class="modal-card">
+        <header class="modal-card-head">
+            <p class="modal-card-title">@Localizer["showDetails"]</p>
+            <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+        </header>
+        <form id="show-store-form" method="dialog">
+            <section class="modal-card-body">
+                <div class="field">
+                    <div class="control">
+                        <figure class="image">
+                            <img class="show-store-image default-cursor" width="96" height="96" src="/images/black-logo.png" />
+                        </figure>
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["categories"]</label>
+                        <input id="show-stores-categories" class="input" type="text" disabled />
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["arabicName"]</label>
+                        <input class="input" type="text" asp-for="ShowStoreViewModel.ArabicName" disabled />
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["englishName"]</label>
+                        <input class="input" type="text" asp-for="ShowStoreViewModel.EnglishName" disabled />
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["minimumOrderAmount"]</label>
+                        <input class="input" type="text" asp-for="ShowStoreViewModel.MinimumOrderAmount" disabled />
+                    </div>
+                </div>
+                <div class="field is-grouped">
+                    <label class="label">@Localizer["storePerOrderCommission"]</label>
+                    <div class="control">
+                        <div class="select">
+                            <select asp-for="ShowStoreViewModel.CommissionType" asp-items="@(new SelectList(amountTypes, "Value", "Text"))" disabled>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="control is-expanded">
+                        <input class="input" type="text" asp-for="ShowStoreViewModel.CommissionAmount" disabled />
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control switch-control">
+                        <label class="switch is-rounded">
+                            <input type="checkbox" asp-for="ShowStoreViewModel.IsActive" disabled>
+                            <span class="check"></span>
+                            <span class="control-label">@Localizer["status"]</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control switch-control">
+                        <label class="switch is-rounded">
+                            <input type="checkbox" asp-for="ShowStoreViewModel.IsCashOnly" disabled>
+                            <span class="check"></span>
+                            <span class="control-label">@Localizer["cashOnlyStore"]</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control switch-control">
+                        <label class="switch is-rounded">
+                            <input type="checkbox" asp-for="ShowStoreViewModel.AddToTopList" disabled>
+                            <span class="check"></span>
+                            <span class="control-label">@Localizer["pinStoreAtTopList"]</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="field is-hidden">
+                    <div class="control">
+                        <label class="label">@Localizer["storeTopListPosition"]</label>
+                        <input class="input" type="text" asp-for="ShowStoreViewModel.TopListPosition" disabled />
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["email"]</label>
+                        <input class="input" type="text" asp-for="ShowStoreViewModel.Email" disabled />
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["rating"]</label>
+                        <div id="show-store-rating" class="rateit" data-rateit-value="5" data-rateit-readonly="true">
+                        </div>
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["wallet"]</label>
+                        <input class="input" type="text" asp-for="ShowStoreViewModel.Wallet" disabled />
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["menuImages"]</label>
+                        <div class="level">
+                            <ul id="show-menu-images" class="tile is-ancestor is-flex-wrap-wrap">
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <footer class="modal-card-foot">
+                <button class="button is-primary jb-modal-close cancel-dialog-button" type="button">@Localizer["ok"]</button>
+            </footer>
+        </form>
+    </div>
+    <button class="modal-close is-large" aria-label="close"></button>
+</div>
+<!-- Show Dialog End -->
+<!-- Photo Viewer Dialog Start -->
+<div>
+    <img id="image" alt="Picture">
+</div>
+<!-- Photo Viewer Dialog End -->
+@if (canAddStore)
+{
+    <!-- Add Dialog Start -->
+    <div id="add-store-dialog" class="modal">
+        <div class="modal-background jb-modal-close"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">@Localizer["addStore"]</p>
+                <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+            </header>
+            <form id="add-store-form" method="post" asp-page-handler="Add" data-ajax="true" data-ajax-method="post" data-ajax-begin="onBegin" data-ajax-success="onAddSuccess" data-ajax-failure="onFailure" data-ajax-complete="onComplete">
+                <section class="modal-card-body">
+                    <div class="content has-text-danger validation-summary-errors"></div>
+                    <div class="field">
+                        <div class="control">
+                            <figure class="image">
+                                <img class="add-store-image" width="96" height="96" src="/images/black-logo.png" />
+                            </figure>
+                            <input id="add-store-image-input" asp-for="AddStoreViewModel.Image" type="file" style="display: none;" accept=".png, .jpg, .jpeg, .svg" />
+                            <span asp-validation-for="AddStoreViewModel.Image" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["category"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="AddStoreViewModel.StoresCategories">
+                                    @*                                    <option hidden disabled selected></option>
+                                        @foreach (var storeCategory in Model.StoresCategories)
+                                        {
+                                        <option value="@storeCategory.Id.ToString()">@Html.Raw(Model.IsRightToLeft() ? storeCategory.ArabicName : storeCategory.EnglishName)</option>
+                                        }*@
+                                </select>
+                            </div>
+                            <span asp-validation-for="AddStoreViewModel.StoresCategories" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["arabicName"]</label>
+                            <input class="input" type="text" asp-for="AddStoreViewModel.ArabicName" required />
+                            <span asp-validation-for="AddStoreViewModel.ArabicName" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["englishName"]</label>
+                            <input class="input" type="text" asp-for="AddStoreViewModel.EnglishName" required />
+                            <span asp-validation-for="AddStoreViewModel.EnglishName" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["minimumOrderAmount"]</label>
+                            <input class="input" type="number" asp-for="AddStoreViewModel.MinimumOrderAmount" min="0" step="0.01" />
+                            <span asp-validation-for="AddStoreViewModel.MinimumOrderAmount" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <label class="label">@Localizer["storePerOrderCommission"]</label>
+                    <div class="field is-grouped">
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="AddStoreViewModel.CommissionType" asp-items="@(new SelectList(amountTypes, "Value", "Text"))">
+                                    <option label=" "></option>
+                                </select>
+                            </div>
+                            <span asp-validation-for="AddStoreViewModel.CommissionType" class="help is-danger"></span>
+                        </div>
+                        <div class="control is-expanded">
+                            <input class="input" type="number" asp-for="AddStoreViewModel.CommissionAmount" min="0" step="0.01" />
+                            <span asp-validation-for="AddStoreViewModel.CommissionAmount" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control switch-control">
+                            <label class="switch is-rounded">
+                                <input type="checkbox" asp-for="AddStoreViewModel.IsActive">
+                                <span class="check"></span>
+                                <span class="control-label">@Localizer["status"]</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control switch-control">
+                            <label class="switch is-rounded">
+                                <input type="checkbox" asp-for="AddStoreViewModel.IsCashOnly">
+                                <span class="check"></span>
+                                <span class="control-label">@Localizer["cashOnlyStore"]</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control switch-control">
+                            <label class="switch is-rounded">
+                                <input type="checkbox" asp-for="AddStoreViewModel.AddToTopList">
+                                <span class="check"></span>
+                                <span class="control-label">@Localizer["pinStoreAtTopList"]</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["storeTopListPosition"]</label>
+                            <input class="input" type="number" asp-for="AddStoreViewModel.TopListPosition" min="1" step="1" />
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["email"]</label>
+                            <input class="input" type="text" asp-for="AddStoreViewModel.Email" />
+                            <span asp-validation-for="AddStoreViewModel.Email" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["menuImages"]</label>
+                            <div id="add-menu-images" class="dropzone dz-clickable dz-drag-hover">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <footer class="modal-card-foot">
+                    <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                    <button class="button is-primary jb-modal-save" type="submit">@Localizer["save"]</button>
+                </footer>
+            </form>
+        </div>
+        <button class="modal-close is-large" aria-label="close"></button>
+    </div>
+    <!-- Add Dialog End -->
+}
+@if (canEditStore)
+{
+    <!-- Edit Dialog Start -->
+    <div id="edit-store-dialog" class="modal">
+        <div class="modal-background jb-modal-close"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">@Localizer["editStore"]</p>
+                <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+            </header>
+            <form id="edit-store-form" method="post" asp-page-handler="Edit" data-ajax="true" data-ajax-method="post" data-ajax-begin="onBegin" data-ajax-success="onEditSuccess" data-ajax-failure="onFailure" data-ajax-complete="onComplete">
+                <section class="modal-card-body">
+                    <div class="content has-text-danger validation-summary-errors"></div>
+                    <input asp-for="EditStoreViewModel.Id" type="hidden" />
+                    <input asp-for="EditStoreViewModel.ImageUrl" type="hidden" />
+                    <div class="field">
+                        <div class="control">
+                            <figure class="image">
+                                <img class="edit-store-image" width="96" height="96" src="/images/black-logo.png" />
+                            </figure>
+                            <input id="edit-store-image-input" asp-for="EditStoreViewModel.Image" type="file" style="display: none;" accept=".png, .jpg, .jpeg, .svg" />
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["category"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="EditStoreViewModel.StoresCategories">
+                                </select>
+                            </div>
+                            <span asp-validation-for="EditStoreViewModel.StoresCategories" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["arabicName"]</label>
+                            <input class="input" type="text" asp-for="EditStoreViewModel.ArabicName" required />
+                            <span asp-validation-for="EditStoreViewModel.ArabicName" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["englishName"]</label>
+                            <input class="input" type="tel" asp-for="EditStoreViewModel.EnglishName" required />
+                            <span asp-validation-for="EditStoreViewModel.EnglishName" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["minimumOrderAmount"]</label>
+                            <input class="input" type="number" asp-for="EditStoreViewModel.MinimumOrderAmount" min="0" step="0.01" />
+                            <span asp-validation-for="EditStoreViewModel.MinimumOrderAmount" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <label class="label">@Localizer["storePerOrderCommission"]</label>
+                    <div class="field is-grouped">
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="EditStoreViewModel.CommissionType" asp-items="@(new SelectList(amountTypes, "Value", "Text"))">
+                                    <option label=" "></option>
+                                </select>
+                            </div>
+                            <span asp-validation-for="EditStoreViewModel.CommissionType" class="help is-danger"></span>
+                        </div>
+                        <div class="control is-expanded">
+                            <input class="input" type="number" asp-for="EditStoreViewModel.CommissionAmount" min="0" step="0.01" />
+                            <span asp-validation-for="EditStoreViewModel.CommissionAmount" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control switch-control">
+                            <label class="switch is-rounded">
+                                <input type="checkbox" asp-for="EditStoreViewModel.IsActive">
+                                <span class="check"></span>
+                                <span class="control-label">@Localizer["status"]</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control switch-control">
+                            <label class="switch is-rounded">
+                                <input type="checkbox" asp-for="EditStoreViewModel.IsCashOnly">
+                                <span class="check"></span>
+                                <span class="control-label">@Localizer["cashOnlyStore"]</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control switch-control">
+                            <label class="switch is-rounded">
+                                <input type="checkbox" asp-for="EditStoreViewModel.AddToTopList">
+                                <span class="check"></span>
+                                <span class="control-label">@Localizer["pinStoreAtTopList"]</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="field is-hidden">
+                        <div class="control">
+                            <label class="label">@Localizer["storeTopListPosition"]</label>
+                            <input class="input" type="number" asp-for="EditStoreViewModel.TopListPosition" min="1" step="1" />
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["email"]</label>
+                            <input class="input" type="text" asp-for="EditStoreViewModel.Email" />
+                            <span asp-validation-for="EditStoreViewModel.Email" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["menuImages"]</label>
+                            <div id="edit-menu-images" class="dropzone dz-clickable dz-drag-hover">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <footer class="modal-card-foot">
+                    <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                    <button class="button is-primary jb-modal-save" type="submit">@Localizer["save"]</button>
+                </footer>
+            </form>
+        </div>
+        <button class="modal-close is-large jb-modal-close" aria-label="close"></button>
+    </div>
+    <!-- Edit Dialogs End -->
+}
+@if (canDeleteStore)
+{
+    <!-- Delete Dialog Start -->
+    <div id="delete-store-dialog" class="modal">
+        <div class="modal-background jb-modal-close"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">@Localizer["confirmDelete"]</p>
+                <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+            </header>
+            <section class="modal-card-body">
+                <p>@Localizer["confirmDeleteStore"] <b id="deleted-store-name"></b></p>
+            </section>
+            <footer class="modal-card-foot">
+                <form method="post" asp-page-handler="Delete">
+                    <input name="Id" type="hidden" />
+                    <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                    <button class="button is-danger jb-modal-close confirm-delete-store-button" type="submit">@Localizer["delete"]</button>
+                </form>
+            </footer>
+        </div>
+        <button class="modal-close is-large jb-modal-close" aria-label="close"></button>
+    </div>
+}
+@if (canAddStore)
+{
+    <!-- Import Dialog Start -->
+    <div id="import-products-dialog" class="modal">
+        <div class="modal-background jb-modal-close"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">@Localizer["importProducts"]</p>
+                <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+            </header>
+            <form id="import-products-form" method="post" enctype="multipart/form-data" asp-page-handler="ImportProducts" data-ajax="true" data-ajax-method="post" data-ajax-begin="onBegin" data-ajax-success="onImportProductsSuccess" data-ajax-failure="onFailure" data-ajax-complete="onComplete">
+                <section class="modal-card-body">
+                    <div class="content has-text-danger validation-summary-errors"></div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["productsCategoriesFile"]</label>
+                            <div class="file is-right has-name">
+                                <label class="file-label">
+                                    <input class="file-input" type="file" asp-for="ImportProductsViewModel.ProductsCategories" required accept=".xlsx, .xls">
+                                    <span class="file-cta">
+                                        <span class="file-icon">
+                                            <i class="fas fa-upload"></i>
+                                        </span>
+                                        <span class="file-label">
+                                            @Localizer["chooseFile"]
+                                        </span>
+                                    </span>
+                                    <span class="file-name">
+                                        @Localizer["noSelectedFile"]
+                                    </span>
+                                </label>
+                            </div>
+                            <span asp-validation-for="ImportProductsViewModel.ProductsCategories" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["productsFile"]</label>
+                            <div id="file-js-example" class="file is-right has-name">
+                                <label class="file-label">
+                                    <input class="file-input" type="file" asp-for="ImportProductsViewModel.Products" required accept=".xlsx, .xls">
+                                    <span class="file-cta">
+                                        <span class="file-icon">
+                                            <i class="fas fa-upload"></i>
+                                        </span>
+                                        <span class="file-label">
+                                            @Localizer["chooseFile"]
+                                        </span>
+                                    </span>
+                                    <span class="file-name">
+                                        @Localizer["noSelectedFile"]
+                                    </span>
+                                </label>
+                            </div>
+                            <span asp-validation-for="ImportProductsViewModel.Products" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["productsAddonsFile"]</label>
+                            <div id="file-js-example" class="file is-right has-name">
+                                <label class="file-label">
+                                    <input class="file-input" type="file" asp-for="ImportProductsViewModel.ProductsAddons" accept=".xlsx, .xls">
+                                    <span class="file-cta">
+                                        <span class="file-icon">
+                                            <i class="fas fa-upload"></i>
+                                        </span>
+                                        <span class="file-label">
+                                            @Localizer["chooseFile"]
+                                        </span>
+                                    </span>
+                                    <span class="file-name">
+                                        @Localizer["noSelectedFile"]
+                                    </span>
+                                </label>
+                            </div>
+                            <span asp-validation-for="ImportProductsViewModel.ProductsAddons" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["productsAddonsChoicesFile"]</label>
+                            <div id="file-js-example" class="file is-right has-name">
+                                <label class="file-label">
+                                    <input class="file-input" type="file" asp-for="ImportProductsViewModel.ProductsAddonsChoices" accept=".xlsx, .xls">
+                                    <span class="file-cta">
+                                        <span class="file-icon">
+                                            <i class="fas fa-upload"></i>
+                                        </span>
+                                        <span class="file-label">
+                                            @Localizer["chooseFile"]
+                                        </span>
+                                    </span>
+                                    <span class="file-name">
+                                        @Localizer["noSelectedFile"]
+                                    </span>
+                                </label>
+                            </div>
+                            <span asp-validation-for="ImportProductsViewModel.ProductsAddonsChoices" class="help is-danger"></span>
+                        </div>
+                    </div>
+                </section>
+                <footer class="modal-card-foot">
+                    <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                    <button class="button is-primary jb-modal-save" type="submit">@Localizer["save"]</button>
+                </footer>
+            </form>
+        </div>
+        <button class="modal-close is-large jb-modal-close" aria-label="close"></button>
+    </div>
+    <!-- Import Dialog End -->
+}
+<!-- Export Dialog Start -->
+<div id="export-stores-dialog" class="modal">
+    <div class="modal-background jb-modal-close"></div>
+    <div class="modal-card">
+        <header class="modal-card-head">
+            <p class="modal-card-title">@Localizer["exportStores"]</p>
+            <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+        </header>
+        <form id="export-stores-form" method="post" asp-page-handler="ExportStores">
+            <section class="modal-card-body">
+                <div class="content has-text-danger validation-summary-errors"></div>
+                <div class="field">
+                    <label class="label">@Localizer["storeStatus"]</label>
+                    <div class="control">
+                        <div class="select">
+                            <select asp-for="ExportStoresViewModel.Stores" asp-items="@(new SelectList(storeContractStatusValues, "Value", "Text"))">
+                            </select>
+                        </div>
+                        <span asp-validation-for="ExportStoresViewModel.Stores" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="label">@Localizer["activationStatus"]</label>
+                    <div class="control">
+                        <div class="select">
+                            <select asp-for="ExportStoresViewModel.StoresStatus" asp-items="@(new SelectList(activationValues, "Value", "Text"))">
+                            </select>
+                        </div>
+                        <span asp-validation-for="ExportStoresViewModel.StoresStatus" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["searchStore"]</label>
+                        <input class="input" type="text" asp-for="ExportStoresViewModel.Search" />
+                        <span asp-validation-for="ExportStoresViewModel.Search" class="help is-danger"></span>
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="label">@Localizer["sortStoresBy"]</label>
+                    <div class="control">
+                        <div class="select">
+                            @{
+                                var sortReportValues = new[] {
+                                    new { Value = "newestToOldest", Text =  Localizer["newestToOldest"]},
+                                    new { Value = "oldestToNewest", Text =  Localizer["oldestToNewest"]},
+                                    new { Value = "withMostOrders", Text =  Localizer["withMostOrders"]},
+                                    new { Value = "withMostViews", Text =  Localizer["withMostViews"]},
+                                    new { Value = "withLowestBalance", Text =  Localizer["withLowestBalance"]},
+                                };
+                            }
+                            <select asp-for="ExportStoresViewModel.Sort" asp-items="@(new SelectList(sortReportValues, "Value", "Text"))">
+                            </select>
+                        </div>
+                        <span asp-validation-for="ExportStoresViewModel.Sort" class="help is-danger"></span>
+                    </div>
+                </div>
+            </section>
+            <footer class="modal-card-foot">
+                <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                <button class="button is-primary jb-modal-close" type="submit">@Localizer["export"]</button>
+            </footer>
+        </form>
+    </div>
+    <button class="modal-close is-large jb-modal-close" aria-label="close"></button>
+</div>
+<!-- Export Dialog End -->
+@section FooterScripts{
+    <app-script area="admins/stores" name="index"></app-script>
+}

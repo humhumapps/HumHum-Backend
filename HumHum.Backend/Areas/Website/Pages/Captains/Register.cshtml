@@ -1,0 +1,256 @@
+﻿@page
+@model HumHum.Backend.Areas.Website.Pages.Captains.RegisterModel
+@section Styles {
+    <link href="/lib/dropzone-js/dropzone.min.css" rel="stylesheet" type="text/css">
+    <stylesheet area="website/captains" name="register" />
+}
+@section Scripts {
+    <script src="/lib/dropzone-js/dropzone.min.js"></script>
+    <script>
+        Dropzone.prototype.defaultOptions.dictDefaultMessage = '@Html.Raw(Localizer["dictDefaultMessage"])';
+        Dropzone.prototype.defaultOptions.dictFallbackMessage = '@Html.Raw(Localizer["dictFallbackMessage"])';
+        Dropzone.prototype.defaultOptions.dictFallbackText = '@Html.Raw(Localizer["dictFallbackText"])';
+        Dropzone.prototype.defaultOptions.dictFileTooBig = '@Html.Raw(Localizer["dictFileTooBig"])';
+        Dropzone.prototype.defaultOptions.dictInvalidFileType = '@Html.Raw(Localizer["dictInvalidFileType"])';
+        Dropzone.prototype.defaultOptions.dictResponseError = '@Html.Raw(Localizer["dictResponseError"])';
+        Dropzone.prototype.defaultOptions.dictCancelUpload = '@Html.Raw(Localizer["dictCancelUpload"])';
+        Dropzone.prototype.defaultOptions.dictUploadCanceled = '@Html.Raw(Localizer["dictUploadCanceled"])';
+        Dropzone.prototype.defaultOptions.dictCancelUploadConfirmation = '@Html.Raw(Localizer["dictCancelUploadConfirmation"])';
+        Dropzone.prototype.defaultOptions.dictRemoveFile = '@Html.Raw(Localizer["dictRemoveFile"])';
+        Dropzone.prototype.defaultOptions.dictMaxFilesExceeded = '@Html.Raw(Localizer["dictMaxFilesExceeded"])';
+    </script>
+}
+@{
+    ViewBag.Title = Localizer["captainRegistration"];
+}
+<div class="hero-head">
+    <div class="level">
+        <div class="level-item mt-5">
+            <figure class="image is-128x128">
+                <img src="~/images/logo.png" />
+            </figure>
+        </div>
+    </div>
+    <h3 class="title has-text-centered has-text-white is-5">@Localizer["welcomeToTeam"]</h3>
+</div>
+<div class="hero-body">
+    <div class="container">
+        <div class="columns is-centered">
+            <div class="column is-8">
+                <div class="card">
+                    <div class="card-content pr-5 pl-5">
+                        <div class="content">
+                            <form id="register-captain-form" method="post" enctype="multipart/form-data">
+                                <div class="content has-text-danger validation-summary-errors"></div>
+                                <input asp-for="ViewModel.CompanyId" value="@Model.CompanyId" type="hidden" />
+                                <div class="field">
+                                    <div class="control mb-6">
+                                        <figure class="image my-2">
+                                            <img class="profile-image my-0 mx-auto" width="96" height="96" src="~/images/user.png" />
+                                        </figure>
+                                        <label class="label has-text-white has-text-centered">@Localizer["selectImagePrompt"]</label>
+                                        <input id="profile-image-input" asp-for="ViewModel.ProfilePhoto" type="file" style="display: none;" accept=".png, .jpg, .jpeg" />
+                                        <span asp-validation-for="ViewModel.ProfilePhoto" class="help is-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <label class="label has-text-white">@Localizer["fullName"]</label>
+                                    <div class="control mb-5">
+                                        <input class="input" type="text" asp-for="ViewModel.Name" autofocus>
+                                        <span asp-validation-for="ViewModel.Name" class="help is-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <label class="label has-text-white">@Localizer["city"]</label>
+                                    <div class="control mb-5">
+                                        <div class="select">
+                                            @{
+                                                string fieldName = Model.IsRightToLeft() ? "ArabicName" : "EnglishName";
+                                            }
+                                            <select asp-for="ViewModel.CityId" asp-items="@(new SelectList(Model.Cities, "Id", fieldName))">
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <label class="label has-text-white">@Localizer["gender"]</label>
+                                    <div class="control mb-5">
+                                        <input id="@HumHum.Backend.DataModels.Gender.Male" class="is-checkradio" type="radio" asp-for="ViewModel.Gender" value="@HumHum.Backend.DataModels.Gender.Male">
+                                        <label for="@HumHum.Backend.DataModels.Gender.Male">@Localizer["male"]</label>
+
+                                        <input id="@HumHum.Backend.DataModels.Gender.Female" class="is-checkradio" type="radio" asp-for="ViewModel.Gender" value="@HumHum.Backend.DataModels.Gender.Female">
+                                        <label for="@HumHum.Backend.DataModels.Gender.Female">@Localizer["female"]</label>
+
+                                        <span asp-validation-for="ViewModel.Gender" class="help is-danger"></span>
+                                    </div>
+                                </div>
+                                <label class="label has-text-white">@Localizer["mobileNumber"]</label>
+                                <label class="label has-text-white">@Localizer["stcPayMobileNumberNotice"]</label>
+                                <div class="field is-grouped mb-5">
+                                    <div class="control" style="width:4.5rem">
+                                        <input class="input has-text-left" type="tel" value="+966" dir="ltr" readonly>
+                                    </div>
+                                    <div class="control is-expanded">
+                                        <input class="input has-text-left" type="number" asp-for="ViewModel.MobileNumber" dir="ltr" placeholder="5xxxxxxxx" maxlength="9"
+                                               oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);">
+                                        <span asp-validation-for="ViewModel.MobileNumber" class="help is-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <label class="label has-text-white">@Localizer["email"]</label>
+                                    <div class="control mb-5">
+                                        <input class="input" type="email" asp-for="ViewModel.Email">
+                                        <span asp-validation-for="ViewModel.Email" class="help is-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <label class="label has-text-white">@Localizer["birthdate"]</label>
+                                    <div class="control mb-5">
+                                        <input class="input has-text-left" type="date" asp-for="ViewModel.Birthdate" dir="ltr">
+                                        <span asp-validation-for="ViewModel.Birthdate" class="help is-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <label class="label has-text-white">@Localizer["password"]</label>
+                                    <div class="control mb-5">
+                                        <input class="input" type="password" asp-for="ViewModel.Password">
+                                        <span asp-validation-for="ViewModel.Password" class="help is-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <label class="label has-text-white">@Localizer["confirmPassword"]</label>
+                                    <div class="control mb-5">
+                                        <input class="input" type="password" asp-for="ViewModel.PasswordConfirmation">
+                                        <span asp-validation-for="ViewModel.PasswordConfirmation" class="help is-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <label class="label has-text-white">@Localizer["idNumber"]</label>
+                                    <div class="control mb-5">
+                                        <input class="input" type="number" asp-for="ViewModel.IdNumber" maxlength="10"
+                                               oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);">
+                                        <span asp-validation-for="ViewModel.IdNumber" class="help is-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <label class="label has-text-white">@Localizer["vehicleType"]</label>
+                                    <div class="control">
+                                        <div class="select">
+                                            @{
+                                                var vehiclesTypes = new[] {
+                                                    new { Value = HumHum.Backend.DataModels.VehicleType.Car, Text = Localizer["car"] },
+                                                    new { Value = HumHum.Backend.DataModels.VehicleType.Motorcycle, Text = Localizer["motorcycle"] }
+                                                };
+                                            }
+                                            <select asp-for="ViewModel.VehicleType" asp-items="@(new SelectList(vehiclesTypes, "Value", "Text"))">
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <label class="label has-text-white">@Localizer["vehicleNumber"]</label>
+                                <div class="field is-grouped mb-5">
+                                    <div class="control" style="width:6.5rem">
+                                        <input class="input" type="text" asp-for="ViewModel.LicensePlateLetters" placeholder="@Localizer["lettersOnly"]" maxlength="5">
+                                        <span asp-validation-for="ViewModel.LicensePlateLetters" class="help is-danger"></span>
+                                    </div>
+                                    <div class="control is-expanded">
+                                        <input class="input" type="number" asp-for="ViewModel.LicensePlateNumbers" placeholder="@Localizer["numbersOnly"]" maxlength="4"
+                                               oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);">
+                                        <span asp-validation-for="ViewModel.LicensePlateNumbers" class="help is-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <label class="label has-text-white">@Localizer["sequenceNumberPrompt"]</label>
+                                    <div class="control mb-5">
+                                        <input class="input" type="number" asp-for="ViewModel.SequenceNumber" maxlength="9"
+                                               oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);">
+                                        <span asp-validation-for="ViewModel.SequenceNumber" class="help is-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <label class="label has-text-white">@Localizer["vehicleBrand"]</label>
+                                    <div class="control mb-5">
+                                        <div class="select">
+                                            <select asp-for="ViewModel.VehicleBrandId">
+                                                <option label=" "></option>
+                                                @foreach (var vehicleBrand in Model.VehiclesBrands)
+                                                {
+                                                    <option value="@vehicleBrand.Id">@vehicleBrand.Name</option>
+                                                }
+                                                <option id="other-vehicle-brand" value="">@Localizer["other"]</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="field is-hidden">
+                                    <label class="label has-text-white">@Localizer["otherVehicleBrand"]</label>
+                                    <div class="control mb-5">
+                                        <input class="input" type="text" asp-for="ViewModel.OtherVehicleBrandName">
+                                        <span asp-validation-for="ViewModel.OtherVehicleBrandName" class="help is-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <label class="label has-text-white">@Localizer["vehicleModel"]</label>
+                                    <div class="control mb-5">
+                                        <div class="select">
+                                            <select asp-for="ViewModel.VehicleModelId">
+                                                <option label=" "></option>
+                                                <option id="other-vehicle-model" value="">@Localizer["other"]</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="field is-hidden">
+                                    <label class="label has-text-white">@Localizer["otherVehicleModel"]</label>
+                                    <div class="control mb-5">
+                                        <input class="input" type="text" asp-for="ViewModel.OtherVehicleModelName">
+                                        <span asp-validation-for="ViewModel.OtherVehicleModelName" class="help is-danger"></span>
+                                    </div>
+                                </div>
+                                @{
+                                    bool isRightToLeft = Model.IsRightToLeft();
+
+                                    foreach (var document in Model.DocumentsCategories)
+                                    {
+                                        <div class="field is-horizontal mb-5">
+                                            <div id="@document.Id" class="ml-4 captain-document-container dropzone dz-clickable dz-drag-hover">
+                                            </div>
+                                            <label class="label has-text-white mx-4 my-auto">@(isRightToLeft ? document.ArabicName : document.EnglishName)</label>
+                                        </div>
+                                    }
+                                    <span data-valmsg-for="captain-documents" class="help is-danger"></span>
+                                }
+                                <div class="field">
+                                    <div class="control mb-5">
+                                        <recaptcha />
+                                        <span data-valmsg-for="g-recaptcha-response" class="help is-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="level options">
+                                    <div class="level-left mr-5">
+                                        <div class="field">
+                                            <input id="checkbox" class="is-checkradio" type="checkbox">
+                                            <label for="checkbox">
+                                                <small>
+                                                    @Localizer["signUpAgreement"] <a asp-page="/Terms" target="_blank">@Localizer["termsAndConditions"]</a> @Localizer["and"]
+                                                    <a asp-page="/PrivacyPolicy" target="_blank">@Localizer["privacyPolicy"]</a>.
+                                                </small>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button id="register-button" class="button is-primary is-fullwidth" type="submit" disabled>@Localizer["signUp"]</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section FooterScripts {
+    <script>
+        var vehiclesBrands = JSON.parse('@Html.Raw(await HumHum.Backend.Misc.JsonConvertUtils.SerializeAsync(Model.VehiclesBrands))');
+    </script>
+    <script src="/js/website/captains/register.js"></script>
+}

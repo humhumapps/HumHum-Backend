@@ -1,0 +1,296 @@
+﻿@page
+@model HumHum.Backend.Areas.Admins.Pages.Clients.ClientDetailsModel
+@section Styles {
+    <link href="/lib/rateit/rateit.css" rel="stylesheet" type="text/css">
+    <stylesheet area="admins/clients" name="client-details" />
+}
+@section Scripts {
+    <script src=@Html.Raw($"https://maps.google.com/maps/api/js?libraries=places&key={Model.GeoConfiguration.GoogleMapsApiKey}") type="text/javascript"></script>
+    <script src="/lib/moment-js/moment.min.js"></script>
+    <script src="/lib/rateit/jquery.rateit.min.js"></script>
+}
+@{
+    ViewData["Title"] = Localizer["showDetails"];
+    var adminPanelViwModel = new AdminPanelViewModel() { Admin = Model.Admin };
+}
+<partial name="../Shared/_AdminPanel.cshtml" model="adminPanelViwModel" />
+<section class="section is-title-bar">
+    <div class="level">
+        <div class="level-left">
+            <div class="level-item">
+                <ul>
+                    <li><a asp-page="/Clients/Index">@Localizer["clients"]</a></li>
+                    <li><a asp-page="/Clients/ClientDetails" asp-route-id="@Model.Id">@Localizer["showDetails"]</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="hero is-hero-bar">
+    <div class="hero-body">
+        <div class="level">
+            <div class="level-left">
+                <div class="level-item">
+                    <h1 class="title">
+                        @Model.ViewModel.Name
+                    </h1>
+                </div>
+            </div>
+            <div class="level-right">
+                @{
+                    bool canEdit = Model.Admin.CanWrite(Admin.ClientsPermission);
+                    bool ordersAccess = Model.Admin.IsAuthorized(Admin.OrdersPermission);
+                    bool technicalSupportAccess = Model.Admin.IsAuthorized(Admin.ClientsTechnicalSupportPermission);
+                    bool transactionsAccess = Model.Admin.IsAuthorized(Admin.ClientsTransactionsPermission);
+                }
+                @if (ordersAccess)
+                {
+                    <div class="level-item">
+                        <div class="buttons is-right">
+                            <a class="button is-medium is-success" asp-page="/Orders/Index" asp-route-clientId="@Model.ViewModel.Id">
+                                <span class="icon">
+                                    <i class="mdi mdi-account"></i>
+                                </span>
+                                <span>@Localizer["orders"]</span>
+                            </a>
+                        </div>
+                    </div>
+                }
+                @if (technicalSupportAccess)
+                {
+                    <div class="level-item">
+                        <div class="buttons is-right">
+                            <a class="button is-medium is-success" asp-page="/TechnicalSupport/Clients" asp-route-clientId="@Model.ViewModel.Id">
+                                <span class="icon">
+                                    <i class="mdi mdi-account"></i>
+                                </span>
+                                <span>@Localizer["technicalSupport"]</span>
+                            </a>
+                        </div>
+                    </div>
+                }
+                @if (transactionsAccess)
+                {
+                    <div class="level-item">
+                        <div class="buttons is-right">
+                            <a class="button is-normal is-success" asp-page="/Clients/Transactions" asp-route-id="@Model.ViewModel.Id">
+                                <span class="icon">
+                                    <i class="mdi mdi-account"></i>
+                                </span>
+                                <span>@Localizer["transactions"]</span>
+                            </a>
+                        </div>
+                    </div>
+                }
+                @if (ordersAccess)
+                {
+                    <div class="level-item">
+                        <div class="buttons is-right">
+                            <a class="button is-medium is-success" asp-page="/Orders/ClientsRatings" asp-route-clientId="@Model.ViewModel.Id">
+                                <span class="icon">
+                                    <i class="mdi mdi-account"></i>
+                                </span>
+                                <span>@Localizer["clientRatings"]</span>
+                            </a>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+<section class="section is-main-section">
+    <div class="card has-table has-mobile-sort-spaced">
+        <header class="card-header">
+            <p class="card-header-title">
+                <span class="icon"><i class="mdi mdi-account-multiple"></i></span>
+                @Localizer["showDetails"]
+            </p>
+        </header>
+        <div class="card-content">
+            <form id="client-details-form" method="dialog">
+                <div class="field">
+                    <div class="control">
+                        <figure class="image">
+                            @{
+                                string imageSrc = string.IsNullOrWhiteSpace(Model.ViewModel.ProfilePhoto) ? "/images/black-logo.png" : Model.ViewModel.ProfilePhoto;
+                            }
+                            <img class="show-client-profile-photo default-cursor" width="96" height="96" src="@imageSrc" />
+                        </figure>
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["fullName"]</label>
+                        <input class="input" type="text" asp-for="ViewModel.Name" disabled />
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["mobileNumber"]</label>
+                        <input class="input has-text-left" type="text" asp-for="ViewModel.MobileNumber" dir="ltr" disabled />
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["deviceType"]</label>
+                        <input class="input" type="text" value="@Localizer[Model.ViewModel.DeviceType == DeviceType.Android ? "android" : "iOS"]" disabled />
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="label">@Localizer["registrationDate"]</label>
+                    <input class="input" type="text" data-utc-time="@Model.ViewModel.RegistrationDate.ToLocalTime().ToString("o", CultureInfo.InvariantCulture)" disabled />
+                </div>
+                <div class="field">
+                    <label class="label">@Localizer["accountStatus"]</label>
+                    <div class="control">
+                        <div class="select">
+                            @{
+                                var statuses = new[] {
+                            new { Value = HumHum.Backend.DataModels.AccountStatus.Active, Text = Localizer["active"] },
+                            new { Value = HumHum.Backend.DataModels.AccountStatus.Pending, Text = Localizer["pending"] },
+                            new { Value = HumHum.Backend.DataModels.AccountStatus.Blocked, Text = Localizer["blocked"] },
+                                                };
+                            }
+                            <select asp-for="ViewModel.AccountStatus" asp-items="@(new SelectList(statuses, "Value", "Text"))" disabled>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="label">@Localizer["gender"]</label>
+                    <div class="control">
+                        <input id="@HumHum.Backend.DataModels.Gender.Male" class="is-checkradio" type="radio" asp-for="ViewModel.Gender" value="@HumHum.Backend.DataModels.Gender.Male" disabled>
+                        <label for="@HumHum.Backend.DataModels.Gender.Male">@Localizer["male"]</label>
+
+                        <input id="@HumHum.Backend.DataModels.Gender.Female" class="is-checkradio" type="radio" asp-for="ViewModel.Gender" value="@HumHum.Backend.DataModels.Gender.Female" disabled>
+                        <label for="@HumHum.Backend.DataModels.Gender.Female">@Localizer["female"]</label>
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["rating"]</label>
+                        <div class="rateit" data-rateit-value="@(Model.ViewModel.Rating.ToString(CultureInfo.InvariantCulture))" data-rateit-readonly="true">
+                        </div>
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["wallet"]</label>
+                        <input class="input" type="text" asp-for="ViewModel.Wallet" disabled />
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["ordersCount"]</label>
+                        <input class="input" type="text" asp-for="ViewModel.OrdersCount" disabled />
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["completedOrders"]</label>
+                        @{
+                            int ordersCount = Model.ViewModel.Orders.Count(o => o.OrderStatus == OrderStatus.CaptainDroppedOff);
+                        }
+                        <input class="input" type="text" asp-for="@ordersCount" disabled />
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["pendingOrders"]</label>
+                        @{
+                            ordersCount = Model.ViewModel.Orders.Count(o => o.OrderStatus == OrderStatus.AcceptedByCaptain || o.OrderStatus == OrderStatus.CaptainPickedUp);
+                        }
+                        <input class="input" type="text" asp-for="@ordersCount" disabled />
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["cancelledOrders"]</label>
+                        @{
+                            ordersCount = Model.ViewModel.Orders.Count(o => o.OrderStatus == OrderStatus.CanceledByClient || o.OrderStatus == OrderStatus.CanceledByCaptain);
+                        }
+                        <input class="input" type="text" asp-for="@ordersCount" disabled />
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["notAcceptedOrders"]</label>
+                        @{
+                            ordersCount = Model.ViewModel.Orders.Count(o => o.OrderStatus == OrderStatus.Confirmed || o.OrderStatus == OrderStatus.NoCaptainsFound);
+                        }
+                        <input class="input" type="text" asp-for="@ordersCount" disabled />
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["technicalSupportTickets"]</label>
+                        <input class="input" type="text" asp-for="ViewModel.SupportTickets.Count" disabled />
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="label">@Localizer["email"]</label>
+                        <input class="input" type="text" asp-for="ViewModel.Email" disabled />
+                    </div>
+                </div>
+                @if (Model.ViewModel.SavedAddresses?.Count > 0)
+                {
+                    <div class="mt-5 mb-2">
+                        <label class="has-text-weight-bold">@Localizer["addresses"]</label>
+                    </div>
+                    foreach (var address in Model.ViewModel.SavedAddresses)
+                    {
+                        string addressTitle;
+
+                        switch (address.AddressType)
+                        {
+                            case AddressType.Home:
+                                addressTitle = Localizer["homeAddress"];
+                                break;
+                            case AddressType.Work:
+                                addressTitle = Localizer["work"];
+                                break;
+                            case AddressType.Other:
+                                addressTitle = address.OtherAddressType;
+                                break;
+                            default:
+                                addressTitle = "-";
+                                break;
+                        }
+
+                        <div class="field">
+                            <div class="control">
+                                <label class="label">@addressTitle</label>
+                                <input class="input" type="text" value="@address.Address" disabled />
+                            </div>
+                        </div>
+                        @if (!string.IsNullOrWhiteSpace(address.Description))
+                        {
+                            <div class="field">
+                                <div class="control">
+                                    <textarea class="textarea" rows="4" disabled>@address.Description</textarea>
+                                </div>
+                            </div>
+                        }
+                    }
+
+                    <script>
+                        var homeAddress = '@Html.Raw(Localizer["homeAddress"])';
+                        var workAddress = '@Html.Raw(Localizer["work"])';
+                        var addresses = JSON.parse('@Html.Raw(await JsonConvertUtils.SerializeAsync(Model.ViewModel.SavedAddresses))');
+                    </script>
+
+                    <div class="field">
+                        <label class="label">@Localizer["map"]</label>
+                        <div id="addresses-map-container" style="height: 400px;">
+                        </div>
+                    </div>
+                }
+            </form>
+        </div>
+    </div>
+</section>
+@section FooterScripts{
+    <app-script area="admins/clients" name="client-details"></app-script>
+}

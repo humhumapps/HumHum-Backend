@@ -1,0 +1,172 @@
+﻿@page
+@model HumHum.Backend.Areas.Admins.Pages.TechnicalSupport.EmployeesModel
+@section Styles {
+    <stylesheet area="admins/technical-support" name="employees" />
+}
+@section Scripts {
+    <script src="/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script src="/lib/jquery-unobtrusive-ajax/jquery.unobtrusive-ajax.min.js"></script>
+    <script src="/lib/moment-js/moment.min.js"></script>
+}
+@{
+    ViewData["Title"] = Localizer["partnersTechnicalSupport"];
+    var adminPanelViwModel = new AdminPanelViewModel() { Admin = Model.Admin };
+}
+<partial name="../Shared/_AdminPanel.cshtml" model="adminPanelViwModel" />
+<section class="section is-title-bar">
+    <div class="level">
+        <div class="level-left">
+            <div class="level-item">
+                <ul>
+                    <li><a asp-page="/Index">@Localizer["dashboard"]</a></li>
+                    <li><a asp-page="/TechnicalSupport/Employees">@Localizer["partnersTechnicalSupport"]</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="hero is-hero-bar">
+    <div class="hero-body">
+        <div class="level">
+            <div class="level-left">
+                <div class="level-item">
+                    <h1 class="title">
+                        @Localizer["dashboard"]
+                    </h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="section is-main-section">
+    <div class="card has-table has-mobile-sort-spaced">
+        <form method="get">
+            <div class="level table-header">
+                <div class="level-left">
+                    <div class="level-item">
+                        <div class="select">
+                            <select id="page-size-select" name="pageSize" asp-items="@(new SelectList(new int[] { 10, 25, 50, 100 }, Model.PageSize))">
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="level-right">
+                    <div class="level-item">
+                        <input id="search-field" name="search" class="input" value="@Model.Search" />
+                    </div>
+                    <div class="level-item">
+                        <button id="search-button" type="submit" class="button is-link">
+                            <span aria-hidden="true"></span> @Localizer["search"]
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div class="card-content">
+            <div class="table-container">
+                <table class="table is-fullwidth is-striped is-hoverable is-sortable is-bordered">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th></th>
+                            <th>@Localizer["name"]</th>
+                            <th>@Localizer["mobileNumber"]</th>
+                            <th>@Localizer["dateCreated"]</th>
+                            <th>@Localizer["lastUpdate"]</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            for (int i = 0; i < Model.ViewModel.Items.Count; i++)
+                            {
+                                var supportChat = Model.ViewModel.Items[i];
+
+                                var lastMessage = supportChat.Messages?.LastOrDefault();
+                                string rowClass = lastMessage != null && lastMessage.AccountType != SupportChatAccountType.Admin ? "class=\"has-background-danger has-text-white\"" : "";
+
+                                <tr @Html.Raw(rowClass)>
+                                    <td>@(Model.ViewModel.PagedItems.FirstItemOnPage + i)</td>
+                                    <td>
+                                        <figure class="image">
+                                            @{
+                                                var imageSrc = string.IsNullOrWhiteSpace(supportChat.User?.ProfilePhoto) ? "/images/user.png" : supportChat.User.ProfilePhoto;
+                                            }
+                                            <img src="@imageSrc" width="96" height="96" />
+                                        </figure>
+                                    </td>
+                                    <td>@supportChat.User?.Name</td>
+                                    <td dir="ltr">@supportChat.User?.MobileNumber</td>
+                                    <td data-utc-time="@supportChat.CreatedAt.ToLocalTime().ToString("o", CultureInfo.InvariantCulture)"></td>
+                                    <td data-utc-time="@supportChat.UpdatedAt.ToLocalTime().ToString("o", CultureInfo.InvariantCulture)"></td>
+                                    <td>
+                                        <div class="level">
+                                            <div class="level-right">
+                                                <div class="level-item">
+                                                    <a class="button is-info" asp-page="/TechnicalSupport/EmployeesSupportChat" asp-route-id="@supportChat.User.Id">
+                                                        @Localizer["chat"]
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="container pagination-container">
+                <nav aria-label="pagination">
+                    @{
+                        string pageUrl = Url.PageLink(pageName: "/TechnicalSupport/Employees", values: new
+                        {
+                            area = "Admins"
+                        });
+
+                        @Html.PagedListPager((IPagedList)Model.ViewModel.PagedItems, (int page) =>
+                    {
+                    string finalUrl = QueryHelpers.AddQueryString(pageUrl, new Dictionary<string, string> {
+                    { "page" , page.ToString(CultureInfo.InvariantCulture)},
+                    { "pageSize" , Model.PageSize.ToString(CultureInfo.InvariantCulture)},
+                    { "filter" , Model.Search ?? "" }
+                    });
+
+                    return finalUrl;
+                    }, PaginationRenderOptions)
+                    }
+                </nav>
+            </div>
+        </div>
+    </div>
+</section>
+@section FooterScripts{
+    @*    <script type="module">
+            importScripts('https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js');
+            importScripts('https://www.gstatic.com/firebasejs/8.10.0/firebase-messaging.js');
+            // TODO: Add SDKs for Firebase products that you want to use
+            // https://firebase.google.com/docs/web/setup#available-libraries
+
+            // Your web app's Firebase configuration
+            // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+            const firebaseConfig = {
+                apiKey: "AIzaSyAivE72hp-q3IqPZ2HdfCeJtojJzjCP3N8",
+                authDomain: "chrome-lambda-312411.firebaseapp.com",
+                projectId: "chrome-lambda-312411",
+                storageBucket: "chrome-lambda-312411.appspot.com",
+                messagingSenderId: "506177422876",
+                appId: "1:506177422876:web:2bfc2a89ae70d1f5dfc1d9",
+                measurementId: "G-GWKP1XLH08"
+            };
+
+            // Initialize Firebase
+            const app = initializeApp(firebaseConfig);
+        </script>*@
+    <script>
+        const newMessageTitle = '@Html.Raw(Localizer["appName"])';
+        const newMessageNotificationMessage = '@Html.Raw(Localizer["newEmployeeMessage"])';
+    </script>
+    <script src="/lib/signalr/signalr.min.js"></script>
+
+    <app-script area="admins/technical-support" name="employees"></app-script>
+}

@@ -1,0 +1,524 @@
+﻿@page
+@model HumHum.Backend.Areas.Admins.Pages.SettingsModel
+@section Styles {
+    <stylesheet area="admins" name="settings" />
+}
+@section Scripts {
+    <script src="/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script src="/lib/jquery-unobtrusive-ajax/jquery.unobtrusive-ajax.min.js"></script>
+
+    <app-script area="admins" name="settings"></app-script>
+}
+@{
+    ViewData["Title"] = Localizer["settings"];
+    var adminPanelViwModel = new AdminPanelViewModel() { Admin = Model.Admin };
+}
+<partial name="Shared/_AdminPanel.cshtml" model="adminPanelViwModel" />
+<section class="section is-title-bar">
+    <div class="level">
+        <div class="level-left">
+            <div class="level-item">
+                <ul>
+                    <li><a asp-page="/Index">@Localizer["dashboard"]</a></li>
+                    <li><a asp-page="/Settings">@Localizer["settings"]</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="hero is-hero-bar">
+    <div class="hero-body">
+        <div class="level">
+            <div class="level-left">
+                <div class="level-item">
+                    <h1 class="title">
+                        @Localizer["settings"]
+                    </h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+@{
+    var daysOfWeek = new[] {
+        new { Value = DayOfWeek.Saturday, Text = Localizer["saturday"] },
+        new { Value = DayOfWeek.Sunday, Text = Localizer["sunday"] },
+        new { Value = DayOfWeek.Monday, Text = Localizer["monday"] },
+        new { Value = DayOfWeek.Tuesday, Text = Localizer["tuesday"] },
+        new { Value = DayOfWeek.Wednesday, Text = Localizer["wednesday"] },
+        new { Value = DayOfWeek.Thursday, Text = Localizer["thursday"] },
+        new { Value = DayOfWeek.Friday, Text = Localizer["friday"] },
+    };
+
+    var amountTypes = new[] {
+        new { Value = HumHum.Backend.DataModels.AmountType.Value, Text = Localizer["fixedValue"] },
+        new { Value = HumHum.Backend.DataModels.AmountType.Percentage, Text = Localizer["percentage"] },
+    };
+}
+<section class="section is-main-section">
+    <div class="card has-table has-mobile-sort-spaced">
+        <header class="card-header">
+            <div class="container tabs-container">
+                <div class="tabs is-toggle is-fullwidth is-centered" id="tabs">
+                    <ul>
+                        <li class="is-active" data-tab="1">
+                            <a>@Localizer["generalSettings"]</a>
+                        </li>
+                        <li data-tab="2">
+                            <a>@Localizer["captains"]</a>
+                        </li>
+                        <li data-tab="3">
+                            <a>@Localizer["clients"]</a>
+                        </li>
+                        <li data-tab="4">
+                            <a>@Localizer["ordersAndStores"]</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+        <div class="card-content">
+            <form id="settings-form" method="post" enctype="multipart/form-data" data-ajax="true" data-ajax-method="post" data-ajax-begin="onBegin" data-ajax-success="onSuccess" data-ajax-failure="onFailure" data-ajax-complete="onComplete">
+                <div class="content has-text-danger validation-summary-errors"></div>
+                <div id="tab-content">
+                    <div class="container is-active" data-content="1">
+                        <div class="field">
+                            <div class="control mb-5">
+                                <input class="is-checkradio" type="checkbox" asp-for="ViewModel.ActivateComingSoonMode" checked="@(Model.ViewModel.ActivateComingSoonMode)" />
+                                <label asp-for="ViewModel.ActivateComingSoonMode">@Localizer["activateComingSoonMode"]</label>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control mb-5">
+                                <label class="label" asp-for="ViewModel.ComingSoonArabicTitle">@Localizer["comingSoonArabicTitle"]</label>
+                                <input class="input" type="text" asp-for="ViewModel.ComingSoonArabicTitle" />
+                                <span asp-validation-for="ViewModel.ComingSoonArabicTitle" class="help is-danger"></span>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control mb-5">
+                                <label class="label" asp-for="ViewModel.ComingSoonEnglishTitle">@Localizer["comingSoonEnglishTitle"]</label>
+                                <input class="input" type="text" asp-for="ViewModel.ComingSoonEnglishTitle" />
+                                <span asp-validation-for="ViewModel.ComingSoonEnglishTitle" class="help is-danger"></span>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control mb-5">
+                                <label class="label" asp-for="ViewModel.ComingSoonArabicMessage">@Localizer["comingSoonArabicMessage"]</label>
+                                <textarea class="textarea" asp-for="ViewModel.ComingSoonArabicMessage" rows="4"></textarea>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control mb-5">
+                                <label class="label" asp-for="ViewModel.ComingSoonEnglishMessage">@Localizer["comingSoonEnglishMessage"]</label>
+                                <textarea class="textarea" asp-for="ViewModel.ComingSoonEnglishMessage" rows="4"></textarea>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control mb-5">
+                                <label class="label" asp-for="ViewModel.ComingSoonModeDate">@Localizer["comingSoonModeDate"]</label>
+                                <input class="input" type="datetime-local" asp-for="ViewModel.ComingSoonModeDate" />
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control">
+                                <label class="label">@Localizer["comingSoonImage"]</label>
+                                <div class="file is-left has-name">
+                                    <label class="file-label">
+                                        <input class="file-input" type="file" asp-for="ComingSoonImageFile" accept=".png, .jpg, .jpeg, .gif">
+                                        <input type="hidden" asp-for="@Model.ViewModel.ComingSoonImage" />
+                                        <span class="file-cta">
+                                            <span class="file-icon">
+                                                <i class="fas fa-upload"></i>
+                                            </span>
+                                            <span class="file-label">
+                                                @Localizer["chooseImage"]
+                                            </span>
+                                        </span>
+                                        <span id="coming-soon-image-file-name" class="file-name">
+                                            @if (string.IsNullOrWhiteSpace(Model.ViewModel.ComingSoonImage))
+                                            {
+                                                @Localizer["noSelectedImage"]
+                                            }
+                                            else
+                                            {
+                                                @Model.ViewModel.ComingSoonImage
+                                            }
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control mb-5">
+                                <label class="label">@Localizer["arabicTermsAndConditions"]</label>
+                                <textarea class="textarea" asp-for="ViewModel.ArabicTermsAndConditions" rows="4"></textarea>
+                                <span asp-validation-for="ViewModel.ArabicTermsAndConditions" class="help is-danger"></span>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control mb-5">
+                                <label class="label">@Localizer["arabicPrivacyPolicy"]</label>
+                                <textarea class="textarea" asp-for="ViewModel.ArabicPrivacyPolicy" rows="4"></textarea>
+                                <span asp-validation-for="ViewModel.ArabicPrivacyPolicy" class="help is-danger"></span>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control mb-5">
+                                <label class="label">@Localizer["englishTermsAndConditions"]</label>
+                                <textarea class="textarea" asp-for="ViewModel.EnglishTermsAndConditions" rows="4"></textarea>
+                                <span asp-validation-for="ViewModel.EnglishTermsAndConditions" class="help is-danger"></span>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control mb-5">
+                                <label class="label">@Localizer["englishPrivacyPolicy"]</label>
+                                <textarea class="textarea" asp-for="ViewModel.EnglishPrivacyPolicy" rows="4"></textarea>
+                                <span asp-validation-for="ViewModel.EnglishPrivacyPolicy" class="help is-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="container" data-content="2">
+                        <div class="field">
+                            <div class="control mb-5">
+                                <input class="is-checkradio" type="checkbox" asp-for="ViewModel.AutomaticCaptainsApproval" checked="@(Model.ViewModel.AutomaticCaptainsApproval)" />
+                                <label asp-for="ViewModel.AutomaticCaptainsApproval">@Localizer["automaticCaptainsApproval"]</label>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control mb-5">
+                                <input class="is-checkradio" type="checkbox" asp-for="ViewModel.AutomaticCaptainsPayouts" checked="@(Model.ViewModel.AutomaticCaptainsPayouts)" />
+                                <label asp-for="ViewModel.AutomaticCaptainsPayouts">@Localizer["automaticCaptainsPayouts"]</label>
+                            </div>
+                        </div>
+                        <div class="field is-grouped mb-5">
+                            <div class="control">
+                                <input class="is-checkradio" type="checkbox" asp-for="ViewModel.ActivateFreeCaptainsDay" checked="@(Model.ViewModel.ActivateFreeCaptainsDay)" />
+                                <label asp-for="ViewModel.ActivateFreeCaptainsDay">@Localizer["activateFreeCaptainsDay"]</label>
+                            </div>
+                            <div class="control">
+                                <div class="select">
+                                    <select asp-for="ViewModel.CaptainsFreeDayOfWeek" asp-items="@(new SelectList(daysOfWeek, "Value", "Text"))">
+                                    </select>
+                                </div>
+                                <span asp-validation-for="ViewModel.CaptainsFreeDayOfWeek" class="help is-danger"></span>
+                            </div>
+                        </div>
+                        <div class="field is-grouped mb-5">
+                            <div class="control">
+                                <input class="is-checkradio" type="checkbox" asp-for="ViewModel.ActivateAutomaticCaptainsAccountsClosing" checked="@(Model.ViewModel.ActivateFreeCaptainsDay)" />
+                                <label asp-for="ViewModel.ActivateAutomaticCaptainsAccountsClosing">@Localizer["activateAutomaticCaptainsAccountsClosing"]</label>
+                            </div>
+                            <div class="control">
+                                <div class="select">
+                                    <select asp-for="ViewModel.CaptainsAccountsClosingDayOfWeek" asp-items="@(new SelectList(daysOfWeek, "Value", "Text"))">
+                                    </select>
+                                </div>
+                                <span asp-validation-for="ViewModel.CaptainsAccountsClosingDayOfWeek" class="help is-danger"></span>
+                            </div>
+                            <div class="control">
+                                <input class="input" type="time" asp-for="ViewModel.CaptainsAccountsClosingTime" />
+                                <span asp-validation-for="ViewModel.CaptainsAccountsClosingTime" class="help is-danger"></span>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control mb-5">
+                                <label class="label">@Localizer["captainFeesLimit"]</label>
+                                <input class="input" type="number" asp-for="ViewModel.CaptainFeesLimit" min="0" step="0.01" required />
+                                <span asp-validation-for="ViewModel.CaptainFeesLimit" class="help is-danger"></span>
+                            </div>
+                        </div>
+                        <label class="label">@Localizer["captainPerOrderComission"]</label>
+                        <div class="field is-grouped mb-5">
+                            <div class="control">
+                                <div class="select">
+                                    <select asp-for="ViewModel.CaptainPerOrderCommissionType" asp-items="@(new SelectList(amountTypes, "Value", "Text"))" required>
+                                    </select>
+                                </div>
+                                <span asp-validation-for="ViewModel.CaptainPerOrderCommissionType" class="help is-danger"></span>
+                            </div>
+                            <div class="control is-expanded">
+                                <input class="input" type="number" asp-for="ViewModel.CaptainPerOrderCommission" min="0" step="0.01" required />
+                                <span asp-validation-for="ViewModel.CaptainPerOrderCommission" class="help is-danger"></span>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control mb-5">
+                                <label class="label">@(string.Format("{0} ({1})", Localizer["captainsDispatchingDistance"], Localizer["airDistance"]))</label>
+                                <input class="input" type="number" asp-for="ViewModel.CaptainsDispatchingDistance" min="1" required />
+                                <span asp-validation-for="ViewModel.CaptainsDispatchingDistance" class="help is-danger"></span>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control mb-5">
+                                <label class="label">@(string.Format("{0} ({1})", Localizer["captainsSearchDistanceIncrease"], Localizer["airDistance"]))</label>
+                                <input class="input" type="number" asp-for="ViewModel.CaptainsDispatchingDistanceIncrease" min="0" required />
+                                <span asp-validation-for="ViewModel.CaptainsDispatchingDistanceIncrease" class="help is-danger"></span>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control mb-5">
+                                <label class="label">@Localizer["dispatchingRetries"]</label>
+                                <input class="input" type="number" asp-for="ViewModel.DispatchingRetries" min="1" required />
+                                <span asp-validation-for="ViewModel.DispatchingRetries" class="help is-danger"></span>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control mb-5">
+                                <label class="label">@Localizer["captainsResponseTimeout"]</label>
+                                <input class="input" type="number" asp-for="ViewModel.CaptainsResponseTimeout" min="10" max="30" required />
+                                <span asp-validation-for="ViewModel.CaptainsResponseTimeout" class="help is-danger"></span>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control mb-5">
+                                <label class="label">@Localizer["captainLocationUpdateInterval"]</label>
+                                <input class="input" type="number" asp-for="ViewModel.CaptainLocationUpdateInterval" min="5" required />
+                                <span asp-validation-for="ViewModel.CaptainLocationUpdateInterval" class="help is-danger"></span>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control mb-5">
+                                <label class="label">@Localizer["captainLastLocationUpdateLimit"]</label>
+                                <input class="input" type="number" asp-for="ViewModel.CaptainLastLocationUpdateLimit" min="5" required />
+                                <span asp-validation-for="ViewModel.CaptainLastLocationUpdateLimit" class="help is-danger"></span>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control mb-5">
+                                <label class="label">@Localizer["orderRetriesTimeInterval"]</label>
+                                <input class="input" type="number" asp-for="ViewModel.OrderRetriesTimeInterval" min="5" required />
+                                <span asp-validation-for="ViewModel.OrderRetriesTimeInterval" class="help is-danger"></span>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control mb-5">
+                                <label class="label">@Localizer["orderDispatchingTimeout"]</label>
+                                <input class="input" type="number" asp-for="ViewModel.OrderDispatchingTimeout" min="5" required />
+                                <span asp-validation-for="ViewModel.OrderDispatchingTimeout" class="help is-danger"></span>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control mb-5">
+                                <label class="label">@Localizer["deliveryInitialPrice"]</label>
+                                <input class="input" type="number" asp-for="ViewModel.DeliveryInitialPrice" step="0.01" required />
+                                <span asp-validation-for="ViewModel.DeliveryInitialPrice" class="help is-danger"></span>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control mb-5">
+                                <label class="label">@(string.Format("{0} ({1})", Localizer["deliveryInitialDistance"], Localizer["groundDistance"]))</label>
+                                <input class="input" type="number" asp-for="ViewModel.DeliveryInitialDistance" required />
+                                <span asp-validation-for="ViewModel.DeliveryInitialDistance" class="help is-danger"></span>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control mb-5">
+                                <label class="label">@(string.Format("{0} ({1})", Localizer["deliveryPricePerKilometer"], Localizer["groundDistance"]))</label>
+                                <input class="input" type="number" asp-for="ViewModel.DeliveryPricePerKilometer" step="0.01" required />
+                                <span asp-validation-for="ViewModel.DeliveryPricePerKilometer" class="help is-danger"></span>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control mb-5">
+                                <label class="label">@Localizer["androidCaptainAppVersion"]</label>
+                                <input class="input" type="number" asp-for="ViewModel.AndroidCaptainAppVersion" required />
+                                <span asp-validation-for="ViewModel.AndroidCaptainAppVersion" class="help is-danger"></span>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control mb-5">
+                                <label class="label">@Localizer["androidCaptainAppDate"]</label>
+                                <input class="input" type="date" asp-for="ViewModel.AndroidCaptainAppDate" />
+                                <span asp-validation-for="ViewModel.AndroidCaptainAppDate" class="help is-danger"></span>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control mb-5">
+                                <label class="label">@Localizer["iOSCaptainAppVersion"]</label>
+                                <input class="input" type="number" asp-for="ViewModel.iOSCaptainAppVersion" required />
+                                <span asp-validation-for="ViewModel.iOSCaptainAppVersion" class="help is-danger"></span>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control mb-5">
+                                <label class="label">@Localizer["iOSCaptainAppDate"]</label>
+                                <input class="input" type="date" asp-for="ViewModel.iOSCaptainAppDate" />
+                                <span asp-validation-for="ViewModel.iOSCaptainAppDate" class="help is-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="container" data-content="3">
+                        <div class="field">
+                            <div class="control mb-5">
+                                <label class="label">@Localizer["androidClientAppVersion"]</label>
+                                <input class="input" type="number" asp-for="ViewModel.AndroidClientAppVersion" required />
+                                <span asp-validation-for="ViewModel.AndroidClientAppVersion" class="help is-danger"></span>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control mb-5">
+                                <label class="label">@Localizer["androidClientAppDate"]</label>
+                                <input class="input" type="date" asp-for="ViewModel.AndroidClientAppDate" />
+                                <span asp-validation-for="ViewModel.AndroidClientAppDate" class="help is-danger"></span>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control mb-5">
+                                <label class="label">@Localizer["iOSClientAppVersion"]</label>
+                                <input class="input" type="number" asp-for="ViewModel.iOSClientAppVersion" required />
+                                <span asp-validation-for="ViewModel.iOSClientAppVersion" class="help is-danger"></span>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control mb-5">
+                                <label class="label">@Localizer["iOSClientAppDate"]</label>
+                                <input class="input" type="date" asp-for="ViewModel.iOSClientAppDate" />
+                                <span asp-validation-for="ViewModel.iOSClientAppDate" class="help is-danger"></span>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control mb-5">
+                                <label class="label">@Localizer["addressPickerTimeLimit"]</label>
+                                <input class="input" type="number" asp-for="ViewModel.AddressPickerTimeLimit" min="1" required />
+                                <span asp-validation-for="ViewModel.AddressPickerTimeLimit" class="help is-danger"></span>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control mb-5">
+                                <label class="label">@Localizer["clientOngoingOrdersLimit"]</label>
+                                <input class="input" type="number" asp-for="ViewModel.ClientOngoingOrdersLimit" min="1" required />
+                                <span asp-validation-for="ViewModel.ClientOngoingOrdersLimit" class="help is-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="container" data-content="4">
+                        <label class="label">@Localizer["storePerOrderCommission"]</label>
+                        <div class="field is-grouped mb-5">
+                            <div class="control">
+                                <div class="select">
+                                    <select asp-for="ViewModel.StorePerOrderCommissionType" asp-items="@(new SelectList(amountTypes, "Value", "Text"))" required>
+                                    </select>
+                                </div>
+                                <span asp-validation-for="ViewModel.StorePerOrderCommissionType" class="help is-danger"></span>
+                            </div>
+                            <div class="control is-expanded">
+                                <input class="input" type="number" asp-for="ViewModel.StorePerOrderCommission" min="0" step="0.01" required />
+                                <span asp-validation-for="ViewModel.StorePerOrderCommission" class="help is-danger"></span>
+                            </div>
+                        </div>
+                        <label class="label">@Localizer["serviceFees"]</label>
+                        <div class="field is-grouped mb-5">
+                            <div class="control">
+                                <div class="select">
+                                    <select asp-for="ViewModel.ServiceFeesType" asp-items="@(new SelectList(amountTypes, "Value", "Text"))" required>
+                                    </select>
+                                </div>
+                                <span asp-validation-for="ViewModel.ServiceFeesType" class="help is-danger"></span>
+                            </div>
+                            <div class="control is-expanded">
+                                <input class="input" type="number" asp-for="ViewModel.ServiceFees" min="0" step="0.01" required />
+                                <span asp-validation-for="ViewModel.ServiceFees" class="help is-danger"></span>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control mb-5">
+                                <label class="label">@Localizer["vatPercentageValue"]</label>
+                                <input class="input" type="number" asp-for="ViewModel.VatPercentage" min="0" max="100" required />
+                                <span asp-validation-for="ViewModel.VatPercentage" class="help is-danger"></span>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control mb-5">
+                                <label class="label">@(string.Format("{0} ({1})", Localizer["storesSearchDistance"], Localizer["airDistance"]))</label>
+                                <input class="input" type="number" asp-for="ViewModel.StoresSearchDistance" required />
+                                <span asp-validation-for="ViewModel.StoresSearchDistance" class="help is-danger"></span>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control mb-5">
+                                <label class="label">@(string.Format("{0} ({1})", Localizer["nearbyPickUpDistance"], Localizer["airDistance"]))</label>
+                                <input class="input" type="number" asp-for="ViewModel.NearbyPickUpSearchDistance" required />
+                                <span asp-validation-for="ViewModel.NearbyPickUpSearchDistance" class="help is-danger"></span>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control mb-5">
+                                <label class="label">@(string.Format("{0} ({1})", Localizer["nearbyDropOffDistance"], Localizer["airDistance"]))</label>
+                                <input class="input" type="number" asp-for="ViewModel.NearbyDropOffSearchDistance" required />
+                                <span asp-validation-for="ViewModel.NearbyDropOffSearchDistance" class="help is-danger"></span>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control mb-5">
+                                <input class="is-checkradio" type="checkbox" asp-for="ViewModel.ActivateFastShippingService" checked="@(Model.ViewModel.ActivateFastShippingService)" />
+                                <label asp-for="ViewModel.ActivateFastShippingService">@Localizer["fastShippingService"]</label>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control mb-5">
+                                <input class="is-checkradio" type="checkbox" asp-for="ViewModel.AllowMultipleDiscounts" checked="@(Model.ViewModel.AllowMultipleDiscounts)" />
+                                <label asp-for="ViewModel.AllowMultipleDiscounts">@Localizer["allowMultipleDiscounts"]</label>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control mb-5">
+                                <input class="is-checkradio" type="checkbox" asp-for="ViewModel.AllowSendingOrdersDataToTGA" checked="@(Model.ViewModel.AllowSendingOrdersDataToTGA)" />
+                                <label asp-for="ViewModel.AllowSendingOrdersDataToTGA">@Localizer["allowSendingOrdersToTga"]</label>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control mb-5">
+                                <input class="is-checkradio" type="checkbox" asp-for="ViewModel.AllowSendingOrdersToCITC" checked="@(Model.ViewModel.AllowSendingOrdersToCITC)" />
+                                <label asp-for="ViewModel.AllowSendingOrdersToCITC">@Localizer["allowSendingOrdersDataToCITC"]</label>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control mb-5">
+                                <label class="label">@Localizer["androidEmployeeAppVersion"]</label>
+                                <input class="input" type="number" asp-for="ViewModel.AndroidEmployeeAppVersion" required />
+                                <span asp-validation-for="ViewModel.AndroidEmployeeAppVersion" class="help is-danger"></span>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control mb-5">
+                                <label class="label">@Localizer["androidEmployeeAppDate"]</label>
+                                <input class="input" type="date" asp-for="ViewModel.AndroidEmployeeAppDate" />
+                                <span asp-validation-for="ViewModel.AndroidEmployeeAppDate" class="help is-danger"></span>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control mb-5">
+                                <label class="label">@Localizer["iOSEmployeeAppVersion"]</label>
+                                <input class="input" type="number" asp-for="ViewModel.iOSEmployeeAppVersion" required />
+                                <span asp-validation-for="ViewModel.iOSEmployeeAppVersion" class="help is-danger"></span>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control mb-5">
+                                <label class="label">@Localizer["iOSEmployeeAppDate"]</label>
+                                <input class="input" type="date" asp-for="ViewModel.iOSEmployeeAppDate" />
+                                <span asp-validation-for="ViewModel.iOSEmployeeAppDate" class="help is-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                @if (Model.Admin.CanWrite(Admin.SettingsPermission))
+                {
+                    <div class="field">
+                        <div class="control mb-5">
+                            <label class="label">@Localizer["enterYourPassword"]</label>
+                            <input class="input" type="password" asp-for="ViewModel.AdminPassword" required />
+                            <span asp-validation-for="ViewModel.AdminPassword" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field is-grouped is-grouped-right">
+                        <div class="control">
+                            <button class="button is-primary is-rounded" type="submit">@Localizer["save"]</button>
+                        </div>
+                    </div>
+                }
+            </form>
+        </div>
+    </div>
+</section>

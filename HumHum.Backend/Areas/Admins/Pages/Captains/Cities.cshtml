@@ -1,0 +1,385 @@
+﻿@page
+@model HumHum.Backend.Areas.Admins.Pages.Captains.CitiesModel
+@section Styles {
+    <link href="/lib/select2/css/select2.min.css" rel="stylesheet" type="text/css">
+    <stylesheet area="admins/captains" name="cities" />
+}
+@section Scripts {
+    <script src="/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script src="/lib/jquery-unobtrusive-ajax/jquery.unobtrusive-ajax.min.js"></script>
+    <script src=@Html.Raw($"https://maps.google.com/maps/api/js?libraries=places,geometry&key={Model.GeoConfiguration.GoogleMapsApiKey}") type="text/javascript"></script>
+    <script src="/lib/jquery-locationpicker/locationpicker.jquery.min.js"></script>
+    <script src="/lib/select2/js/select2.full.min.js"></script>
+    <script src="@Html.Raw(Model.IsRightToLeft() ? "/lib/select2/js/i18n/ar.js" : "/lib/select2/js/i18n/en.js")"></script>
+
+    <app-script area="admins/captains" name="cities"></app-script>
+}
+@{
+    ViewData["Title"] = Localizer["cities"];
+    var adminPanelViwModel = new AdminPanelViewModel() { Admin = Model.Admin };
+}
+<partial name="../Shared/_AdminPanel.cshtml" model="adminPanelViwModel" />
+<section class="section is-title-bar">
+    <div class="level">
+        <div class="level-left">
+            <div class="level-item">
+                <ul>
+                    <li><a asp-page="/Captains/Index">@Localizer["captains"]</a></li>
+                    <li><a asp-page="/Captains/Cities">@Localizer["cities"]</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="hero is-hero-bar">
+    <div class="hero-body">
+        <div class="level">
+            <div class="level-left">
+                <div class="level-item">
+                    <h1 class="title">
+                        @Localizer["dashboard"]
+                    </h1>
+                </div>
+            </div>
+            @{
+                bool canAdd = Model.Admin.CanAdd(Admin.CitiesPermission);
+            }
+            @if (canAdd)
+            {
+                <div class="level-right">
+                    <div class="level-item">
+                        <div class="buttons is-right">
+                            <a id="new-button" class="button is-medium is-primary">
+                                <span class="icon">
+                                    <i class="mdi mdi-plus"></i>
+                                </span>
+                                <span>@Localizer["new"]</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+<section class="section is-main-section">
+    <div class="card has-table has-mobile-sort-spaced">
+        <header class="card-header">
+            <p class="card-header-title">
+                <span class="icon"><i class="mdi mdi-account-multiple"></i></span>
+                @Localizer["cities"]
+            </p>
+            <a asp-page="/Captains/Cities" class="card-header-icon">
+                <span class="icon"><i class="mdi mdi-reload"></i></span>
+            </a>
+        </header>
+        <div class="card-content">
+            <div class="table-container">
+
+                <table class="table is-fullwidth is-striped is-hoverable is-sortable is-bordered">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>@Localizer["arabicName"]</th>
+                            <th>@Localizer["englishName"]</th>
+                            <th>@Localizer["serviceStatus"]</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            bool canEdit = Model.Admin.CanWrite(Admin.CitiesPermission);
+                            bool canDelete = Model.Admin.CanDelete(Admin.CitiesPermission);
+
+                            for (int i = 0; i < Model.Cities.Count; i++)
+                            {
+                                var city = Model.Cities[i];
+
+                                var serviceStatus = ""; var serviceStatusColorClass = "";
+
+                                switch (city.ServiceStatus)
+                                {
+                                    case HumHum.Backend.DataModels.ServiceStatus.Available:
+                                        serviceStatus = Localizer["availableService"].Value;
+                                        serviceStatusColorClass = "has-text-success";
+                                        break;
+                                    case HumHum.Backend.DataModels.ServiceStatus.Partial:
+                                        serviceStatus = Localizer["partialService"].Value;
+                                        serviceStatusColorClass = "has-text-warning";
+                                        break;
+                                    case HumHum.Backend.DataModels.ServiceStatus.NotAvailable:
+                                        serviceStatus = Localizer["notAvailableService"].Value;
+                                        serviceStatusColorClass = "has-text-danger";
+                                        break;
+                                }
+
+                                <tr>
+                                    <td>@(i + 1)</td>
+                                    <td>@city.ArabicName</td>
+                                    <td>@city.EnglishName</td>
+                                    <td class="@serviceStatusColorClass has-text-weight-bold is-size-5">@serviceStatus</td>
+                                    <td>
+                                        <div class="buttons is-right">
+                                            @if (canEdit)
+                                            {
+                                                <a class="button is-success edit-city-button" data-id="@city.Id">
+                                                    @Localizer["edit"]
+                                                </a>
+                                            }
+                                            @if (canDelete)
+                                            {
+                                                <a class="button is-danger delete-city-button" data-id="@city.Id">
+                                                    @Localizer["delete"]
+                                                </a>
+                                            }
+                                        </div>
+                                    </td>
+                                    <td style="display: none;">
+                                        <div id="@city.Id" data-city="@(await JsonConvertUtils.SerializeAsync(city))"></div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+@{
+    var serviceStatuses = new[] {
+        new { Value = (int)HumHum.Backend.DataModels.ServiceStatus.Available, Text = Localizer["availableService"] },
+        new { Value = (int)HumHum.Backend.DataModels.ServiceStatus.Partial, Text = Localizer["partialService"] },
+        new { Value = (int)HumHum.Backend.DataModels.ServiceStatus.NotAvailable, Text = Localizer["notAvailableService"] },
+    };
+}
+@if (canAdd)
+{
+    <!-- Add Dialog Start -->
+    <div id="add-city-dialog" class="modal">
+        <div class="modal-background jb-modal-close"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">@Localizer["addCity"]</p>
+                <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+            </header>
+            <form id="add-city-form" method="post" enctype="application/x-www-form-urlencoded" asp-page-handler="Add" data-ajax="true" data-ajax-method="post" data-ajax-begin="onBegin" data-ajax-success="onAddSuccess" data-ajax-failure="onFailure" data-ajax-complete="onComplete">
+                <section class="modal-card-body">
+                    <div class="content has-text-danger validation-summary-errors"></div>
+                    <div class="field">
+                        <label class="label">@Localizer["citcRegion"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="AddCityViewModel.CITCRegionId">
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["citcCity"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="AddCityViewModel.CITCCityId">
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["arabicName"]</label>
+                            <input class="input" type="text" asp-for="AddCityViewModel.ArabicName" required autofocus />
+                            <span asp-validation-for="AddCityViewModel.ArabicName" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["englishName"]</label>
+                            <input class="input" type="text" asp-for="AddCityViewModel.EnglishName" required />
+                            <span asp-validation-for="AddCityViewModel.EnglishName" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["serviceStatus"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="AddCityViewModel.ServiceStatus" asp-items="@(new SelectList(serviceStatuses, "Value", "Text"))" required>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field target-stores-field">
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="AddCityViewModel.TargetStores">
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field map-field">
+                        <div class="control">
+                            <label class="label">@Localizer["searchMap"]</label>
+                            <input id="search-add-service-zone-map" class="input" type="text" />
+                        </div>
+                    </div>
+                    <div class="field map-field">
+                        <label class="label">@Localizer["serviceZone"]</label>
+                        <div id="add-service-zone-map-container" style="height: 400px;">
+                        </div>
+                    </div>
+                    <div class="field is-grouped map-field">
+                        <div class="control">
+                            <button class="button is-success add-point" type="button">
+                                @Localizer["addPoint"]
+                            </button>
+                        </div>
+                        <div class="control">
+                            <button class="button is-warning undo-point" type="button">
+                                @Localizer["undo"]
+                            </button>
+                        </div>
+                        <div class="control">
+                            <button class="button is-danger remove-all-points" type="button">
+                                @Localizer["removeAll"]
+                            </button>
+                        </div>
+                    </div>
+                    <input type="hidden" asp-for="AddCityViewModel.ServiceZone" />
+                </section>
+                <footer class="modal-card-foot">
+                    <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                    <button class="button is-primary jb-modal-save" type="submit">@Localizer["save"]</button>
+                </footer>
+            </form>
+        </div>
+        <button class="modal-close is-large" aria-label="close"></button>
+    </div>
+    <!-- Add Dialog End -->
+}
+@if (canEdit)
+{
+    <!-- Edit Dialog Start -->
+    <div id="edit-city-dialog" class="modal">
+        <div class="modal-background jb-modal-close"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">@Localizer["editCity"]</p>
+                <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+            </header>
+            <form id="edit-city-form" method="post" asp-page-handler="Edit" data-ajax="true" data-ajax-method="post" data-ajax-begin="onBegin" data-ajax-success="onEditSuccess" data-ajax-failure="onFailure" data-ajax-complete="onComplete">
+                <section class="modal-card-body">
+                    <div class="content has-text-danger validation-summary-errors"></div>
+                    <input asp-for="EditCityViewModel.Id" type="hidden" />
+                    <div class="field">
+                        <label class="label">@Localizer["citcRegion"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="EditCityViewModel.CITCRegionId">
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["citcCity"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="EditCityViewModel.CITCCityId">
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["arabicName"]</label>
+                            <input class="input" type="text" asp-for="EditCityViewModel.ArabicName" required autofocus />
+                            <span asp-validation-for="EditCityViewModel.ArabicName" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                            <label class="label">@Localizer["englishName"]</label>
+                            <input class="input" type="text" asp-for="EditCityViewModel.EnglishName" required />
+                            <span asp-validation-for="EditCityViewModel.EnglishName" class="help is-danger"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">@Localizer["serviceStatus"]</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="EditCityViewModel.ServiceStatus" asp-items="@(new SelectList(serviceStatuses, "Value", "Text"))" required>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field target-stores-field">
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="EditCityViewModel.TargetStores">
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field map-field">
+                        <div class="control">
+                            <label class="label">@Localizer["searchMap"]</label>
+                            <input id="search-edit-service-zone-map" class="input" type="text" />
+                        </div>
+                    </div>
+                    <div class="field map-field">
+                        <label class="label">@Localizer["serviceZone"]</label>
+                        <div id="edit-service-zone-map-container" style="height: 400px;">
+                        </div>
+                    </div>
+                    <div class="field is-grouped map-field">
+                        <div class="control">
+                            <button class="button is-success add-point" type="button">
+                                @Localizer["addPoint"]
+                            </button>
+                        </div>
+                        <div class="control">
+                            <button class="button is-warning undo-point" type="button">
+                                @Localizer["undo"]
+                            </button>
+                        </div>
+                        <div class="control">
+                            <button class="button is-danger remove-all-points" type="button">
+                                @Localizer["removeAll"]
+                            </button>
+                        </div>
+                    </div>
+                    <input type="hidden" asp-for="EditCityViewModel.ServiceZone" />
+                </section>
+                <footer class="modal-card-foot">
+                    <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                    <button class="button is-primary jb-modal-save" type="submit">@Localizer["save"]</button>
+                </footer>
+            </form>
+        </div>
+        <button class="modal-close is-large jb-modal-close" aria-label="close"></button>
+    </div>
+    <!-- Edit Dialogs End -->
+}
+@if (canDelete)
+{
+    <!-- Delete Dialog Start -->
+    <div id="delete-city-dialog" class="modal">
+        <div class="modal-background jb-modal-close"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">@Localizer["confirmDelete"]</p>
+                <button class="delete jb-modal-close close-dialog-button" aria-label="close"></button>
+            </header>
+            <section class="modal-card-body">
+                <p>@Localizer["confirmDeleteCity"] <b id="deleted-city-name"></b></p>
+            </section>
+            <footer class="modal-card-foot">
+                <form method="post" asp-page-handler="Delete">
+                    <input name="Id" type="hidden" />
+                    <button class="button jb-modal-close cancel-dialog-button" type="button">@Localizer["cancel"]</button>
+                    <button class="button is-danger jb-modal-close confirm-delete-city-button" type="submit">@Localizer["delete"]</button>
+                </form>
+            </footer>
+        </div>
+        <button class="modal-close is-large jb-modal-close" aria-label="close"></button>
+    </div>
+    <!-- Delete Dialog End -->
+}
